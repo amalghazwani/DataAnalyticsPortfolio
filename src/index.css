@@ -544,7 +544,7 @@ html { scroll-behavior:smooth; scroll-padding-top:74px; }
 }
 [data-theme="light"].site-shell { background:#f3f7fa;color:#172b3b; }
 [data-theme="light"] .site-nav { background:rgba(246,250,252,.94);border-color:rgba(35,65,86,.13); }
-[data-theme="light"] .brand,. [data-theme="light"] .brand-name { color:#172b3b; }
+[data-theme="light"] .brand,[data-theme="light"] .brand-name { color:#172b3b; }
 [data-theme="light"] .brand-mark { color:#286d7c;background:#e1eef2;border-color:rgba(57,137,155,.3); }
 [data-theme="light"] .language-toggle,[data-theme="light"] .mobile-menu,[data-theme="light"] .theme-toggle {
   color:#315366;background:#e8f0f5;border-color:rgba(35,65,86,.15);
