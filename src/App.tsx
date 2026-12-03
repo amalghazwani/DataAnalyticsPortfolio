@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ArrowUpRight, BarChart3, Database, FileSpreadsheet, Github, Linkedin, Mail, Menu, X } from 'lucide-react';
+import { ArrowUpRight, BarChart3, Database, FileSpreadsheet, Github, Linkedin, Mail, Menu, Moon, Sun, X } from 'lucide-react';
 import { profile, skills, projects, type Project } from './data/content';
 import { translations, type Language } from './data/translations';
 
@@ -48,16 +48,20 @@ export default function App() {
   });
   const [activeSection, setActiveSection] = useState<Section>('home');
   const [menuOpen, setMenuOpen] = useState(false);
+  const [theme, setTheme] = useState<'dark' | 'light'>(() => {
+    try { return localStorage.getItem('theme') === 'light' ? 'light' : 'dark'; } catch { return 'dark'; }
+  });
   const t = translations[language];
   const arabic = language === 'ar';
 
   useEffect(() => {
     document.documentElement.lang = language;
     document.documentElement.dir = arabic ? 'rtl' : 'ltr';
-    document.documentElement.dataset.theme = 'dark';
+    document.documentElement.dataset.theme = theme;
+    try { localStorage.setItem('theme', theme); } catch {}
     document.title = arabic ? 'أمل غزواني — محللة بيانات' : 'Amal Ghazwani — Data Analyst';
     try { localStorage.setItem('lang', language); } catch {}
-  }, [language, arabic]);
+  }, [language, arabic, theme]);
 
   useEffect(() => {
     const elements = sections.map(id => document.getElementById(id)).filter(Boolean) as HTMLElement[];
@@ -89,7 +93,7 @@ export default function App() {
   }), [arabic]);
 
   return (
-    <div className="site-shell landing-site">
+    <div className="site-shell landing-site" data-theme={theme}>
       <header className="site-nav">
         <div className="nav-inner">
           <button className="brand" onClick={() => scrollTo('home')} aria-label="Home">
@@ -106,6 +110,7 @@ export default function App() {
           </nav>
 
           <div className="nav-actions">
+            <button className="theme-toggle" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} aria-label={theme === 'dark' ? (arabic ? 'تفعيل الوضع الفاتح' : 'Switch to light mode') : (arabic ? 'تفعيل الوضع الداكن' : 'Switch to dark mode')} title={theme === 'dark' ? (arabic ? 'الوضع الفاتح' : 'Light mode') : (arabic ? 'الوضع الداكن' : 'Dark mode')}>{theme === 'dark' ? <Sun size={17}/> : <Moon size={17}/>}</button>
             <button className="language-toggle" onClick={() => setLanguage(arabic ? 'en' : 'ar')}>{arabic ? 'EN' : 'AR'}</button>
             <button className="mobile-menu" onClick={() => setMenuOpen(v => !v)} aria-label={menuOpen ? (arabic ? "إغلاق القائمة" : "Close menu") : (arabic ? "فتح القائمة" : "Open menu")} aria-expanded={menuOpen} aria-controls="site-menu">{menuOpen ? <X size={20}/> : <Menu size={20}/>}</button>
           </div>
