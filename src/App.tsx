@@ -165,7 +165,7 @@ export default function App() {
 
         <section id="experience" className="landing-section inner-page section-alt">
           <div className="page-container">
-            <SectionTitle arabic={arabic} eyebrow={t.experience.eyebrow} title={t.experience.title} description={arabic ? 'التعليم والخبرات والشهادات التي شكّلت رحلتي المهنية.' : 'The education, experience, and certifications that shaped my journey.'}/>
+            <SectionTitle arabic={arabic} eyebrow={t.experience.eyebrow} title={t.experience.title} description={arabic ? 'خبراتي العملية في تنظيم البيانات ومراجعة المعلومات وإعداد التقارير.' : 'Professional experience in organizing data, reviewing information, and preparing reports.'}/>
             <div className="timeline-page">{timeline.map((item:any,i:number)=><article className="timeline-card" key={item.date+item.title}><span className="timeline-index">0{i+1}</span><div><div className="meta">{item.date} <span/> {item.type}</div><h2>{arabic ? item.titleAr : item.title}</h2><b>{arabic ? item.detailAr : item.detail}</b>{item.summary && <p>{arabic ? item.summaryAr : item.summary}</p>}</div></article>)}</div>
           </div>
         </section>
