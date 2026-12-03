@@ -1065,3 +1065,68 @@ html { scroll-behavior:smooth; scroll-padding-top:74px; }
 @media (prefers-reduced-motion:reduce) {
   .project-card-dark .project-image img { transition:none; }
 }
+
+
+/* Light theme contrast and softer brightness refinements */
+[data-theme="light"] {
+  --bg:#e9eff3;
+  --bg-deep:#e5edf2;
+  --panel:#edf2f5;
+  --panel-2:#e2ebf0;
+  --text:#172d3d;
+  --muted:#526a7b;
+  --soft:#627b8d;
+}
+[data-theme="light"].site-shell { background:#e9eff3;color:#172d3d; }
+[data-theme="light"] .site-nav { background:rgba(231,239,243,.96); }
+[data-theme="light"] .hero-page,
+[data-theme="light"] .section-alt { background:#e3ebf0; }
+[data-theme="light"] .home-intro { background:#e9eff3; }
+[data-theme="light"] .inner-page { background:#e9eff3; }
+[data-theme="light"] .feature-panel,
+[data-theme="light"] .skill-card-dark,
+[data-theme="light"] .project-card-dark,
+[data-theme="light"] .contact-card-dark,
+[data-theme="light"] .detail-row {
+  background:linear-gradient(145deg,#f0f4f6,#e5edf1);
+  box-shadow:0 9px 24px rgba(28,57,76,.055);
+}
+[data-theme="light"] .brand-mark {
+  background:#d9e7ec!important;
+  color:#28566a!important;
+  border-color:rgba(40,86,106,.3)!important;
+}
+[data-theme="light"] .brand-mark svg,
+[data-theme="light"] .brand-mark svg * {
+  color:#28566a!important;
+  stroke:#28566a!important;
+}
+[data-theme="light"] .project-view-btn {
+  color:#f5fafc!important;
+  background:#244e60!important;
+  border-color:#244e60!important;
+  box-shadow:0 5px 14px rgba(25,65,83,.16);
+}
+[data-theme="light"] .project-view-btn:hover {
+  color:#ffffff!important;
+  background:#173c4d!important;
+  border-color:#173c4d!important;
+}
+[data-theme="light"] .case-link {
+  color:#244e60;
+}
+[data-theme="light"] .case-link:hover { color:#173c4d; }
+[data-theme="light"] .project-image > span {
+  color:#f3f8fa!important;
+  background:rgba(20,48,63,.94)!important;
+  border-color:rgba(20,48,63,.5)!important;
+}
+[data-theme="light"] .page-title h1,
+[data-theme="light"] .hero-copy h1 { color:#172d3d; }
+[data-theme="light"] .hero-tagline,
+[data-theme="light"] .page-description { color:#526a7b; }
+[data-theme="light"] .theme-toggle {
+  color:#244e60;
+  background:#dce8ed;
+  border-color:rgba(36,78,96,.22);
+}
