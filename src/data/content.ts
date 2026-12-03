@@ -71,6 +71,11 @@ export type Project = {
   description: string;
   stats?: StatItem[];
   image?: string;
+  details?: {
+    overview: string;
+    analysis: string[];
+    insights: { title: string; finding: string; recommendation: string }[];
+  };
 };
 
 export const projects: Project[] = [
@@ -128,6 +133,37 @@ export const projects: Project[] = [
     description:
       'An Excel dashboard exploring Superstore sales, profitability, and regional performance from 2014 to 2017.',
     image: '/projects/Superstore_Dashboard.jpg',
+    details: {
+      overview: 'This Excel dashboard reviews Superstore sales and profitability from 2014 to 2017. It brings together the sales and profit trend, sub-category performance, yearly sales by region, customer-segment results, and target achievement in one view.',
+      analysis: [
+        'Compared monthly sales and profit trends across 2014–2017 to understand how performance changed over time.',
+        'Examined sales and profit across product sub-categories, including the Technology, Office Supplies, and Furniture groups.',
+        'Compared annual sales across the Central, East, South, and West regions.',
+        'Reviewed sales and profit across Consumer, Corporate, and Home Office segments, alongside target achievement.'
+      ],
+      insights: [
+        {
+          title: 'Sales recovered after the 2015 decline',
+          finding: 'Sales fell 2.8% in 2015, from $484.2K to $470.5K, before recovering to $733.2K in 2017.',
+          recommendation: 'Investigate the factors behind the 2015 decline and identify what supported the later recovery.'
+        },
+        {
+          title: 'Sales are growing faster than profit',
+          finding: 'In 2017, sales increased by 20.4%, while profit increased by 14.2% compared with 2016.',
+          recommendation: 'Protect profit margins by reviewing discounts, pricing, and low-profit products.'
+        },
+        {
+          title: 'Profitability differs across sub-categories',
+          finding: 'Technology generated the highest category profit at $145.5K, while the Tables sub-category recorded a loss of $17.7K.',
+          recommendation: 'Prioritize high-profit categories and review pricing, discounts, and costs for loss-making sub-categories.'
+        },
+        {
+          title: 'Regional target performance is inconsistent',
+          finding: 'In 2017, East, South, and West exceeded their targets. Central achieved 91.9% ($147,098 in sales against a $160,000 target).',
+          recommendation: 'Investigate Central’s performance gap and learn from the approaches used in regions that exceeded their targets.'
+        }
+      ]
+    },
     stats: [
       { label: 'Total Sales', value: '$2,297,200.86' },
       { label: 'Total Profit', value: '$286,397.02' },
