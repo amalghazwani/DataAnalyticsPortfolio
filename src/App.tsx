@@ -30,6 +30,20 @@ const projectArabic: Record<string, { name: string; description: string; labels:
     description: 'لوحة معلومات تفاعلية باستخدام Power BI لتحليل أنماط السفر والوجهات وتفضيلات الإقامة ووسائل النقل وتكاليف الرحلات.',
     labels: { 'Total Trips':'إجمالي الرحلات', 'Destinations':'الوجهات', 'Avg. Trip Duration':'متوسط مدة الرحلة', 'Total Travel Cost':'إجمالي تكلفة السفر', 'Most Visited':'الأكثر زيارة', 'Most Common Stay':'الإقامة الأكثر شيوعًا' },
   },
+  'Superstore Sales & Profit Analysis': {
+    name: 'تحليل مبيعات وأرباح Superstore',
+    description: 'لوحة معلومات تفاعلية أُعدّت باستخدام Excel لتحليل بيانات Superstore خلال الفترة من 2014 إلى 2017. تعرض أداء المبيعات والأرباح وهامش الربح وتحقيق المستهدف، مع مقارنة النتائج عبر السنوات والمناطق وشرائح العملاء والفئات الفرعية للمنتجات. وتوضح النتائج نمو المبيعات بوتيرة أسرع من الأرباح، وتحدد الفئات الفرعية التي سجلت خسائر، وتكشف تفاوت أداء المناطق في تحقيق المستهدف.',
+    labels: {
+      'Total Sales':'إجمالي المبيعات',
+      'Total Profit':'إجمالي الأرباح',
+      'Profit Margin':'هامش الربح',
+      'Target Achievement':'تحقيق المستهدف',
+      'Sales Growth vs 2016':'نمو المبيعات مقارنة بـ 2016',
+      'Profit Growth vs 2016':'نمو الأرباح مقارنة بـ 2016',
+      'Largest Sub-Category Loss':'أكبر خسارة لفئة فرعية',
+      'Central Target Achievement':'تحقيق مستهدف المنطقة الوسطى',
+    },
+  },
 };
 
 function SectionTitle({ eyebrow, title, description, arabic }: { eyebrow: string; title: string; description?: string; arabic?: boolean }) {
