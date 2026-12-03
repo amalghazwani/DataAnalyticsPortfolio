@@ -16,7 +16,7 @@ const labels: Record<Section, { en: string; ar: string }> = {
   contact: { en: 'Contact', ar: 'تواصل' },
 };
 
-const projectArabic: Record<string, { name: string; description: string; labels: Record<string, string> }> = {
+const projectArabic: Record<string, { name: string; description: string; labels: Record<string, string>; details?: NonNullable<Project['details']> }> = {
   'Retail Sales Performance Analysis': {
     name: 'تحليل أداء مبيعات التجزئة',
     description: 'تحليل استكشافي لبيانات مبيعات تجزئة افتراضية باستخدام Excel لتقييم الإيرادات والفئات وقنوات البيع والمرتجعات.',
@@ -34,7 +34,22 @@ const projectArabic: Record<string, { name: string; description: string; labels:
   },
   'Superstore Sales & Profit Analysis': {
     name: 'تحليل مبيعات وأرباح Superstore',
-    description: 'لوحة Excel لتحليل مبيعات وأرباح Superstore ومقارنة الأداء عبر السنوات والمناطق والفئات.',
+    description: 'لوحة Excel تفاعلية لمتابعة أداء المبيعات والأرباح خلال الفترة 2014–2017.',
+    details: {
+      overview: 'تجمع لوحة Excel مؤشرات أداء Superstore خلال الفترة من 2014 إلى 2017 في عرض واحد، وتساعد على فهم اتجاه المبيعات والأرباح، وأداء الفئات الفرعية، ومقارنة المناطق وشرائح العملاء، ومتابعة تحقيق المستهدف.',
+      analysis: [
+        'مقارنة اتجاه المبيعات والأرباح شهريًا عبر السنوات من 2014 إلى 2017.',
+        'تحليل المبيعات والأرباح حسب الفئات الفرعية للمنتجات ضمن Technology وOffice Supplies وFurniture.',
+        'مقارنة المبيعات السنوية بين المناطق الأربع: Central وEast وSouth وWest.',
+        'مراجعة أداء شرائح العملاء Consumer وCorporate وHome Office، إلى جانب مؤشر تحقيق المستهدف.'
+      ],
+      insights: [
+        { title: 'تعافٍ في المبيعات بعد تراجع 2015', finding: 'انخفضت المبيعات بنسبة 2.8% في 2015، من 484.2 ألف دولار إلى 470.5 ألف دولار، ثم ارتفعت إلى 733.2 ألف دولار في 2017.', recommendation: 'دراسة أسباب التراجع في 2015 وتحديد العوامل التي ساهمت في التعافي اللاحق.' },
+        { title: 'نمو المبيعات أسرع من نمو الأرباح', finding: 'في 2017 ارتفعت المبيعات بنسبة 20.4%، بينما ارتفعت الأرباح بنسبة 14.2% مقارنة بعام 2016.', recommendation: 'حماية هوامش الربح من خلال مراجعة الخصومات والتسعير والمنتجات منخفضة الربحية.' },
+        { title: 'تفاوت الربحية بين الفئات الفرعية', finding: 'حققت فئة Technology أعلى ربح على مستوى الفئات بقيمة 145.5 ألف دولار، بينما سجلت فئة Tables خسارة تقارب 17.7 ألف دولار.', recommendation: 'دعم الفئات الأعلى ربحية ومراجعة الأسعار والخصومات والتكاليف للفئات التي تسجل خسائر.' },
+        { title: 'تفاوت تحقيق المستهدف بين المناطق', finding: 'في 2017 تجاوزت مناطق East وSouth وWest مستهدفاتها، بينما حققت Central نسبة 91.9% فقط؛ إذ بلغت مبيعاتها 147,098 دولارًا مقابل مستهدف 160,000 دولار.', recommendation: 'تحليل فجوة الأداء في Central والاستفادة من الممارسات التي ساعدت المناطق المتجاوزة للمستهدف.' }
+      ]
+    },
     labels: {
       'Total Sales':'إجمالي المبيعات',
       'Total Profit':'إجمالي الأرباح',
@@ -115,6 +130,7 @@ export default function App() {
       ...project,
       name: ar.name,
       description: ar.description,
+      details: ar.details ?? project.details,
       stats: project.stats?.map(stat => ({ ...stat, label: ar.labels[stat.label] ?? stat.label })),
     };
   }), [arabic]);
@@ -246,6 +262,30 @@ export default function App() {
             <div className="project-modal-info">
               <div className="tool-row">{selectedProject.tools.map(tool=><span key={tool}>{tool}</span>)}</div>
               <h2>{selectedProject.name}</h2><p>{selectedProject.description}</p>
+              {selectedProject.details && (
+                <div className="project-detail-sections">
+                  <section className="project-detail-section">
+                    <h3>{arabic ? 'نبذة عن المشروع' : 'Project Overview'}</h3>
+                    <p>{selectedProject.details.overview}</p>
+                  </section>
+                  <section className="project-detail-section">
+                    <h3>{arabic ? 'ما الذي تم تحليله؟' : 'Analysis Performed'}</h3>
+                    <ul>{selectedProject.details.analysis.map((item,index)=><li key={index}>{item}</li>)}</ul>
+                  </section>
+                  <section className="project-detail-section">
+                    <h3>{arabic ? 'أهم النتائج والتوصيات' : 'Key Findings & Recommendations'}</h3>
+                    <div className="project-insights">
+                      {selectedProject.details.insights.map((insight,index)=>(
+                        <article className="project-insight" key={index}>
+                          <h4>{String(index+1).padStart(2,'0')} · {insight.title}</h4>
+                          <p>{insight.finding}</p>
+                          <p className="project-recommendation"><strong>{arabic ? 'التوصية:' : 'Recommendation:'}</strong> {insight.recommendation}</p>
+                        </article>
+                      ))}
+                    </div>
+                  </section>
+                </div>
+              )}
               <div className="modal-stats">{selectedProject.stats?.map(stat=><div className="stat" key={stat.label}><small>{stat.label}</small><strong>{stat.value}</strong></div>)}</div>
             </div>
           </section>
