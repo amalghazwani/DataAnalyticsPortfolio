@@ -1,10 +1,12 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ArrowUpRight, BarChart3, Database, Expand, FileSpreadsheet, Github, Linkedin, Mail, Menu, Moon, Sun, X } from 'lucide-react';
+import { ArrowUpRight, BarChart3, Database, FileSpreadsheet, Github, Linkedin, Mail, Menu, Moon, Sun, X } from 'lucide-react';
 import { profile, skills, projects, type Project } from './data/content';
 import { translations, type Language } from './data/translations';
 
 const sections = ['home', 'about', 'skills', 'projects', 'contact'] as const;
 type Section = typeof sections[number];
+
+const projectImageSrc = (image?: string) => `${import.meta.env.BASE_URL}${(image ?? '').replace(/^\\/+/, '')}`;
 
 const labels: Record<Section, { en: string; ar: string }> = {
   home: { en: 'Home', ar: 'الرئيسية' },
@@ -32,7 +34,7 @@ const projectArabic: Record<string, { name: string; description: string; labels:
   },
   'Superstore Sales & Profit Analysis': {
     name: 'تحليل مبيعات وأرباح Superstore',
-    description: 'لوحة معلومات تفاعلية أُعدّت باستخدام Excel لتحليل بيانات Superstore خلال الفترة من 2014 إلى 2017. تعرض أداء المبيعات والأرباح وهامش الربح وتحقيق المستهدف، مع مقارنة النتائج عبر السنوات والمناطق وشرائح العملاء والفئات الفرعية للمنتجات. وتوضح النتائج نمو المبيعات بوتيرة أسرع من الأرباح، وتحدد الفئات الفرعية التي سجلت خسائر، وتكشف تفاوت أداء المناطق في تحقيق المستهدف.',
+    description: 'لوحة Excel لتحليل مبيعات وأرباح Superstore ومقارنة الأداء عبر السنوات والمناطق والفئات.',
     labels: {
       'Total Sales':'إجمالي المبيعات',
       'Total Profit':'إجمالي الأرباح',
@@ -153,7 +155,14 @@ export default function App() {
       </header>
 
       <main className="page-main landing-main">
-        <section id="home" className="hero-page landing-section">
+        <section id="home" className="hero-page landing-section" onPointerMove={event => {
+          const bounds = event.currentTarget.getBoundingClientRect();
+          event.currentTarget.style.setProperty('--pointer-x', `${((event.clientX - bounds.left) / bounds.width) * 100}%`);
+          event.currentTarget.style.setProperty('--pointer-y', `${((event.clientY - bounds.top) / bounds.height) * 100}%`);
+        }} onPointerLeave={event => {
+          event.currentTarget.style.setProperty('--pointer-x', '50%');
+          event.currentTarget.style.setProperty('--pointer-y', '50%');
+        }}>
           <div className="hero-grid" />
           <div className="hero-glow glow-one" />
           <div className="hero-content page-container">
@@ -208,6 +217,7 @@ export default function App() {
                 <p className="project-number">0{i+1}</p>
                 <h2>{project.name}</h2>
                 <p>{project.description}</p>
+                <p className="project-hint">{arabic ? "للاطلاع على صورة لوحة المعلومات والتفاصيل كاملة، اختاري عرض المشروع." : "Open View Project to see the full dashboard image and details."}</p>
                 <div className="stats-grid">{project.stats?.slice(0,3).map(stat=><div className="stat" key={stat.label}><small>{stat.label}</small><strong>{stat.value}</strong></div>)}</div>
                 <button className="project-view-btn" onClick={() => setSelectedProject(project)}>{arabic ? "عرض المشروع" : "View Project"}<ArrowUpRight size={16}/></button>
               </div>
@@ -233,7 +243,7 @@ export default function App() {
         <div className="project-modal-backdrop" role="presentation" onClick={() => setSelectedProject(null)}>
           <section className="project-modal" role="dialog" aria-modal="true" aria-label={selectedProject.name} onClick={event => event.stopPropagation()}>
             <button className="project-modal-close" onClick={() => setSelectedProject(null)} aria-label={arabic ? "إغلاق" : "Close"}><X size={20}/></button>
-            <div className="project-modal-image"><img src={import.meta.env.BASE_URL + (selectedProject.image ?? '')} alt={selectedProject.name}/></div>
+            <div className="project-modal-image"><img src={projectImageSrc(selectedProject.image)} alt={selectedProject.name}/></div>
             <div className="project-modal-info">
               <div className="tool-row">{selectedProject.tools.map(tool=><span key={tool}>{tool}</span>)}</div>
               <h2>{selectedProject.name}</h2><p>{selectedProject.description}</p>
