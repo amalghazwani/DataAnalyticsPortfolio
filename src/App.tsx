@@ -6,7 +6,7 @@ import { translations, type Language } from './data/translations';
 const sections = ['home', 'about', 'skills', 'projects', 'contact'] as const;
 type Section = typeof sections[number];
 
-const projectImageSrc = (image?: string) => `${import.meta.env.BASE_URL}${(image ?? '').replace(/^\\/+/, '')}`;
+const projectImageSrc = (image?: string) => `${import.meta.env.BASE_URL}${(image ?? '').replace(/^\/+/, '')}`;
 
 const labels: Record<Section, { en: string; ar: string }> = {
   home: { en: 'Home', ar: 'الرئيسية' },
