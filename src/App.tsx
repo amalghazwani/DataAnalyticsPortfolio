@@ -65,6 +65,7 @@ export default function App() {
 
   useEffect(() => {
     const elements = sections.map(id => document.getElementById(id)).filter(Boolean) as HTMLElement[];
+    const revealTargets = Array.from(document.querySelectorAll<HTMLElement>('.inner-page'));
     const observer = new IntersectionObserver(
       entries => {
         const visible = entries.filter(entry => entry.isIntersecting).sort((a,b) => b.intersectionRatio - a.intersectionRatio)[0];
@@ -73,7 +74,16 @@ export default function App() {
       { rootMargin: '-25% 0px -55% 0px', threshold: [0.05, 0.2, 0.5] }
     );
     elements.forEach(el => observer.observe(el));
-    return () => observer.disconnect();
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    revealTargets.forEach(el => revealObserver.observe(el));
+    return () => { observer.disconnect(); revealObserver.disconnect(); };
   }, []);
 
   const scrollTo = (id: Section) => {
@@ -147,7 +157,7 @@ export default function App() {
           <div className="page-container">
             <SectionTitle arabic={arabic} eyebrow={t.about.eyebrow} title={t.about.title} description={t.about.paragraphs[1]}/>
             <div className="about-layout">
-              <div className="feature-panel"><span className="panel-number">01</span><p className="quote">{arabic ? 'أحب أن أجد القصة خلف الأرقام.' : 'I like finding the story behind the numbers.'}</p><div className="line"/><p>{t.about.paragraphs[0]}</p></div>
+              <div className="feature-panel"><p className="quote">{arabic ? 'أحب أن أجد القصة خلف الأرقام.' : 'I like finding the story behind the numbers.'}</p><div className="line"/><p>{t.about.paragraphs[0]}</p></div>
               <div className="about-details">{t.about.highlights.map((item:any,i:number)=><div className="detail-row" key={item.title}><span>0{i+1}</span><div><h3>{item.title}</h3><p>{item.text}</p></div></div>)}</div>
             </div>
           </div>
