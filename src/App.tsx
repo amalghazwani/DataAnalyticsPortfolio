@@ -1,15 +1,14 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ArrowUpRight, BarChart3, Database, FileSpreadsheet, Github, Linkedin, Mail, Menu, X } from 'lucide-react';
-import { profile, skills, timeline, projects, type Project } from './data/content';
+import { profile, skills, projects, type Project } from './data/content';
 import { translations, type Language } from './data/translations';
 
-const sections = ['home', 'about', 'experience', 'skills', 'projects', 'contact'] as const;
+const sections = ['home', 'about', 'skills', 'projects', 'contact'] as const;
 type Section = typeof sections[number];
 
 const labels: Record<Section, { en: string; ar: string }> = {
   home: { en: 'Home', ar: 'الرئيسية' },
   about: { en: 'About', ar: 'نبذة' },
-  experience: { en: 'Experience', ar: 'الخبرات' },
   skills: { en: 'Skills', ar: 'المهارات' },
   projects: { en: 'Projects', ar: 'المشاريع' },
   contact: { en: 'Contact', ar: 'تواصل' },
@@ -129,7 +128,6 @@ export default function App() {
           <div className="hero-glow glow-one" />
           <div className="hero-content page-container">
             <div className={arabic ? 'hero-copy rtl' : 'hero-copy'}>
-              <p className="eyebrow"><span />{arabic ? 'محللة بيانات' : 'DATA ANALYST'}</p>
               <h1>Amal Ghazwani</h1>
               <p className="hero-tagline">{t.hero.tagline}</p>
               <div className="hero-buttons">
@@ -150,17 +148,10 @@ export default function App() {
           </div>
         </section>
 
-        <section id="experience" className="landing-section inner-page section-alt">
-          <div className="page-container">
-            <SectionTitle arabic={arabic} eyebrow={t.experience.eyebrow} title={t.experience.title} description={arabic ? 'خبراتي العملية في تنظيم البيانات ومراجعة المعلومات وإعداد التقارير.' : 'Professional experience in organizing data, reviewing information, and preparing reports.'}/>
-            <div className="timeline-page">{timeline.map((item:any,i:number)=><article className="timeline-card" key={item.date+item.title}><span className="timeline-index">0{i+1}</span><div><div className="meta">{item.date} <span/> {item.type}</div><h2>{arabic ? item.titleAr : item.title}</h2><b>{arabic ? item.detailAr : item.detail}</b>{item.summary && <p>{arabic ? item.summaryAr : item.summary}</p>}</div></article>)}</div>
-          </div>
-        </section>
-
         <section id="skills" className="landing-section inner-page">
           <div className="page-container">
             <SectionTitle arabic={arabic} eyebrow={t.skills.eyebrow} title={t.skills.title} description={arabic ? 'الأدوات والمهارات التي أستخدمها لتحويل البيانات إلى رؤى واضحة.' : 'The tools and skills I use to turn data into clear insights.'}/>
-            <div className="skills-page-grid">{skills.map((skill:string,i:number)=>{const Icon=[FileSpreadsheet,BarChart3,Database,BarChart3,BarChart3,BarChart3,FileSpreadsheet][i] ?? BarChart3;return <div className="skill-card-dark" key={skill}><span className="skill-no">0{i+1}</span><Icon size={21}/><h3>{skill}</h3><p>{arabic ? 'بيانات وتحليلات' : 'Data & Insights'}</p></div>})}</div>
+            <div className="skills-page-grid">{skills.map((skill:string,i:number)=>{const Icon=[FileSpreadsheet,BarChart3,Database,BarChart3,BarChart3,BarChart3,FileSpreadsheet][i] ?? BarChart3;return <div className="skill-card-dark" key={skill}><span className="skill-no">0{i+1}</span><span className="skill-icon-tile"><Icon size={22}/></span><h3>{skill}</h3><p>{arabic ? 'بيانات وتحليلات' : 'Data & Insights'}</p></div>})}</div>
           </div>
         </section>
 
@@ -198,8 +189,7 @@ export default function App() {
       </main>
 
       <footer className="footer">
-        <div><strong>Amal Ghazwani</strong><span>Data Analyst</span></div>
-        <p>© {new Date().getFullYear()} {t.footer.copyright}</p>
+        <p className="footer-rights">© {new Date().getFullYear()} {t.footer.copyright}</p>
       </footer>
     </div>
   );
