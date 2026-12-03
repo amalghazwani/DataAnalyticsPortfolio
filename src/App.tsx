@@ -206,7 +206,7 @@ export default function App() {
         <section id="projects" className="landing-section inner-page section-alt">
           <div className="page-container">
             <SectionTitle arabic={arabic} eyebrow={t.projects.eyebrow} title={t.projects.title} description={arabic ? 'نماذج عملية من أعمال تحليل البيانات والتصور البصري.' : 'Selected work across sales, retail, and travel analytics.'}/>
-            <div className="projects-page-grid">{localizedProjects.map((project:Project,i:number)=><article className="project-card-dark" key={project.name}>
+            <div className="projects-page-grid">{localizedProjects.map((project:Project,i:number)=>{ const cardSummary = project.name === 'تحليل مبيعات وأرباح Superstore' ? (arabic ? 'لوحة Excel لمتابعة المبيعات والأرباح والأداء حسب المنطقة.' : 'An Excel dashboard tracking sales, profit, and regional performance.') : project.description.split(/[.!؟]/)[0]; return <article className="project-card-dark" key={project.name}>
               <div className="project-image">
                 <img src={projectImageSrc(project.image)} alt={project.name}/>
                 <span>{project.tools.join(' · ')}</span>
@@ -215,12 +215,12 @@ export default function App() {
                 <div className="tool-row">{project.tools.map(tool=><span key={tool}>{tool}</span>)}</div>
                 <p className="project-number">0{i+1}</p>
                 <h2>{project.name}</h2>
-                <p>{project.description}</p>
+                <p className="project-card-summary">{cardSummary}</p>
                 <p className="project-hint">{arabic ? "للاطلاع على صورة لوحة المعلومات والتفاصيل كاملة، اختاري عرض المشروع." : "Open View Project to see the full dashboard image and details."}</p>
                 <div className="stats-grid">{project.stats?.slice(0,3).map(stat=><div className="stat" key={stat.label}><small>{stat.label}</small><strong>{stat.value}</strong></div>)}</div>
                 <button className="project-view-btn" onClick={() => setSelectedProject(project)}>{arabic ? "عرض المشروع" : "View Project"}<ArrowUpRight size={16}/></button>
               </div>
-            </article>)}</div>
+            </article>; })}</div>
           </div>
         </section>
 
