@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ArrowUpRight, BarChart3, Database, FileSpreadsheet, Github, Linkedin, Mail, Menu, Moon, Sun, X } from 'lucide-react';
+import { ArrowUpRight, BarChart3, Database, Expand, FileSpreadsheet, Github, Linkedin, Mail, Menu, Moon, Sun, X } from 'lucide-react';
 import { profile, skills, projects, type Project } from './data/content';
 import { translations, type Language } from './data/translations';
 
@@ -48,6 +48,7 @@ export default function App() {
   });
   const [activeSection, setActiveSection] = useState<Section>('home');
   const [menuOpen, setMenuOpen] = useState(false);
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {
     try { return localStorage.getItem('theme') === 'light' ? 'light' : 'dark'; } catch { return 'dark'; }
   });
@@ -183,16 +184,18 @@ export default function App() {
           <div className="page-container">
             <SectionTitle arabic={arabic} eyebrow={t.projects.eyebrow} title={t.projects.title} description={arabic ? 'نماذج عملية من أعمال تحليل البيانات والتصور البصري.' : 'Selected work across sales, retail, and travel analytics.'}/>
             <div className="projects-page-grid">{localizedProjects.map((project:Project,i:number)=><article className="project-card-dark" key={project.name}>
-              <div className="project-image">
+              <button className="project-image" onClick={() => setSelectedProject(project)} aria-label={arabic ? "عرض صورة المشروع كاملة" : "View full project image"}>
                 <img src={import.meta.env.BASE_URL + (project.image?.replace(/^\/+/, '') ?? '')} alt={project.name}/>
                 <span>{project.tools.join(' · ')}</span>
-              </div>
+                <span className="image-expand"><Expand size={16}/></span>
+              </button>
               <div className="project-info">
                 <div className="tool-row">{project.tools.map(tool=><span key={tool}>{tool}</span>)}</div>
                 <p className="project-number">0{i+1}</p>
                 <h2>{project.name}</h2>
                 <p>{project.description}</p>
                 <div className="stats-grid">{project.stats?.slice(0,3).map(stat=><div className="stat" key={stat.label}><small>{stat.label}</small><strong>{stat.value}</strong></div>)}</div>
+                <button className="project-view-btn" onClick={() => setSelectedProject(project)}>{arabic ? "عرض المشروع" : "View Project"}<ArrowUpRight size={16}/></button>
               </div>
             </article>)}</div>
           </div>
@@ -212,6 +215,19 @@ export default function App() {
         </section>
       </main>
 
+      {selectedProject && (
+        <div className="project-modal-backdrop" role="presentation" onClick={() => setSelectedProject(null)}>
+          <section className="project-modal" role="dialog" aria-modal="true" aria-label={selectedProject.name} onClick={event => event.stopPropagation()}>
+            <button className="project-modal-close" onClick={() => setSelectedProject(null)} aria-label={arabic ? "إغلاق" : "Close"}><X size={20}/></button>
+            <div className="project-modal-image"><img src={import.meta.env.BASE_URL + (selectedProject.image ?? '')} alt={selectedProject.name}/></div>
+            <div className="project-modal-info">
+              <div className="tool-row">{selectedProject.tools.map(tool=><span key={tool}>{tool}</span>)}</div>
+              <h2>{selectedProject.name}</h2><p>{selectedProject.description}</p>
+              <div className="modal-stats">{selectedProject.stats?.map(stat=><div className="stat" key={stat.label}><small>{stat.label}</small><strong>{stat.value}</strong></div>)}</div>
+            </div>
+          </section>
+        </div>
+      )}
       <footer className="footer">
         <p className="footer-rights">© {new Date().getFullYear()} {t.footer.copyright}</p>
       </footer>
