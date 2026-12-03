@@ -98,7 +98,7 @@ export default function App() {
             <span className="brand-name">Amal Ghazwani</span>
           </button>
 
-          <nav className="desktop-nav">
+          <nav className={menuOpen ? "desktop-nav menu-open" : "desktop-nav"} aria-label={arabic ? "القائمة الرئيسية" : "Main navigation"}>
             {sections.map(id => (
               <button key={id} className={activeSection === id ? 'nav-link active' : 'nav-link'} onClick={() => scrollTo(id)}>
                 {arabic ? labels[id].ar : labels[id].en}
@@ -108,11 +108,11 @@ export default function App() {
 
           <div className="nav-actions">
             <button className="language-toggle" onClick={() => setLanguage(arabic ? 'en' : 'ar')}>{arabic ? 'EN' : 'AR'}</button>
-            <button className="mobile-menu" onClick={() => setMenuOpen(v => !v)} aria-label="Menu">{menuOpen ? <X size={20}/> : <Menu size={20}/>}</button>
+            <button className="mobile-menu" onClick={() => setMenuOpen(v => !v)} aria-label={menuOpen ? (arabic ? "إغلاق القائمة" : "Close menu") : (arabic ? "فتح القائمة" : "Open menu")} aria-expanded={menuOpen} aria-controls="site-menu">{menuOpen ? <X size={20}/> : <Menu size={20}/>}</button>
           </div>
 
           {menuOpen && (
-            <div className="mobile-panel">
+            <div className="mobile-panel" id="site-menu">
               {sections.map(id => (
                 <button key={id} onClick={() => scrollTo(id)} className={activeSection === id ? 'mobile-link active' : 'mobile-link'}>
                   {arabic ? labels[id].ar : labels[id].en}
