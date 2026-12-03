@@ -137,19 +137,6 @@ export default function App() {
                 <button className="btn btn-outline" onClick={() => scrollTo('contact')}>{t.hero.contact}</button>
               </div>
             </div>
-            <div className="hero-visual" aria-hidden="true">
-              <div className="visual-frame">
-                <div className="visual-top"><span>DATA / 01</span><span>ANALYSIS</span></div>
-                <div className="visual-core">
-                  <div className="orbit orbit-a"><i/><i/><i/></div>
-                  <div className="orbit orbit-b"><i/><i/></div>
-                  <div className="core-dot" />
-                  <div className="signal signal-a"><span/><span/><span/><span/></div>
-                  <div className="signal signal-b"><span/><span/><span/></div>
-                </div>
-                <div className="visual-bottom"><span>INSIGHT</span><span>CLARITY</span><span>DECISION</span></div>
-              </div>
-            </div>
           </div>
         </section>
 
