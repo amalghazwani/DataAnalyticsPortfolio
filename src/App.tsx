@@ -207,11 +207,10 @@ export default function App() {
           <div className="page-container">
             <SectionTitle arabic={arabic} eyebrow={t.projects.eyebrow} title={t.projects.title} description={arabic ? 'نماذج عملية من أعمال تحليل البيانات والتصور البصري.' : 'Selected work across sales, retail, and travel analytics.'}/>
             <div className="projects-page-grid">{localizedProjects.map((project:Project,i:number)=><article className="project-card-dark" key={project.name}>
-              <button className="project-image" onClick={() => setSelectedProject(project)} aria-label={arabic ? "عرض صورة المشروع كاملة" : "View full project image"}>
-                <img src={import.meta.env.BASE_URL + (project.image?.replace(/^\/+/, '') ?? '')} alt={project.name}/>
+              <div className="project-image">
+                <img src={projectImageSrc(project.image)} alt={project.name}/>
                 <span>{project.tools.join(' · ')}</span>
-                <span className="image-expand"><Expand size={16}/></span>
-              </button>
+              </div>
               <div className="project-info">
                 <div className="tool-row">{project.tools.map(tool=><span key={tool}>{tool}</span>)}</div>
                 <p className="project-number">0{i+1}</p>
