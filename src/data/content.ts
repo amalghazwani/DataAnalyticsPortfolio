@@ -121,6 +121,24 @@ export const projects: Project[] = [
       { label: 'Most Common Stay', value: 'Hotels · 44%' },
     ],
   },
+
+  {
+    name: 'Superstore Sales & Profit Analysis',
+    tools: ['Microsoft Excel'],
+    description:
+      'An Excel dashboard analyzing Superstore sales and profitability from 2014 to 2017. It tracks overall sales, profit, profit margin, and target achievement, with comparisons across time, regions, customer segments, and product sub-categories. The analysis highlights that sales growth outpaced profit growth, identifies loss-making sub-categories, and reveals regional differences in target performance.',
+    image: '/projects/superstore-dashboard.png',
+    stats: [
+      { label: 'Total Sales', value: '$2,297,200.86' },
+      { label: 'Total Profit', value: '$286,397.02' },
+      { label: 'Profit Margin', value: '12.47%' },
+      { label: 'Target Achievement', value: '100.10%' },
+      { label: 'Sales Growth vs 2016', value: '+20.4%' },
+      { label: 'Profit Growth vs 2016', value: '+14.2%' },
+      { label: 'Largest Sub-Category Loss', value: 'Tables · $17,725.48' },
+      { label: 'Central Target Achievement', value: '91.9%' },
+    ],
+  },
 ];
 
 export const navLinks = [
