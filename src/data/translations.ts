@@ -36,7 +36,7 @@ export const translations: Record<Language, TranslationSet> = {
         { title: 'Supporting decisions', text: 'Presenting findings as decision-ready stories that support data-driven choices.' },
       ],
     },
-    experience: { eyebrow: 'My Journey', title: 'A timeline of my education, experience, and growth' },
+    experience: { eyebrow: 'Professional Experience', title: 'Where I’ve applied my skills' },
     skills: { eyebrow: 'Skills', title: 'Tools and strengths' },
     process: {
       eyebrow: 'How I Work',
@@ -84,7 +84,7 @@ export const translations: Record<Language, TranslationSet> = {
         { title: 'دعم اتخاذ القرار', text: 'عرض النتائج كقصص واضحة تساعد على اتخاذ قرارات مبنية على البيانات.' },
       ],
     },
-    experience: { eyebrow: 'مسيرتي', title: 'خط زمني لتجربتي التعليمية والمهنية وتطوري' },
+    experience: { eyebrow: 'الخبرات العملية', title: 'خبراتي في تطبيق مهاراتي' },
     skills: { eyebrow: 'المهارات', title: 'الأدوات ونقاط القوة' },
     process: {
       eyebrow: 'طريقة عملي',
