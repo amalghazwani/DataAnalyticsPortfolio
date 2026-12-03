@@ -127,7 +127,7 @@ export const projects: Project[] = [
     tools: ['Microsoft Excel'],
     description:
       'An Excel dashboard exploring Superstore sales, profitability, and regional performance from 2014 to 2017.',
-    image: '/projects/superstore-dashboard.jpg',
+    image: '/projects/Superstore_Dashboard.jpg',
     stats: [
       { label: 'Total Sales', value: '$2,297,200.86' },
       { label: 'Total Profit', value: '$286,397.02' },
