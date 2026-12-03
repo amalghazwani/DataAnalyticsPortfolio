@@ -579,3 +579,95 @@ html { scroll-behavior:smooth; scroll-padding-top:74px; }
 [data-theme="light"] .footer { border-color:rgba(35,65,86,.14); }
 [data-theme="light"] .footer-rights { color:#647b8d; }
 @media (max-width:640px) { .theme-toggle { width:40px;height:40px;flex-basis:40px;border-radius:13px; } }
+
+
+/* Arabic typography, card icon hierarchy, and ambient hero glow */
+.brand-mark { color:#f5ffff; }
+.brand-mark svg { display:block;color:#e9fbff; }
+.skill-card-dark { position:relative;display:flex;flex-direction:column;align-items:flex-start; }
+.skill-card-dark .skill-no {
+  position:absolute;top:23px;right:25px;left:auto;
+  color:rgba(143,179,192,.58);font-size:11px;font-weight:800;letter-spacing:.12em;
+}
+.skill-icon-tile {
+  order:0;position:relative;z-index:1;
+  color:#ffffff !important;
+  background:linear-gradient(145deg,#347f91,#225c70);
+  border:1px solid rgba(188,237,245,.24);
+}
+.skill-icon-tile svg { color:#ffffff;stroke:#ffffff; }
+.skill-card-dark h3 { order:1;margin-top:23px; }
+.skill-card-dark p { order:2; }
+.hero-page { isolation:isolate; }
+.hero-page:before,.hero-page:after {
+  content:"";position:absolute;z-index:0;pointer-events:none;border-radius:50%;
+  filter:blur(85px);mix-blend-mode:screen;
+}
+.hero-page:before {
+  width:min(48vw,620px);height:min(48vw,620px);top:-22%;right:-9%;
+  background:radial-gradient(circle,rgba(42,151,174,.24) 0%,rgba(38,113,148,.13) 38%,transparent 72%);
+  animation:heroAura 11s ease-in-out infinite alternate;
+}
+.hero-page:after {
+  width:min(38vw,480px);height:min(38vw,480px);bottom:-25%;left:4%;
+  background:radial-gradient(circle,rgba(91,92,190,.18) 0%,rgba(43,119,153,.1) 42%,transparent 72%);
+  animation:heroAura 13s ease-in-out infinite alternate-reverse;
+}
+.hero-grid { z-index:0; }
+.hero-glow { z-index:0; }
+.hero-content { z-index:1; }
+@keyframes heroAura {
+  from { transform:translate3d(-10px,-8px,0) scale(.94);opacity:.72; }
+  to { transform:translate3d(22px,16px,0) scale(1.08);opacity:1; }
+}
+[data-theme="light"] .hero-page:before {
+  background:radial-gradient(circle,rgba(55,160,180,.22) 0%,rgba(91,157,190,.13) 42%,transparent 72%);
+}
+[data-theme="light"] .hero-page:after {
+  background:radial-gradient(circle,rgba(128,116,210,.16) 0%,rgba(72,147,173,.1) 42%,transparent 72%);
+}
+[data-theme="light"] .brand-mark svg { color:#ffffff;stroke:#ffffff; }
+[data-theme="light"] .skill-icon-tile {
+  color:#ffffff !important;background:linear-gradient(145deg,#347f91,#225c70);
+}
+.rtl,.rtl * { font-family:"Segoe UI",Tahoma,Arial,sans-serif; }
+.rtl .hero-copy h1 {
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;
+  font-size:clamp(52px,6vw,84px);font-weight:750;line-height:1.25;
+  letter-spacing:0;white-space:normal;
+}
+.rtl .page-title h1 {
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;
+  font-size:clamp(34px,4.2vw,54px);font-weight:750;
+  line-height:1.45;letter-spacing:0;
+}
+.rtl .page-description,.rtl .hero-tagline {
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;
+  font-size:clamp(15px,1.35vw,18px);line-height:2;
+}
+.rtl .skill-card-dark h3 {
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;
+  font-size:19px;font-weight:700;line-height:1.7;letter-spacing:0;
+}
+.rtl .skill-card-dark p { font-size:12px;letter-spacing:0; }
+.rtl .detail-row h3,.rtl .project-info h2 {
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-weight:700;line-height:1.55;
+}
+.rtl .detail-row p,.rtl .project-info > p:not(.project-number) {
+  font-size:14px;line-height:2;
+}
+.rtl .about-layout,.rtl .skill-card-dark,.rtl .project-info { text-align:right; }
+.rtl .skill-card-dark { align-items:flex-start; }
+.rtl .skill-card-dark .skill-no { right:auto;left:25px; }
+.rtl .skill-icon-tile { margin-right:0;margin-left:auto; }
+@media (max-width:640px) {
+ .rtl .hero-copy h1 { font-size:clamp(42px,10vw,58px);line-height:1.35; }
+ .rtl .page-title h1 { font-size:clamp(30px,7.8vw,40px);line-height:1.5; }
+ .rtl .page-description,.rtl .hero-tagline { font-size:15px;line-height:1.95; }
+ .rtl .skill-card-dark h3 { font-size:18px; }
+ .hero-page:before { width:85vw;height:85vw;right:-30%;top:-10%; }
+ .hero-page:after { width:70vw;height:70vw;left:-20%;bottom:-18%; }
+}
+@media (prefers-reduced-motion:reduce) {
+ .hero-page:before,.hero-page:after { animation:none; }
+}
