@@ -97,8 +97,8 @@ export default function App() {
       <header className="site-nav">
         <div className="nav-inner">
           <button className="brand" onClick={() => scrollTo('home')} aria-label="Home">
-            <span className="brand-mark">AG</span>
-            <span className="brand-name">Amal Ghazwani</span>
+            <span className="brand-mark"><BarChart3 size={20} strokeWidth={2.2}/></span>
+            <span className="brand-name">{arabic ? "أمل غزواني" : "Amal Ghazwani"}</span>
           </button>
 
           <nav className={menuOpen ? "desktop-nav menu-open" : "desktop-nav"} aria-label={arabic ? "القائمة الرئيسية" : "Main navigation"}>
@@ -133,7 +133,7 @@ export default function App() {
           <div className="hero-glow glow-one" />
           <div className="hero-content page-container">
             <div className={arabic ? 'hero-copy rtl' : 'hero-copy'}>
-              <h1>Amal Ghazwani</h1>
+              <h1>{arabic ? "أمل غزواني" : "Amal Ghazwani"}</h1>
               <p className="hero-tagline">{t.hero.tagline}</p>
               <div className="hero-buttons">
                 <button className="btn btn-primary" onClick={() => scrollTo('projects')}>{t.hero.projects}<ArrowUpRight size={16}/></button>
@@ -156,7 +156,16 @@ export default function App() {
         <section id="skills" className="landing-section inner-page">
           <div className="page-container">
             <SectionTitle arabic={arabic} eyebrow={t.skills.eyebrow} title={t.skills.title} description={arabic ? 'الأدوات والمهارات التي أستخدمها لتحويل البيانات إلى رؤى واضحة.' : 'The tools and skills I use to turn data into clear insights.'}/>
-            <div className="skills-page-grid">{skills.map((skill:string,i:number)=>{const Icon=[FileSpreadsheet,BarChart3,Database,BarChart3,BarChart3,BarChart3,FileSpreadsheet][i] ?? BarChart3;return <div className="skill-card-dark" key={skill}><span className="skill-no">0{i+1}</span><span className="skill-icon-tile"><Icon size={22}/></span><h3>{skill}</h3><p>{arabic ? 'بيانات وتحليلات' : 'Data & Insights'}</p></div>})}</div>
+            <div className="skills-page-grid">{skills.map((skill:string,i:number)=>{
+              const Icon=[FileSpreadsheet,BarChart3,Database,BarChart3,BarChart3,FileSpreadsheet][i] ?? BarChart3;
+              const skillAr:Record<string,string>={'Data Cleaning':'تنظيف البيانات','Data Analysis':'تحليل البيانات','Data Visualization':'تصور البيانات','Microsoft Word':'مايكروسوفت وورد'};
+              const displaySkill=arabic ? (skillAr[skill] ?? skill) : skill;
+              return <div className="skill-card-dark" key={skill}>
+                <span className="skill-no">0{i+1}</span>
+                <span className="skill-icon-tile"><Icon size={22}/></span>
+                <h3>{displaySkill}</h3><p>{arabic ? 'بيانات وتحليلات' : 'Data & Insights'}</p>
+              </div>;
+            })}</div>
           </div>
         </section>
 
