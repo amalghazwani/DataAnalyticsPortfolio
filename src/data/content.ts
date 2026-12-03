@@ -143,11 +143,6 @@ export const projects: Project[] = [
       ],
       insights: [
         {
-          title: 'Sales recovered after the 2015 decline',
-          finding: 'Sales fell 2.8% in 2015, from $484.2K to $470.5K, before recovering to $733.2K in 2017.',
-          recommendation: 'Investigate the factors behind the 2015 decline and identify what supported the later recovery.'
-        },
-        {
           title: 'Sales are growing faster than profit',
           finding: 'In 2017, sales increased by 20.4%, while profit increased by 14.2% compared with 2016.',
           recommendation: 'Protect profit margins by reviewing discounts, pricing, and low-profit products.'
