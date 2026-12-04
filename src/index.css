@@ -2482,3 +2482,20 @@ body {
   opacity:1!important;
   filter:none!important;
 }
+
+
+/* Ensure the two hero rings rotate in clearly opposite directions */
+#home .hero-orbit-one {
+  animation:hero-orbit-clockwise 18s linear infinite!important;
+}
+#home .hero-orbit-two {
+  animation:hero-orbit-anticlockwise 26s linear infinite!important;
+}
+@keyframes hero-orbit-clockwise {
+  from { rotate:0deg; }
+  to { rotate:360deg; }
+}
+@keyframes hero-orbit-anticlockwise {
+  from { rotate:0deg; }
+  to { rotate:-360deg; }
+}
