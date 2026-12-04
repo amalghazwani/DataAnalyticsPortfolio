@@ -2623,3 +2623,72 @@ body {
   background:#6db3c0!important;
   border-color:#6db3c0!important;
 }
+
+
+/* Project buttons stay quiet and transparent like the tool pills until interaction */
+.project-view-btn {
+  color:#8eb5bd!important;
+  background:rgba(92,163,178,.06)!important;
+  border:1px solid rgba(92,163,178,.30)!important;
+  box-shadow:none!important;
+  transform:none;
+}
+.project-view-btn:hover,.project-view-btn:focus-visible,.project-view-btn:active {
+  color:#06121c!important;
+  background:#5ca3b2!important;
+  border-color:#5ca3b2!important;
+  box-shadow:0 8px 24px rgba(92,163,178,.18)!important;
+  transform:translateY(-2px);
+}
+[data-theme="light"] .project-view-btn {
+  color:#286d7c!important;
+  background:rgba(57,137,155,.06)!important;
+  border:1px solid rgba(57,137,155,.28)!important;
+  box-shadow:none!important;
+}
+[data-theme="light"] .project-view-btn:hover,
+[data-theme="light"] .project-view-btn:focus-visible,
+[data-theme="light"] .project-view-btn:active {
+  color:#fff!important;
+  background:#39899b!important;
+  border-color:#39899b!important;
+}
+
+/* Softer turquoise light, tucked into the upper corner on small screens */
+@media (max-width:640px) {
+  body {
+    background:
+      radial-gradient(ellipse 72% 38% at 0% 0%,rgba(50,214,208,.075) 0%,transparent 76%),
+      radial-gradient(ellipse 70% 42% at 100% 100%,rgba(29,113,139,.035) 0%,transparent 78%),
+      #061426!important;
+  }
+  #home.hero-page:before {
+    width:76vw!important;height:76vw!important;
+    top:-24%!important;left:-28%!important;right:auto!important;
+    background:radial-gradient(circle,rgba(50,214,208,.10) 0%,rgba(50,214,208,.035) 42%,transparent 72%)!important;
+  }
+  #home.hero-page:after {
+    width:54vw!important;height:54vw!important;
+    bottom:-34%!important;right:-28%!important;left:auto!important;
+    background:radial-gradient(circle,rgba(50,214,208,.045) 0%,transparent 72%)!important;
+  }
+  .glow-one { opacity:.38!important; }
+}
+
+/* Smaller, neatly nested circular hero rings, moving in opposite directions */
+#home .hero-orbit-one {
+  width:72%!important;height:72%!important;
+  left:14%!important;top:14%!important;
+  border-radius:50%!important;
+  animation:hero-orbit-clockwise 22s linear infinite!important;
+}
+#home .hero-orbit-two {
+  width:60%!important;height:60%!important;
+  left:20%!important;top:20%!important;
+  border-radius:50%!important;
+  animation:hero-orbit-anticlockwise 30s linear infinite!important;
+}
+@media (max-width:900px) {
+  #home .hero-orbit-one { width:72%!important;height:72%!important;left:14%!important;top:14%!important; }
+  #home .hero-orbit-two { width:60%!important;height:60%!important;left:20%!important;top:20%!important; }
+}
