@@ -3053,3 +3053,30 @@ body {
   color:#173c4d!important;
   font-weight:800!important;
 }
+
+
+/* Consistent emphasis for standout entities and metrics in project findings/recommendations */
+.project-insight p strong,
+.project-insight h4 strong {
+  font-weight:850!important;
+  font-size:1.07em!important;
+  color:#173c4d!important;
+  letter-spacing:inherit!important;
+}
+[data-theme="light"] .project-insight p strong,
+[data-theme="light"] .project-insight h4 strong {
+  color:#173c4d!important;
+  font-weight:850!important;
+}
+[data-theme="dark"] .project-insight p strong,
+[data-theme="dark"] .project-insight h4 strong {
+  color:#62d6d2!important;
+  font-weight:850!important;
+}
+.project-insight .project-recommendation > strong:first-child {
+  color:inherit!important;
+  font-size:inherit!important;
+  font-weight:800!important;
+}
+[data-theme="light"] .project-insight .project-recommendation > strong:first-child { color:#244e60!important; }
+[data-theme="dark"] .project-insight .project-recommendation > strong:first-child { color:#62d6d2!important; }
