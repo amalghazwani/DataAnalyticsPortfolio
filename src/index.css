@@ -2781,3 +2781,21 @@ body {
 @media (prefers-reduced-motion:reduce) {
   #home .hero-orbit-three { animation:none!important; }
 }
+
+
+/* Arabic hero name: use a clear Arabic-capable font and reserve room for yaa dots */
+#home .hero-copy.rtl h1 {
+  font-family:Tahoma,"Arial",sans-serif!important;
+  font-weight:700!important;
+  line-height:1.5!important;
+  padding-bottom:.12em!important;
+  overflow:visible!important;
+  letter-spacing:0!important;
+  -webkit-text-fill-color:transparent;
+}
+@media (max-width:900px) {
+  #home .hero-copy.rtl h1 {
+    line-height:1.5!important;
+    padding-bottom:.16em!important;
+  }
+}
