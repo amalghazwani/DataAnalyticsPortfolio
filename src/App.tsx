@@ -285,12 +285,12 @@ export default function App() {
                   <button className="btn btn-primary" onClick={() => scrollTo('projects')}>{t.hero.projects}<ArrowUpRight size={16}/></button>
                   <button className="btn btn-outline" onClick={() => scrollTo('contact')}>{t.hero.contact}</button>
                 </div>
-                <div className="hero-specialties" aria-label={arabic ? 'مجالات العمل' : 'Areas of focus'}>
-                  <span><Database size={17}/>{arabic ? 'تحليل البيانات' : 'Data Analysis'}</span>
+                <div className="hero-specialties" aria-label={arabic ? 'المهارات والأدوات' : 'Tools and skills'}>
+                  <span><FileSpreadsheet size={17}/>Excel</span>
                   <i />
-                  <span><BarChart3 size={17}/>{arabic ? 'تصوير البيانات' : 'Visualization'}</span>
+                  <span><BarChart3 size={17}/>Power BI</span>
                   <i />
-                  <span><WandSparkles size={17}/>{arabic ? 'رؤى الأعمال' : 'Business Insights'}</span>
+                  <span><PieChart size={17}/>{arabic ? 'تصوير البيانات' : 'Data Visualization'}</span>
                 </div>
               </div>
               <div className="hero-art" aria-hidden="true">
