@@ -254,7 +254,7 @@ export default function App() {
             <SectionTitle arabic={arabic} eyebrow={t.skills.eyebrow} title={t.skills.title} description={arabic ? 'الأدوات والمهارات التي أستخدمها لتحويل البيانات إلى رؤى واضحة.' : 'The tools and skills I use to turn data into clear insights.'}/>
             <div className="skills-page-grid">{skills.map((skill:string,i:number)=>{
               const Icon=[FileSpreadsheet,BarChart3,WandSparkles,Search,PieChart,FileText][i] ?? BarChart3;
-              const skillAr:Record<string,string>={'Data Cleaning':'تنظيف البيانات','Data Analysis':'تحليل البيانات','Data Visualization':'تصور البيانات','Microsoft Word':'مايكروسوفت وورد'};
+              const skillAr:Record<string,string>={'Data Cleaning':'تنظيف البيانات','Data Analysis':'تحليل البيانات','Data Visualization':'تصور البيانات'};
               const displaySkill=arabic ? (skillAr[skill] ?? skill) : skill;
               return <div className="skill-card-dark" key={skill}>
                 <span className="skill-no">0{i+1}</span>
