@@ -1308,3 +1308,30 @@ html { scroll-behavior:smooth; scroll-padding-top:74px; }
   opacity:1;
   font-weight:800;
 }
+
+/* Section eyebrow labels: refined rounded pills instead of loose small text */
+.page-container > .page-title .eyebrow,
+.page-container .eyebrow {
+  display:inline-flex;
+  align-items:center;
+  width:max-content;
+  max-width:100%;
+  gap:0;
+  padding:9px 16px;
+  margin:0 0 18px;
+  border:1px solid rgba(92,163,178,.48);
+  border-radius:999px;
+  background:rgba(92,163,178,.09);
+  color:#8fcbd4;
+  font-size:11px;
+  font-weight:800;
+  line-height:1.25;
+  letter-spacing:.16em;
+}
+.eyebrow span { display:none; }
+[data-theme="light"] .eyebrow {
+  color:#286d7c;
+  border-color:rgba(40,109,124,.34);
+  background:rgba(57,137,155,.09);
+  font-size:11px;
+}
