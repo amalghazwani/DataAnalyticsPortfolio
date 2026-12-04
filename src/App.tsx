@@ -8,6 +8,13 @@ type Section = typeof sections[number];
 
 const projectImageSrc = (image?: string) => `${import.meta.env.BASE_URL}${(image ?? '').replace(/^\/+/, '')}`;
 
+const formatKeyFigures = (value: string) => {
+  const figurePattern = /(\$\s?\d[\d,]*(?:\.\d+)?(?:\s?[KMB])?|\d[\d,]*(?:\.\d+)?\s?%|\d[\d,]*(?:\.\d+)?\s?(?:ألف|مليون)\s?دولار|\d[\d,]*(?:\.\d+)?\s?دولار(?:ًا)?)/g;
+  return value.split(figurePattern).map((part, index) =>
+    figurePattern.test(part) ? <strong key={index}>{part}</strong> : part
+  );
+};
+
 const labels: Record<Section, { en: string; ar: string }> = {
   home: { en: 'Home', ar: 'الرئيسية' },
   about: { en: 'About', ar: 'نبذة' },
@@ -399,7 +406,7 @@ export default function App() {
                         <article className="project-insight" key={index}>
                           <h4>{String(index+1).padStart(2,'0')} · {insight.title}</h4>
                           <p>{insight.finding}</p>
-                          <p className="project-recommendation"><strong>{arabic ? 'التوصية:' : 'Recommendation:'}</strong> {insight.recommendation}</p>
+                          <p className="project-recommendation"><strong>{arabic ? 'التوصية:' : 'Recommendation:'}</strong> {formatKeyFigures(insight.recommendation)}</p>
                         </article>
                       ))}
                     </div>
