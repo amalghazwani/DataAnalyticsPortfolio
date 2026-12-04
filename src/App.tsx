@@ -275,7 +275,6 @@ export default function App() {
         }}>
           <div className="hero-grid" />
           <div className="hero-glow glow-one" />
-          <div className="hero-wave-lines" aria-hidden="true"><svg viewBox="0 0 1440 360" preserveAspectRatio="none"><path d="M-80 210 C260 175 470 175 720 210 S1160 245 1520 205"/><path d="M-80 230 C260 195 470 195 720 230 S1160 265 1520 225"/><path d="M-80 250 C260 215 470 215 720 250 S1160 285 1520 245"/><path d="M-80 270 C260 235 470 235 720 270 S1160 305 1520 265"/></svg></div>
           <div className="hero-content page-container">
             <div className={arabic ? 'hero-copy rtl' : 'hero-copy'}>
               <h1>{arabic ? "أمل غزواني" : "Amal Ghazwani"}</h1>
