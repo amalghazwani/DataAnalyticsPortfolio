@@ -86,7 +86,7 @@ export const projects: Project[] = [
     description:
       'An exploratory Excel analysis of retail revenue, product categories, sales channels, and returns.',
     image: '/projects/retail-sales.png',
-    video: '', // Add the walkthrough video path here when the recording is ready.
+    video: '/projects/SalesRetail_demo.mp4',
     details: {
       overview: 'This project analyzes 7,000 synthetic retail order lines in Excel to understand revenue performance, product demand, sales channels, and returned orders.',
       analysis: [
