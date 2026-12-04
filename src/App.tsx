@@ -297,6 +297,7 @@ export default function App() {
                 <div className="hero-art-halo" />
                 <div className="hero-orbit hero-orbit-one"><b /><b /></div>
                 <div className="hero-orbit hero-orbit-two"><b /></div>
+                <div className="hero-orbit hero-orbit-three"><b /></div>
                 <div className="hero-glass-card hero-chart-card">
                   <div className="hero-chart-top"><span /><span /><span /></div>
                   <div className="hero-bars"><i /><i /><i /><i /><i /></div>
