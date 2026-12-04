@@ -1487,3 +1487,15 @@ html { scroll-behavior:smooth; scroll-padding-top:74px; }
 @media (prefers-reduced-motion:reduce) {
   .inner-page.line-active .page-title .eyebrow span { animation:none;width:19px;flex-basis:19px; }
 }
+
+/* Place the scroll progress line directly beneath the fixed navigation bar */
+.scroll-progress {
+  top:74px;
+  z-index:51;
+}
+@media (max-width:768px) {
+  .scroll-progress { top:66px; }
+}
+@media (max-width:480px) {
+  .scroll-progress { top:62px; }
+}
