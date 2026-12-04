@@ -1456,3 +1456,34 @@ html { scroll-behavior:smooth; scroll-padding-top:74px; }
   .inner-page.is-visible::before { animation:none; }
   .page-container .page-title .eyebrow span { transition:none; }
 }
+
+
+/* Refine section labels and replay light-line animations on every entry */
+.page-container .page-title .eyebrow {
+  flex-direction:row;
+}
+.page-container .page-title .eyebrow span {
+  order:2;
+  flex:0 0 0;
+  width:0;
+  margin:0 0 0 9px;
+  transition:none;
+}
+.inner-page.line-active .page-title .eyebrow span {
+  animation:eyebrow-line-draw .58s cubic-bezier(.2,.75,.25,1) both;
+}
+@keyframes eyebrow-line-draw {
+  0% { width:0;flex-basis:0;opacity:0; }
+  25% { opacity:1; }
+  100% { width:19px;flex-basis:19px;opacity:1; }
+}
+.inner-page.line-active::before {
+  animation:section-light-pass .82s ease-out both;
+}
+[data-theme="light"] .page-container .page-title .eyebrow span {
+  background:#39899b;
+  box-shadow:0 0 5px rgba(57,137,155,.35);
+}
+@media (prefers-reduced-motion:reduce) {
+  .inner-page.line-active .page-title .eyebrow span { animation:none;width:19px;flex-basis:19px; }
+}
