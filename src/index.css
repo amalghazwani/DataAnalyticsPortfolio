@@ -1335,3 +1335,11 @@ html { scroll-behavior:smooth; scroll-padding-top:74px; }
   background:rgba(57,137,155,.09);
   font-size:11px;
 }
+
+/* Stronger contrast for section eyebrow pills in light mode */
+[data-theme="light"] .page-container .eyebrow {
+  color:#c9f0f2;
+  background:linear-gradient(145deg,#173b4b,#102d3b);
+  border-color:rgba(40,109,124,.72);
+  box-shadow:0 5px 14px rgba(23,59,75,.14);
+}
