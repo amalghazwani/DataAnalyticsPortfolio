@@ -177,7 +177,9 @@ export default function App() {
     ? '/projects/SuperStore_demo.mov'
     : selectedProject?.image === '/projects/travel-dashboard.png'
       ? '/projects/Travel Analytic_demo.mov'
-      : null;
+      : selectedProject?.image === '/projects/adidas-sales.png'
+        ? '/projects/Adidas Sales_demo.mp4'
+        : null;
 
   return (
     <div className="site-shell landing-site" data-theme={theme}>
@@ -302,7 +304,7 @@ export default function App() {
         <div className="project-modal-backdrop" role="presentation" onClick={() => setSelectedProject(null)}>
           <section className="project-modal" role="dialog" aria-modal="true" aria-label={selectedProject.name} onClick={event => event.stopPropagation()}>
             <button className="project-modal-close" onClick={() => setSelectedProject(null)} aria-label={arabic ? "إغلاق" : "Close"}><X size={20}/></button>
-            <div className={selectedVideo ? 'project-modal-media project-modal-media-video' : 'project-modal-image'}><div className="project-modal-image"><img src={projectImageSrc(selectedProject.image)} alt={selectedProject.name}/></div>{selectedVideo && <div className="project-modal-video"><video controls playsInline preload="metadata" aria-label={arabic ? 'عرض توضيحي للمشروع' : 'Project walkthrough'}><source src={projectImageSrc(selectedVideo)} type="video/quicktime"/>{arabic ? 'متصفحك لا يدعم تشغيل الفيديو.' : 'Your browser does not support video playback.'}</video></div>}</div>
+            <div className={selectedVideo ? 'project-modal-media project-modal-media-video' : 'project-modal-image'}><div className="project-modal-image"><img src={projectImageSrc(selectedProject.image)} alt={selectedProject.name}/></div>{selectedVideo && <div className="project-modal-video"><video controls playsInline preload="metadata" aria-label={arabic ? 'عرض توضيحي للمشروع' : 'Project walkthrough'}><source src={projectImageSrc(selectedVideo)}/>{arabic ? 'متصفحك لا يدعم تشغيل الفيديو.' : 'Your browser does not support video playback.'}</video></div>}</div>
             <div className="project-modal-info">
               <div className="tool-row">{selectedProject.tools.map(tool=><span key={tool}>{tool}</span>)}</div>
               <h2>{selectedProject.name}</h2><p>{selectedProject.description}</p>
