@@ -631,28 +631,28 @@ html { scroll-behavior:smooth; scroll-padding-top:74px; }
 [data-theme="light"] .skill-icon-tile {
   color:#ffffff !important;background:linear-gradient(145deg,#347f91,#225c70);
 }
-.rtl,.rtl * { font-family:"Segoe UI",Tahoma,Arial,sans-serif; }
+.rtl,.rtl * { font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif; }
 .rtl .hero-copy h1 {
-  font-family:"Segoe UI",Tahoma,Arial,sans-serif;
+  font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;
   font-size:clamp(52px,6vw,84px);font-weight:750;line-height:1.25;
   letter-spacing:0;white-space:normal;
 }
 .rtl .page-title h1 {
-  font-family:"Segoe UI",Tahoma,Arial,sans-serif;
+  font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;
   font-size:clamp(34px,4.2vw,54px);font-weight:750;
   line-height:1.45;letter-spacing:0;
 }
 .rtl .page-description,.rtl .hero-tagline {
-  font-family:"Segoe UI",Tahoma,Arial,sans-serif;
+  font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;
   font-size:clamp(15px,1.35vw,18px);line-height:2;
 }
 .rtl .skill-card-dark h3 {
-  font-family:"Segoe UI",Tahoma,Arial,sans-serif;
+  font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;
   font-size:19px;font-weight:700;line-height:1.7;letter-spacing:0;
 }
 .rtl .skill-card-dark p { font-size:12px;letter-spacing:0; }
 .rtl .detail-row h3,.rtl .project-info h2 {
-  font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-weight:700;line-height:1.55;
+  font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;font-weight:700;line-height:1.55;
 }
 .rtl .detail-row p,.rtl .project-info > p:not(.project-number) {
   font-size:14px;line-height:2;
