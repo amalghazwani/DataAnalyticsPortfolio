@@ -3256,3 +3256,20 @@ body {
   color:#526b7d!important;
   font-weight:800!important;
 }
+
+
+/* All emphasized values in project findings and recommendations use the same grey bold style */
+[data-theme="dark"] .project-insight p strong,
+[data-theme="dark"] .project-insight p strong *,
+[data-theme="dark"] .project-insight p.project-recommendation strong,
+[data-theme="dark"] .project-insight p.project-recommendation strong * {
+  color:#aebdc8!important;
+  font-weight:800!important;
+}
+[data-theme="light"] .project-insight p strong,
+[data-theme="light"] .project-insight p strong *,
+[data-theme="light"] .project-insight p.project-recommendation strong,
+[data-theme="light"] .project-insight p.project-recommendation strong * {
+  color:#526b7d!important;
+  font-weight:800!important;
+}
