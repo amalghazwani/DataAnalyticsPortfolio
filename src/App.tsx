@@ -128,6 +128,7 @@ export default function App() {
   const [footerMenuOpen, setFooterMenuOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [selectedCertificate, setSelectedCertificate] = useState<{ title: string; src: string } | null>(null);
+  const [certificateZoom, setCertificateZoom] = useState(1);
   const [showIntro, setShowIntro] = useState(true);
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {
     try { return localStorage.getItem('theme') === 'light' ? 'light' : 'dark'; } catch { return 'dark'; }
@@ -425,7 +426,7 @@ export default function App() {
                     </div>
                   </div>
                   <div className="project-certificates-grid">
-                    <button type="button" className="project-certificate-card" onClick={() => setSelectedCertificate({ title: arabic ? 'شهادة إتمام المشروع' : 'Project Completion Certificate', src: projectImageSrc('projects/adidas project completion certificate.pdf') })}>
+                    <button type="button" className="project-certificate-card" onClick={() => { setCertificateZoom(1); setSelectedCertificate({ title: arabic ? 'شهادة إتمام المشروع' : 'Project Completion Certificate', src: projectImageSrc('projects/adidas project completion certificate.pdf') }); }}>
                       <span className="project-certificate-number">01</span>
                       <span className="project-certificate-copy">
                         <strong>{arabic ? 'شهادة إتمام المشروع' : 'Project Completion Certificate'}</strong>
@@ -433,7 +434,7 @@ export default function App() {
                       </span>
                       <Search size={17}/>
                     </button>
-                    <button type="button" className="project-certificate-card" onClick={() => setSelectedCertificate({ title: arabic ? 'شهادة الحضور' : 'Attendance Certificate', src: projectImageSrc('projects/adidas attendance certificate.pdf') })}>
+                    <button type="button" className="project-certificate-card" onClick={() => { setCertificateZoom(1); setSelectedCertificate({ title: arabic ? 'شهادة الحضور' : 'Attendance Certificate', src: projectImageSrc('projects/adidas attendance certificate.pdf') }); }}>
                       <span className="project-certificate-number">02</span>
                       <span className="project-certificate-copy">
                         <strong>{arabic ? 'شهادة الحضور' : 'Attendance Certificate'}</strong>
@@ -454,9 +455,15 @@ export default function App() {
           <section className="certificate-viewer" role="dialog" aria-modal="true" aria-label={selectedCertificate.title} onClick={event => event.stopPropagation()}>
             <div className="certificate-viewer-header">
               <h3>{selectedCertificate.title}</h3>
-              <button type="button" onClick={() => setSelectedCertificate(null)} aria-label={arabic ? 'إغلاق الشهادة' : 'Close certificate'}><X size={20}/></button>
+              <div className="certificate-viewer-controls">
+                <button type="button" onClick={() => setCertificateZoom(value => Math.max(0.75, Number((value - 0.15).toFixed(2))))} disabled={certificateZoom <= 0.75} aria-label={arabic ? 'تصغير الشهادة' : 'Zoom out'}>−</button>
+                <span>{Math.round(certificateZoom * 100)}%</span>
+                <button type="button" onClick={() => setCertificateZoom(value => Math.min(2.5, Number((value + 0.15).toFixed(2))))} disabled={certificateZoom >= 2.5} aria-label={arabic ? 'تكبير الشهادة' : 'Zoom in'}>+</button>
+                <button type="button" onClick={() => setSelectedCertificate(null)} aria-label={arabic ? 'إغلاق الشهادة' : 'Close certificate'}><X size={20}/></button>
+              </div>
             </div>
-            <iframe src={selectedCertificate.src} title={selectedCertificate.title} />
+            <div className="certificate-viewer-canvas">
+              <iframe src={selectedCertificate.src + '#toolbar=0&navpanes=0&scrollbar=0'} title={selectedCertificate.title} style={{ transform: `scale(${certificateZoom})`, transformOrigin: 'top center', width: `${100 / certificateZoom}%`, height: `${100 / certificateZoom}%` }} />
           </section>
         </div>
       )}
