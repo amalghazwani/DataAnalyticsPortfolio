@@ -193,40 +193,7 @@ const projectArabic: Record<string, { name: string; description: string; labels:
 
 
 function CertificateViewer({ title, src, arabic, onClose }: { title: string; src: string; arabic: boolean; onClose: () => void }) {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [zoom, setZoom] = useState(1);
-  const [error, setError] = useState(false);
-
-  useEffect(() => {
-    let cancelled = false;
-    let renderTask: { cancel: () => void } | undefined;
-    const draw = async () => {
-      try {
-        const pdfjsUrl = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.min.mjs';
-        const pdfjs: any = await import(/* @vite-ignore */ pdfjsUrl);
-        pdfjs.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.worker.min.mjs';
-        const response = await fetch(src);
-        if (!response.ok) throw new Error('Certificate unavailable');
-        const bytes = await response.arrayBuffer();
-        const pdf = await pdfjs.getDocument({ data: bytes }).promise;
-        const page = await pdf.getPage(1);
-        if (cancelled || !canvasRef.current) return;
-        const viewport = page.getViewport({ scale: 1.35 * zoom });
-        const canvas = canvasRef.current;
-        const context = canvas.getContext('2d');
-        if (!context) return;
-        canvas.width = viewport.width;
-        canvas.height = viewport.height;
-        renderTask = page.render({ canvasContext: context, viewport });
-        await (renderTask as any).promise;
-      } catch {
-        if (!cancelled) setError(true);
-      }
-    };
-    setError(false);
-    draw();
-    return () => { cancelled = true; renderTask?.cancel(); };
-  }, [src, zoom]);
+  const [zoom, setZoom] = useState(100);
 
   return (
     <div className="certificate-viewer-backdrop" role="presentation" onClick={onClose}>
@@ -234,14 +201,31 @@ function CertificateViewer({ title, src, arabic, onClose }: { title: string; src
         <div className="certificate-viewer-header">
           <h3>{title}</h3>
           <div className="certificate-viewer-controls">
-            <button type="button" onClick={() => setZoom(value => Math.max(.65, Number((value - .15).toFixed(2))))} disabled={zoom <= .65} aria-label={arabic ? 'تصغير الشهادة' : 'Zoom out'}>−</button>
-            <span>{Math.round(zoom * 100)}%</span>
-            <button type="button" onClick={() => setZoom(value => Math.min(2.5, Number((value + .15).toFixed(2))))} disabled={zoom >= 2.5} aria-label={arabic ? 'تكبير الشهادة' : 'Zoom in'}>+</button>
+            <button type="button" onClick={() => setZoom(value => Math.max(10, value - 5))} disabled={zoom <= 10} aria-label={arabic ? 'تصغير الشهادة' : 'Zoom out'}>−</button>
+            <input
+              className="certificate-zoom-slider"
+              type="range"
+              min="10"
+              max="300"
+              step="1"
+              value={zoom}
+              onChange={event => setZoom(Number(event.target.value))}
+              aria-label={arabic ? 'مستوى تكبير الشهادة' : 'Certificate zoom level'}
+            />
+            <span className="certificate-zoom-value">{zoom}%</span>
+            <button type="button" onClick={() => setZoom(value => Math.min(300, value + 5))} disabled={zoom >= 300} aria-label={arabic ? 'تكبير الشهادة' : 'Zoom in'}>+</button>
             <button type="button" onClick={onClose} aria-label={arabic ? 'إغلاق الشهادة' : 'Close certificate'}><X size={20}/></button>
           </div>
         </div>
         <div className="certificate-viewer-canvas">
-          {error ? <p className="certificate-viewer-error">{arabic ? 'تعذر عرض الشهادة. حاولي مرة أخرى.' : 'Could not display this certificate. Please try again.'}</p> : <canvas ref={canvasRef} aria-label={title} />}
+          <div className="certificate-native-frame" style={{ transform: `scale(${zoom / 100})` }}>
+            <iframe
+              key={src}
+              src={`${src}#toolbar=0&navpanes=0&scrollbar=0&view=Fit`}
+              title={title}
+              loading="eager"
+            />
+          </div>
         </div>
       </section>
     </div>
