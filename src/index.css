@@ -1709,3 +1709,38 @@ html { scroll-behavior:smooth; scroll-padding-top:74px; }
 @media (prefers-reduced-motion:reduce) {
   .hero-page::before,.hero-page::after { animation:none;opacity:.28; }
 }
+
+/* Heading accent: brightest beside the label, fading outward */
+.page-container .page-title .eyebrow span {
+  background:linear-gradient(90deg,
+    rgba(130,211,219,.96) 0%,
+    rgba(105,189,200,.72) 48%,
+    rgba(92,163,178,.10) 100%) !important;
+  box-shadow:0 0 6px rgba(92,163,178,.30),0 0 11px rgba(92,163,178,.12);
+}
+[data-theme="light"] .page-container .page-title .eyebrow span {
+  background:linear-gradient(90deg,
+    rgba(57,137,155,.94) 0%,
+    rgba(57,137,155,.62) 48%,
+    rgba(57,137,155,.10) 100%) !important;
+  box-shadow:0 0 5px rgba(57,137,155,.24),0 0 9px rgba(57,137,155,.10);
+}
+
+/* Scroll progress: understated, fine, and softly luminous */
+.scroll-progress {
+  height:2px;
+}
+.scroll-progress > span {
+  background:linear-gradient(90deg,
+    rgba(92,163,178,.12) 0%,
+    rgba(92,163,178,.38) 48%,
+    rgba(121,200,210,.58) 100%);
+  box-shadow:0 0 4px rgba(92,163,178,.18),0 0 8px rgba(92,163,178,.08);
+}
+[data-theme="light"] .scroll-progress > span {
+  background:linear-gradient(90deg,
+    rgba(57,137,155,.10) 0%,
+    rgba(57,137,155,.32) 48%,
+    rgba(57,137,155,.52) 100%);
+  box-shadow:0 0 4px rgba(57,137,155,.15),0 0 8px rgba(57,137,155,.07);
+}
