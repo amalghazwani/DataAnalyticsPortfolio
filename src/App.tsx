@@ -190,7 +190,7 @@ export default function App() {
               </div>
               <div className="hero-visual" aria-hidden="true">
                 <div className="hero-visual-card">
-                  <div className="hero-visual-top"><span>DATA / INSIGHTS</span><span className="live-dot">LIVE</span></div>
+                  <div className="hero-visual-top"><span>{arabic ? "بيانات / رؤى" : "DATA / INSIGHTS"}</span><span className="live-dot">{arabic ? "مباشر" : "LIVE"}</span></div>
                   <div className="hero-chart-area">
                     <div className="hero-chart-grid"><i/><i/><i/><i/></div>
                     <svg className="hero-chart-line" viewBox="0 0 420 190" preserveAspectRatio="none">
@@ -200,7 +200,7 @@ export default function App() {
                     </svg>
                     <div className="hero-bars">{[28,48,38,66,52,82,60,96,74,112,88,126].map((h,i)=><span key={i} style={{height:h}}/>)}</div>
                   </div>
-                  <div className="hero-visual-bottom"><span>SALES</span><strong>+20.4%</strong><span>PROFIT</span><strong>+14.2%</strong></div>
+                  <div className="hero-visual-bottom"><span>{arabic ? "المبيعات" : "SALES"}</span><strong>+20.4%</strong><span>{arabic ? "الأرباح" : "PROFIT"}</span><strong>+14.2%</strong></div>
                   <div className="hero-orbit orbit-one"/><div className="hero-orbit orbit-two"/>
                 </div>
               </div>
