@@ -1744,3 +1744,75 @@ html { scroll-behavior:smooth; scroll-padding-top:74px; }
     rgba(57,137,155,.52) 100%);
   box-shadow:0 0 4px rgba(57,137,155,.15),0 0 8px rgba(57,137,155,.07);
 }
+
+/* Make the Projects/section title accent finer and a little longer */
+.page-container .page-title .eyebrow span {
+  height:1px !important;
+  width:34px;
+  flex-basis:34px;
+  box-shadow:0 0 4px rgba(92,163,178,.24),0 0 8px rgba(92,163,178,.10);
+}
+.inner-page.line-active .page-title .eyebrow span {
+  animation:eyebrow-line-draw-refined .78s cubic-bezier(.2,.75,.25,1) both;
+}
+@keyframes eyebrow-line-draw-refined {
+  0% { width:0;flex-basis:0;opacity:0; }
+  24% { opacity:1; }
+  100% { width:34px;flex-basis:34px;opacity:1; }
+}
+[data-theme="light"] .page-container .page-title .eyebrow span {
+  height:1px !important;
+  box-shadow:0 0 4px rgba(57,137,155,.20),0 0 7px rgba(57,137,155,.08);
+}
+
+/* Clearly visible but soft ambient light on the hero's upper and lower right corners */
+.hero-page {
+  isolation:isolate;
+}
+.hero-page::before,
+.hero-page::after {
+  z-index:0;
+  width:min(560px,90vw);
+  height:min(560px,90vw);
+  filter:blur(92px);
+  opacity:0;
+  background:radial-gradient(ellipse at center,
+    rgba(92,163,178,.28) 0%,
+    rgba(92,163,178,.16) 24%,
+    rgba(92,163,178,.07) 48%,
+    rgba(92,163,178,0) 74%);
+  animation:hero-corner-glow-visible 8s ease-in-out infinite;
+}
+.hero-page::before {
+  top:-210px;
+  right:-170px;
+  animation-delay:0s;
+}
+.hero-page::after {
+  top:auto;
+  right:-190px;
+  bottom:-230px;
+  background:radial-gradient(ellipse at center,
+    rgba(92,163,178,.24) 0%,
+    rgba(92,163,178,.13) 26%,
+    rgba(92,163,178,.06) 50%,
+    rgba(92,163,178,0) 74%);
+  animation-delay:4s;
+}
+@keyframes hero-corner-glow-visible {
+  0%,8% { opacity:0;transform:scale(.92); }
+  24%,42% { opacity:1;transform:scale(1); }
+  58%,100% { opacity:0;transform:scale(1.08); }
+}
+[data-theme="light"] .hero-page::before,
+[data-theme="light"] .hero-page::after {
+  background:radial-gradient(ellipse at center,
+    rgba(57,137,155,.22) 0%,
+    rgba(57,137,155,.12) 26%,
+    rgba(57,137,155,.05) 50%,
+    rgba(57,137,155,0) 74%);
+}
+@media (prefers-reduced-motion:reduce) {
+  .hero-page::before,.hero-page::after { animation:none;opacity:.45; }
+  .inner-page.line-active .page-title .eyebrow span { animation:none;width:34px;flex-basis:34px; }
+}
