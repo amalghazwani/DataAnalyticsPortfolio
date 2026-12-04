@@ -1559,3 +1559,68 @@ html { scroll-behavior:smooth; scroll-padding-top:74px; }
 @media (prefers-reduced-motion:reduce) {
   .intro-light-line { animation:none;opacity:0;transform:scaleX(1); }
 }
+
+/* Softer progress endpoint: glow only, no circular marker */
+.scroll-progress > span::after { content:none!important; }
+
+/* Section eyebrow accent: a drawn teal stroke with a subtle moving shimmer */
+.page-container .page-title .eyebrow span {
+  position:relative;
+  height:2px;
+  border-radius:999px;
+  overflow:hidden;
+  background:linear-gradient(90deg,rgba(92,163,178,.22),#69bdc8 72%,rgba(130,211,219,.9));
+  box-shadow:0 0 5px rgba(92,163,178,.22);
+}
+.page-container .page-title .eyebrow span::after {
+  content:"";
+  position:absolute;
+  top:0;bottom:0;left:-45%;
+  width:42%;
+  background:linear-gradient(90deg,transparent,rgba(224,255,255,.95),transparent);
+  filter:blur(.4px);
+  opacity:0;
+}
+.inner-page.line-active .page-title .eyebrow span { animation:eyebrow-line-draw .72s cubic-bezier(.2,.75,.25,1) both; }
+.inner-page.line-active .page-title .eyebrow span::after { animation:eyebrow-shimmer .9s ease-out .12s both; }
+@keyframes eyebrow-shimmer {
+  0% { left:-45%;opacity:0; }
+  18% { opacity:.9; }
+  100% { left:110%;opacity:0; }
+}
+
+/* A centered luminous divider at the start of every content section */
+.landing-section.inner-page { position:relative; }
+.landing-section.inner-page::before {
+  content:"";
+  position:absolute;
+  top:0;left:50%;
+  width:min(150px,38vw);
+  height:2px;
+  border-radius:999px;
+  opacity:0;
+  transform:translateX(-50%) scaleX(0);
+  transform-origin:center;
+  background:linear-gradient(90deg,rgba(92,163,178,0),rgba(92,163,178,.48) 20%,#79c8d2 50%,rgba(92,163,178,.48) 80%,rgba(92,163,178,0));
+  box-shadow:0 0 5px rgba(92,163,178,.28),0 0 13px rgba(92,163,178,.12);
+}
+.landing-section.inner-page.line-active::before { animation:section-divider-draw .95s cubic-bezier(.2,.72,.25,1) both; }
+@keyframes section-divider-draw {
+  0% { opacity:0;transform:translateX(-50%) scaleX(0); }
+  20% { opacity:.8; }
+  75% { opacity:.72;transform:translateX(-50%) scaleX(1); }
+  100% { opacity:0;transform:translateX(-50%) scaleX(1); }
+}
+[data-theme="light"] .page-container .page-title .eyebrow span {
+  background:linear-gradient(90deg,rgba(57,137,155,.2),#39899b 72%,rgba(57,137,155,.88));
+}
+[data-theme="light"] .page-container .page-title .eyebrow span::after {
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.95),transparent);
+}
+[data-theme="light"] .landing-section.inner-page::before {
+  background:linear-gradient(90deg,rgba(57,137,155,0),rgba(57,137,155,.48) 20%,#39899b 50%,rgba(57,137,155,.48) 80%,rgba(57,137,155,0));
+}
+@media (prefers-reduced-motion:reduce) {
+  .inner-page.line-active .page-title .eyebrow span::after { animation:none; }
+  .landing-section.inner-page.line-active::before { animation:none;opacity:.55;transform:translateX(-50%) scaleX(1); }
+}
