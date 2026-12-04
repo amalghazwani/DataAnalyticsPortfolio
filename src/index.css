@@ -2368,3 +2368,69 @@ html { scroll-behavior:smooth; scroll-padding-top:74px; }
   #home .hero-orbit-one,
   #home .hero-orbit-two { animation:none!important; }
 }
+
+
+/* Deep navy atmosphere across the portfolio, with soft turquoise and white light */
+:root {
+  --bg:#061426;
+  --bg-deep:#040e1d;
+  --panel:#0b1d34;
+  --panel-2:#102744;
+  --line:rgba(148,190,218,.16);
+  --line-strong:rgba(148,190,218,.25);
+  --text:#edf5fb;
+  --muted:#9aafc4;
+  --soft:#6f879f;
+  --accent:#5eead4;
+  --accent-soft:rgba(94,234,212,.12);
+}
+html { background:#061426!important; }
+body {
+  background:
+    radial-gradient(ellipse at 14% 12%,rgba(31,126,151,.18) 0%,transparent 38%),
+    radial-gradient(ellipse at 82% 24%,rgba(255,255,255,.055) 0%,transparent 32%),
+    radial-gradient(ellipse at 52% 78%,rgba(24,91,132,.13) 0%,transparent 42%),
+    #061426!important;
+  background-attachment:fixed!important;
+}
+.site-shell { background:transparent!important; }
+.site-nav { background:rgba(4,14,29,.88)!important;border-color:rgba(148,190,218,.13)!important; }
+#home.hero-page,.section-alt,.inner-page {
+  background-color:transparent;
+}
+#home.hero-page:before {
+  background:radial-gradient(circle,rgba(94,234,212,.16) 0%,rgba(54,157,177,.10) 38%,transparent 72%);
+}
+#home.hero-page:after {
+  background:radial-gradient(circle,rgba(255,255,255,.075) 0%,rgba(39,108,151,.09) 42%,transparent 72%);
+}
+.hero-grid {
+  background-image:
+    radial-gradient(500px circle at var(--pointer-x,72%) var(--pointer-y,28%),rgba(94,234,212,.16),transparent 72%),
+    linear-gradient(rgba(94,234,212,.055) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(94,234,212,.055) 1px,transparent 1px);
+}
+.hero-grid:before {
+  background:linear-gradient(112deg,transparent 43%,rgba(94,234,212,0) 47%,rgba(94,234,212,.18) 49%,rgba(94,234,212,0) 51%,transparent 56%);
+}
+.hero-grid:after {
+  background:linear-gradient(112deg,transparent 43%,rgba(255,255,255,0) 47%,rgba(255,255,255,.11) 49%,rgba(255,255,255,0) 51%,transparent 56%);
+}
+.glow-one {
+  background:rgba(39,151,170,.28)!important;
+}
+.hero-art-halo {
+  background:radial-gradient(ellipse,rgba(94,234,212,.22),rgba(56,119,177,.13) 44%,transparent 74%);
+}
+.hero-art-floor {
+  background:radial-gradient(ellipse,rgba(94,234,212,.48),rgba(255,255,255,.12) 42%,transparent 74%);
+}
+.hero-specialties { color:#a8bdcf; }
+.hero-specialties svg { color:#5eead4; }
+[data-theme="light"] body {
+  background:#e9eff3!important;
+}
+[data-theme="light"].site-shell { background:#e9eff3!important; }
+[data-theme="light"] .site-nav { background:rgba(231,239,243,.96)!important; }
+[data-theme="light"] #home.hero-page:before { background:radial-gradient(circle,rgba(55,160,180,.22) 0%,rgba(91,157,190,.13) 42%,transparent 72%); }
+[data-theme="light"] #home.hero-page:after { background:radial-gradient(circle,rgba(128,116,210,.16) 0%,rgba(72,147,173,.1) 42%,transparent 72%); }
