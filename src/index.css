@@ -3080,3 +3080,73 @@ body {
 }
 [data-theme="light"] .project-insight .project-recommendation > strong:first-child { color:#244e60!important; }
 [data-theme="dark"] .project-insight .project-recommendation > strong:first-child { color:#62d6d2!important; }
+
+
+/* Project modal refinements: clear recommendation label, readable KPI cards, and interactive insight cards */
+[data-theme="dark"] .project-insight .project-recommendation > strong:first-child {
+  color:#62d6d2!important;
+  font-weight:850!important;
+}
+[data-theme="light"] .project-insight .project-recommendation > strong:first-child {
+  color:#244e60!important;
+  font-weight:850!important;
+}
+.modal-stats .stat {
+  min-height:104px!important;
+  padding:19px 18px!important;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:8px;
+  transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease,background .22s ease;
+}
+.modal-stats .stat small {
+  font-size:11px!important;
+  line-height:1.5!important;
+  letter-spacing:.035em!important;
+  white-space:normal!important;
+  overflow:visible!important;
+  text-overflow:clip!important;
+}
+.modal-stats .stat strong {
+  font-size:clamp(16px,1.7vw,21px)!important;
+  line-height:1.35!important;
+  font-weight:800!important;
+  overflow-wrap:anywhere;
+}
+.modal-stats .stat:hover {
+  transform:translateY(-4px);
+  border-color:rgba(50,214,208,.58)!important;
+  box-shadow:0 12px 28px rgba(50,214,208,.12);
+}
+.project-insight {
+  transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease,background .22s ease;
+}
+.project-insight:hover {
+  transform:translateY(-4px);
+  border-color:rgba(50,214,208,.48)!important;
+  box-shadow:0 12px 28px rgba(0,0,0,.16),0 0 0 1px rgba(50,214,208,.08);
+}
+[data-theme="light"] .project-insight:hover {
+  background:#ffffff!important;
+  box-shadow:0 12px 26px rgba(35,65,86,.11);
+}
+.tool-row span {
+  color:#5ca3b2!important;
+  border-color:rgba(92,163,178,.34)!important;
+  background:rgba(92,163,178,.10)!important;
+}
+[data-theme="light"] .tool-row span {
+  color:#347f91!important;
+  border-color:rgba(92,163,178,.30)!important;
+  background:rgba(92,163,178,.10)!important;
+}
+@media (max-width:640px) {
+  .modal-stats .stat { min-height:88px!important;padding:13px!important; }
+  .modal-stats .stat small { font-size:10px!important; }
+  .modal-stats .stat strong { font-size:17px!important; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .modal-stats .stat,.project-insight { transition:none!important; }
+  .modal-stats .stat:hover,.project-insight:hover { transform:none!important; }
+}
