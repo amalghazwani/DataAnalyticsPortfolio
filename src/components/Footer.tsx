@@ -4,6 +4,7 @@ import {
   Mail,
   Menu,
   X,
+  ArrowUp,
 } from 'lucide-react';
 import { useState } from 'react';
 import { profile, navLinks } from '../data/content';
@@ -96,10 +97,19 @@ export default function Footer({
             </a>
           </div>
 
-          {/* Copyright */}
-          <p className="text-center text-xs text-text-faint">
-            © {new Date().getFullYear()} {translations.copyright}
-          </p>
+          {/* Back to top + copyright */}
+          <div className="flex flex-col items-center gap-2.5 pt-1 text-center">
+            <a
+              href="#home"
+              className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-text-muted transition-colors duration-300 hover:text-accent-light"
+            >
+              <ArrowUp size={15} className="text-accent" />
+              <span>Back to top</span>
+            </a>
+            <p className="text-[11px] text-text-faint">
+              © {new Date().getFullYear()} {translations.copyright}
+            </p>
+          </div>
         </div>
       </div>
     </footer>
