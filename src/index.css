@@ -2921,3 +2921,15 @@ body {
     line-height:1.55!important;
   }
 }
+
+
+/* Center the Arabic hero name on mobile, matching the English layout */
+@media (max-width:640px) {
+  #home .hero-copy.rtl h1 {
+    width:100%!important;
+    text-align:center!important;
+    margin-left:auto!important;
+    margin-right:auto!important;
+    direction:rtl!important;
+  }
+}
