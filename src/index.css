@@ -1894,3 +1894,41 @@ html { scroll-behavior:smooth; scroll-padding-top:74px; }
   color:#39899b !important;
   stroke:#39899b !important;
 }
+
+/* Mobile: keep scroll progress in sync with the finger, without easing lag */
+.scroll-progress > span {
+  transition:none !important;
+  will-change:width;
+}
+@media (max-width:768px) {
+  .scroll-progress { height:2px; }
+  .scroll-progress > span {
+    box-shadow:0 0 5px rgba(92,163,178,.24),0 0 10px rgba(92,163,178,.12);
+  }
+  .hero-page::before,.hero-page::after {
+    filter:blur(76px);
+    background:radial-gradient(ellipse at center,
+      rgba(92,163,178,.34) 0%,
+      rgba(92,163,178,.20) 28%,
+      rgba(92,163,178,.09) 52%,
+      rgba(92,163,178,0) 76%) !important;
+  }
+  .inner-page::after {
+    background:
+      radial-gradient(ellipse 360px 300px at 100% 0%,rgba(92,163,178,.20) 0%,rgba(92,163,178,.10) 40%,transparent 76%),
+      radial-gradient(ellipse 340px 300px at 0% 100%,rgba(92,163,178,.16) 0%,rgba(92,163,178,.08) 42%,transparent 76%) !important;
+  }
+  [data-theme="light"] .hero-page::before,
+  [data-theme="light"] .hero-page::after {
+    background:radial-gradient(ellipse at center,
+      rgba(57,137,155,.26) 0%,
+      rgba(57,137,155,.15) 28%,
+      rgba(57,137,155,.07) 52%,
+      rgba(57,137,155,0) 76%) !important;
+  }
+  [data-theme="light"] .inner-page::after {
+    background:
+      radial-gradient(ellipse 360px 300px at 100% 0%,rgba(57,137,155,.17) 0%,rgba(57,137,155,.085) 40%,transparent 76%),
+      radial-gradient(ellipse 340px 300px at 0% 100%,rgba(57,137,155,.14) 0%,rgba(57,137,155,.07) 42%,transparent 76%) !important;
+  }
+}
