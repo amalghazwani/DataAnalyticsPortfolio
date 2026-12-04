@@ -2752,3 +2752,32 @@ body {
     right:calc(50% - 55px)!important;
   }
 }
+
+
+/* Third perpendicular orbital loop: preview a fuller three-plane atom motif */
+#home .hero-orbit-three {
+  position:absolute!important;
+  width:58%!important;
+  height:90%!important;
+  left:21%!important;
+  top:5%!important;
+  border-radius:50%!important;
+  transform:rotate(90deg)!important;
+  transform-origin:50% 50%!important;
+  border-color:rgba(50,214,208,.30)!important;
+  opacity:.72!important;
+  animation:hero-orbit-anticlockwise 34s linear infinite!important;
+  z-index:-1;
+}
+#home .hero-orbit-three b {
+  background:#8debf1!important;
+  box-shadow:0 0 8px #32D6D0,0 0 18px rgba(50,214,208,.7)!important;
+}
+@media (max-width:900px) {
+  #home .hero-orbit-three {
+    width:58%!important;height:90%!important;left:21%!important;top:5%!important;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  #home .hero-orbit-three { animation:none!important; }
+}
