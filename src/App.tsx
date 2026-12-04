@@ -188,6 +188,22 @@ export default function App() {
                 <button className="btn btn-primary" onClick={() => scrollTo('projects')}>{t.hero.projects}<ArrowUpRight size={16}/></button>
                 <button className="btn btn-outline" onClick={() => scrollTo('contact')}>{t.hero.contact}</button>
               </div>
+              <div className="hero-visual" aria-hidden="true">
+                <div className="hero-visual-card">
+                  <div className="hero-visual-top"><span>DATA / INSIGHTS</span><span className="live-dot">LIVE</span></div>
+                  <div className="hero-chart-area">
+                    <div className="hero-chart-grid"><i/><i/><i/><i/></div>
+                    <svg className="hero-chart-line" viewBox="0 0 420 190" preserveAspectRatio="none">
+                      <defs><linearGradient id="chartFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stopColor="#5ca3b2" stopOpacity=".34"/><stop offset="100%" stopColor="#5ca3b2" stopOpacity="0"/></linearGradient></defs>
+                      <path className="chart-area-fill" d="M0 150 C35 140 45 95 82 112 S132 145 165 91 S220 118 250 68 S305 105 340 42 S390 70 420 18 L420 190 L0 190Z"/>
+                      <path className="chart-stroke" d="M0 150 C35 140 45 95 82 112 S132 145 165 91 S220 118 250 68 S305 105 340 42 S390 70 420 18"/>
+                    </svg>
+                    <div className="hero-bars">{[28,48,38,66,52,82,60,96,74,112,88,126].map((h,i)=><span key={i} style={{height:h}}/>)}</div>
+                  </div>
+                  <div className="hero-visual-bottom"><span>SALES</span><strong>+20.4%</strong><span>PROFIT</span><strong>+14.2%</strong></div>
+                  <div className="hero-orbit orbit-one"/><div className="hero-orbit orbit-two"/>
+                </div>
+              </div>
             </div>
           </div>
         </section>
@@ -291,6 +307,10 @@ export default function App() {
         </div>
       )}
       <footer className="footer">
+        <button className="footer-top" onClick={() => scrollTo('home')} aria-label={arabic ? 'العودة إلى الأعلى' : 'Back to top'}>
+          <span className="footer-brand">{arabic ? 'أمل غزواني' : 'Amal Ghazwani'}</span>
+          <span className="footer-top-link">{arabic ? 'العودة للأعلى' : 'Back to top'} <ArrowUpRight size={15}/></span>
+        </button>
         <p className="footer-rights">© {new Date().getFullYear()} {t.footer.copyright}</p>
       </footer>
     </div>
