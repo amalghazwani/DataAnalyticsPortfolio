@@ -3979,3 +3979,57 @@ body {
 .site-shell[data-theme="light"] .rtl .skill-card-dark p {
   font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif!important;
 }
+
+/* Responsive PDF.js certificate viewer: true page-fit and real zoom on mobile */
+.certificate-viewer-canvas {
+  flex:1;
+  min-height:0;
+  min-width:0;
+  display:block;
+  overflow:auto;
+  padding:16px;
+  background:#202a33;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior:contain;
+}
+.certificate-rendered-document {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:18px;
+  width:max-content;
+  min-width:100%;
+  margin:0 auto;
+}
+.certificate-rendered-page {
+  flex:0 0 auto;
+  overflow:hidden;
+  background:#fff;
+  box-shadow:0 8px 28px rgba(12,30,45,.22);
+}
+.certificate-rendered-page canvas {
+  display:block;
+  max-width:none;
+}
+.certificate-viewer-loading,
+.certificate-viewer-error {
+  margin:24px auto;
+  padding:20px;
+  color:#d5e2e9;
+  text-align:center;
+  font-size:13px;
+}
+[data-theme="light"] .certificate-viewer-loading,
+[data-theme="light"] .certificate-viewer-error { color:#38576a; }
+@media (max-width:640px) {
+  .certificate-viewer-backdrop { padding:5px; }
+  .certificate-viewer { width:100%; height:calc(100dvh - 10px); max-height:calc(100dvh - 10px); border-radius:12px; }
+  .certificate-viewer-header { min-height:58px; padding:8px 9px; gap:6px; }
+  .certificate-viewer-header h3 { max-width:34%; font-size:11px; line-height:1.45; }
+  .certificate-viewer-controls { gap:4px; }
+  .certificate-viewer-controls button { width:29px; height:29px; }
+  .certificate-viewer-controls .certificate-zoom-slider { width:66px; }
+  .certificate-viewer-controls .certificate-zoom-value { min-width:34px; font-size:10px; }
+  .certificate-viewer-canvas { padding:8px; }
+  .certificate-rendered-document { gap:10px; }
+}
