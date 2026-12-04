@@ -118,11 +118,32 @@ export default function App() {
   const [activeSection, setActiveSection] = useState<Section>('home');
   const [menuOpen, setMenuOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [showIntro, setShowIntro] = useState(true);
+  const [scrollProgress, setScrollProgress] = useState(0);
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {
     try { return localStorage.getItem('theme') === 'light' ? 'light' : 'dark'; } catch { return 'dark'; }
   });
   const t = translations[language];
   const arabic = language === 'ar';
+
+  useEffect(() => {
+    const introTimer = window.setTimeout(() => setShowIntro(false), 1250);
+    return () => window.clearTimeout(introTimer);
+  }, []);
+
+  useEffect(() => {
+    const updateProgress = () => {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollProgress(scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0);
+    };
+    updateProgress();
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    window.addEventListener('resize', updateProgress);
+    return () => {
+      window.removeEventListener('scroll', updateProgress);
+      window.removeEventListener('resize', updateProgress);
+    };
+  }, []);
 
   useEffect(() => {
     document.documentElement.lang = language;
@@ -177,6 +198,8 @@ export default function App() {
 
   return (
     <div className="site-shell landing-site" data-theme={theme}>
+      <div className="scroll-progress" aria-hidden="true"><span style={{ width: `${scrollProgress}%` }} /></div>
+      {showIntro && <div className="intro-screen" aria-hidden="true"><span className="intro-light-line" /></div>}
       <header className="site-nav">
         <div className="nav-inner">
           <button className="brand" onClick={() => scrollTo('home')} aria-label="Home">
