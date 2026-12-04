@@ -2692,3 +2692,35 @@ body {
   #home .hero-orbit-one { width:72%!important;height:72%!important;left:14%!important;top:14%!important; }
   #home .hero-orbit-two { width:60%!important;height:60%!important;left:20%!important;top:20%!important; }
 }
+
+
+/* Two intersecting atomic-style orbital loops forming an X */
+#home .hero-orbit {
+  width:90%!important;
+  height:42%!important;
+  left:5%!important;
+  top:29%!important;
+  border-radius:50%!important;
+  transform-origin:50% 50%!important;
+  opacity:.9;
+}
+#home .hero-orbit-one {
+  transform:rotate(-32deg)!important;
+  animation:hero-orbit-clockwise 22s linear infinite!important;
+  border-color:rgba(117,197,224,.48)!important;
+}
+#home .hero-orbit-two {
+  width:90%!important;
+  height:42%!important;
+  left:5%!important;
+  top:29%!important;
+  transform:rotate(32deg)!important;
+  animation:hero-orbit-anticlockwise 28s linear infinite!important;
+  border-color:rgba(167,139,250,.38)!important;
+}
+@media (max-width:900px) {
+  #home .hero-orbit-one,
+  #home .hero-orbit-two {
+    width:90%!important;height:42%!important;left:5%!important;top:29%!important;
+  }
+}
