@@ -2799,3 +2799,58 @@ body {
     padding-bottom:.16em!important;
   }
 }
+
+
+/* Light mode: give the orbital artwork clear, richer contrast on the pale canvas */
+[data-theme="light"] #home .hero-orbit-one {
+  border-color:rgba(36,111,139,.72)!important;
+  opacity:1!important;
+}
+[data-theme="light"] #home .hero-orbit-two {
+  border-color:rgba(104,77,177,.62)!important;
+  opacity:1!important;
+}
+[data-theme="light"] #home .hero-orbit-three {
+  border-color:rgba(25,145,151,.62)!important;
+  opacity:1!important;
+}
+[data-theme="light"] #home .hero-orbit b {
+  background:#247f91!important;
+  box-shadow:0 0 7px rgba(36,127,145,.58),0 0 15px rgba(36,127,145,.28)!important;
+}
+[data-theme="light"] #home .hero-orbit-one b:last-child,
+[data-theme="light"] #home .hero-orbit-two b:last-child {
+  background:#7257b5!important;
+  box-shadow:0 0 7px rgba(114,87,181,.55),0 0 15px rgba(114,87,181,.25)!important;
+}
+[data-theme="light"] #home .hero-art-halo {
+  background:radial-gradient(ellipse,rgba(54,142,164,.20),rgba(124,96,190,.12) 48%,transparent 75%)!important;
+}
+[data-theme="light"] #home .hero-art-floor {
+  background:radial-gradient(ellipse,rgba(42,135,157,.25),rgba(124,96,190,.10) 46%,transparent 75%)!important;
+}
+[data-theme="light"] #home .hero-specialties {
+  color:#405c70!important;
+}
+[data-theme="light"] #home .hero-specialties svg {
+  color:#286f80!important;
+}
+[data-theme="light"] #home .hero-specialties i {
+  background:rgba(40,91,111,.28)!important;
+}
+
+/* Keep the Arabic descriptor under skill names as normal connected words */
+.rtl .skill-card-dark p {
+  direction:rtl!important;
+  unicode-bidi:plaintext;
+  letter-spacing:0!important;
+  text-transform:none!important;
+  word-break:normal!important;
+  overflow-wrap:normal!important;
+  white-space:nowrap!important;
+  font-size:12px!important;
+  line-height:1.5!important;
+}
+[data-theme="light"] .rtl .skill-card-dark p {
+  color:#526b7d!important;
+}
