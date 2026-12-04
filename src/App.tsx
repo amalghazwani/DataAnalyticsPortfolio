@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowUpRight, BarChart3, Database, FileSpreadsheet, FileText, Github, Linkedin, Mail, Menu, Moon, PieChart, Search, Sparkle, Sun, WandSparkles, X } from 'lucide-react';
 import { profile, skills, projects, type Project } from './data/content';
 import { translations, type Language } from './data/translations';
@@ -109,6 +109,63 @@ const projectArabic: Record<string, { name: string; description: string; labels:
   },
 };
 
+
+function CertificateViewer({ title, src, arabic, onClose }: { title: string; src: string; arabic: boolean; onClose: () => void }) {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [zoom, setZoom] = useState(1);
+  const [error, setError] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    let renderTask: { cancel: () => void } | undefined;
+    const draw = async () => {
+      try {
+        const pdfjsUrl = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.min.mjs';
+        const pdfjs: any = await import(/* @vite-ignore */ pdfjsUrl);
+        pdfjs.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.worker.min.mjs';
+        const response = await fetch(src);
+        if (!response.ok) throw new Error('Certificate unavailable');
+        const bytes = await response.arrayBuffer();
+        const pdf = await pdfjs.getDocument({ data: bytes }).promise;
+        const page = await pdf.getPage(1);
+        if (cancelled || !canvasRef.current) return;
+        const viewport = page.getViewport({ scale: 1.35 * zoom });
+        const canvas = canvasRef.current;
+        const context = canvas.getContext('2d');
+        if (!context) return;
+        canvas.width = viewport.width;
+        canvas.height = viewport.height;
+        renderTask = page.render({ canvasContext: context, viewport });
+        await (renderTask as any).promise;
+      } catch {
+        if (!cancelled) setError(true);
+      }
+    };
+    setError(false);
+    draw();
+    return () => { cancelled = true; renderTask?.cancel(); };
+  }, [src, zoom]);
+
+  return (
+    <div className="certificate-viewer-backdrop" role="presentation" onClick={onClose}>
+      <section className="certificate-viewer" role="dialog" aria-modal="true" aria-label={title} onClick={event => event.stopPropagation()}>
+        <div className="certificate-viewer-header">
+          <h3>{title}</h3>
+          <div className="certificate-viewer-controls">
+            <button type="button" onClick={() => setZoom(value => Math.max(.65, Number((value - .15).toFixed(2))))} disabled={zoom <= .65} aria-label={arabic ? 'تصغير الشهادة' : 'Zoom out'}>−</button>
+            <span>{Math.round(zoom * 100)}%</span>
+            <button type="button" onClick={() => setZoom(value => Math.min(2.5, Number((value + .15).toFixed(2))))} disabled={zoom >= 2.5} aria-label={arabic ? 'تكبير الشهادة' : 'Zoom in'}>+</button>
+            <button type="button" onClick={onClose} aria-label={arabic ? 'إغلاق الشهادة' : 'Close certificate'}><X size={20}/></button>
+          </div>
+        </div>
+        <div className="certificate-viewer-canvas">
+          {error ? <p className="certificate-viewer-error">{arabic ? 'تعذر عرض الشهادة. حاولي مرة أخرى.' : 'Could not display this certificate. Please try again.'}</p> : <canvas ref={canvasRef} aria-label={title} />}
+        </div>
+      </section>
+    </div>
+  );
+}
+
 function SectionTitle({ eyebrow, title, description, arabic }: { eyebrow: string; title: string; description?: string; arabic?: boolean }) {
   return (
     <div className={arabic ? 'page-title rtl' : 'page-title'}>
@@ -128,7 +185,7 @@ export default function App() {
   const [footerMenuOpen, setFooterMenuOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [selectedCertificate, setSelectedCertificate] = useState<{ title: string; src: string } | null>(null);
-  const [certificateZoom, setCertificateZoom] = useState(1);
+
   const [showIntro, setShowIntro] = useState(true);
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {
     try { return localStorage.getItem('theme') === 'light' ? 'light' : 'dark'; } catch { return 'dark'; }
@@ -426,7 +483,7 @@ export default function App() {
                     </div>
                   </div>
                   <div className="project-certificates-grid">
-                    <button type="button" className="project-certificate-card" onClick={() => { setCertificateZoom(1); setSelectedCertificate({ title: arabic ? 'شهادة إتمام المشروع' : 'Project Completion Certificate', src: projectImageSrc('projects/adidas project completion certificate.pdf') }); }}>
+                    <button type="button" className="project-certificate-card" onClick={() => setSelectedCertificate({ title: arabic ? 'شهادة إتمام المشروع' : 'Project Completion Certificate', src: projectImageSrc('projects/adidas project completion certificate.pdf') })}>
                       <span className="project-certificate-number">01</span>
                       <span className="project-certificate-copy">
                         <strong>{arabic ? 'شهادة إتمام المشروع' : 'Project Completion Certificate'}</strong>
@@ -434,7 +491,7 @@ export default function App() {
                       </span>
                       <Search size={17}/>
                     </button>
-                    <button type="button" className="project-certificate-card" onClick={() => { setCertificateZoom(1); setSelectedCertificate({ title: arabic ? 'شهادة الحضور' : 'Attendance Certificate', src: projectImageSrc('projects/adidas attendance certificate.pdf') }); }}>
+                    <button type="button" className="project-certificate-card" onClick={() => setSelectedCertificate({ title: arabic ? 'شهادة الحضور' : 'Attendance Certificate', src: projectImageSrc('projects/adidas attendance certificate.pdf') })}>
                       <span className="project-certificate-number">02</span>
                       <span className="project-certificate-copy">
                         <strong>{arabic ? 'شهادة الحضور' : 'Attendance Certificate'}</strong>
@@ -450,23 +507,7 @@ export default function App() {
           </section>
         </div>
       )}
-      {selectedCertificate && (
-        <div className="certificate-viewer-backdrop" role="presentation" onClick={() => setSelectedCertificate(null)}>
-          <section className="certificate-viewer" role="dialog" aria-modal="true" aria-label={selectedCertificate.title} onClick={event => event.stopPropagation()}>
-            <div className="certificate-viewer-header">
-              <h3>{selectedCertificate.title}</h3>
-              <div className="certificate-viewer-controls">
-                <button type="button" onClick={() => setCertificateZoom(value => Math.max(0.75, Number((value - 0.15).toFixed(2))))} disabled={certificateZoom <= 0.75} aria-label={arabic ? 'تصغير الشهادة' : 'Zoom out'}>−</button>
-                <span>{Math.round(certificateZoom * 100)}%</span>
-                <button type="button" onClick={() => setCertificateZoom(value => Math.min(2.5, Number((value + 0.15).toFixed(2))))} disabled={certificateZoom >= 2.5} aria-label={arabic ? 'تكبير الشهادة' : 'Zoom in'}>+</button>
-                <button type="button" onClick={() => setSelectedCertificate(null)} aria-label={arabic ? 'إغلاق الشهادة' : 'Close certificate'}><X size={20}/></button>
-              </div>
-            </div>
-            <div className="certificate-viewer-canvas">
-              <iframe src={selectedCertificate.src + '#toolbar=0&navpanes=0&scrollbar=0'} title={selectedCertificate.title} style={{ transform: `scale(${certificateZoom})`, transformOrigin: 'top center', width: `${100 / certificateZoom}%`, height: `${100 / certificateZoom}%` }} />
-          </section>
-        </div>
-      )}
+      {selectedCertificate && <CertificateViewer title={selectedCertificate.title} src={selectedCertificate.src} arabic={arabic} onClose={() => setSelectedCertificate(null)} />}
       <footer className="footer">
         <div className="footer-action-row">
           <div className="footer-socials" aria-label={arabic ? 'روابط التواصل' : 'Social links'}>
