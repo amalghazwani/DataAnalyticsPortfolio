@@ -3966,3 +3966,16 @@ body {
   .certificate-viewer-canvas { width:100%; min-width:0; }
   .certificate-native-frame, .certificate-native-frame iframe { width:100%; min-width:100%; }
 }
+
+/* Use the exact dark-mode Arabic typeface throughout light mode as well */
+.site-shell[data-theme="light"] .rtl,
+.site-shell[data-theme="light"] .rtl * {
+  font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif!important;
+}
+.site-shell[data-theme="light"] #home .hero-copy.rtl h1 {
+  font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif!important;
+}
+.site-shell[data-theme="light"] .rtl .skill-card-dark h3,
+.site-shell[data-theme="light"] .rtl .skill-card-dark p {
+  font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif!important;
+}
