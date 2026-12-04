@@ -1143,7 +1143,8 @@ html { scroll-behavior:smooth; scroll-padding-top:74px; }
 .project-insight h4 { margin:0 0 9px;color:var(--text);font-size:14px;line-height:1.5; }
 .project-insight p { margin:0 0 9px;color:var(--muted);font-size:13px;line-height:1.75; }
 .project-insight p:last-child { margin-bottom:0; }
-.project-insight .project-recommendation strong { color:#8b6de0; }
+.project-insight .project-recommendation strong { color:#5ca3b2; }
+[data-theme="light"] .project-insight .project-recommendation strong { color:#244e60; }
 .rtl .project-detail-section,.rtl .project-insight { text-align:right; }
 .rtl .project-detail-section ul { padding-inline-start:0;padding-inline-end:22px; }
 [data-theme="light"] .project-detail-section { background:rgba(36,78,96,.045);border-color:rgba(36,78,96,.15); }
