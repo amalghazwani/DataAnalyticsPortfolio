@@ -1932,3 +1932,45 @@ html { scroll-behavior:smooth; scroll-padding-top:74px; }
       radial-gradient(ellipse 340px 300px at 0% 100%,rgba(57,137,155,.14) 0%,rgba(57,137,155,.07) 42%,transparent 76%) !important;
   }
 }
+
+/* Keep Back to Top centered above the copyright on mobile, matching desktop */
+@media (max-width:640px) {
+  .footer {
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+  }
+  .footer-top {
+    display:flex;
+    width:100%;
+    align-self:stretch;
+    justify-content:center;
+    margin-inline:auto;
+    text-align:center;
+  }
+  .footer-top-link {
+    display:inline-flex;
+    width:max-content;
+    margin-inline:auto;
+    justify-content:center;
+  }
+  .footer-rights {
+    width:100%;
+    text-align:center;
+  }
+}
+
+/* Match the light-mode hero CTA to the darker Project View button */
+[data-theme="light"] .hero-buttons .btn-primary {
+  color:#f5fafc!important;
+  background:#244e60!important;
+  border-color:#244e60!important;
+  box-shadow:0 5px 14px rgba(25,65,83,.16);
+}
+[data-theme="light"] .hero-buttons .btn-primary:hover {
+  color:#fff!important;
+  background:#173c4d!important;
+  border-color:#173c4d!important;
+}
