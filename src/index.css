@@ -2300,3 +2300,37 @@ html { scroll-behavior:smooth; scroll-padding-top:74px; }
 @media (prefers-reduced-motion:reduce) {
   .hero-art-halo,.hero-chart-card,.hero-donut-card,.hero-mini-card,.hero-orbit,.hero-spark { animation:none!important; }
 }
+
+
+/* Hero refinement: keep the orbit contained around the glass artwork */
+#home .hero-chart-card { transform:none!important; }
+#home .hero-orbit-one {
+  width:82%;height:62%;left:9%;top:19%;
+  transform:none;
+  animation:hero-orbit-contained 12s linear infinite;
+}
+#home .hero-orbit-two {
+  width:72%;height:76%;left:14%;top:12%;
+  transform:none;
+  border-color:rgba(50,214,208,.20);
+  opacity:.78;
+}
+@keyframes hero-orbit-contained {
+  from { rotate:0deg; }
+  to { rotate:360deg; }
+}
+@media (max-width:900px) {
+  #home .hero-art { isolation:isolate;overflow:visible; }
+  #home .hero-orbit-one { width:78%;height:60%;left:11%;top:20%; }
+  #home .hero-orbit-two { width:68%;height:72%;left:16%;top:14%; }
+}
+@media (max-width:560px) {
+  #home .hero-copy h1 {
+    background-image:linear-gradient(180deg,#32D6D0 0%,#bfe9eb 38%,#f7f8ff 82%)!important;
+    -webkit-background-clip:text!important;background-clip:text!important;
+    color:transparent!important;
+  }
+  [data-theme="light"] #home .hero-copy h1 {
+    background-image:linear-gradient(180deg,#258c98 0%,#8fc9ce 42%,#315c76 100%)!important;
+  }
+}
