@@ -2121,3 +2121,36 @@ html { scroll-behavior:smooth; scroll-padding-top:74px; }
   .footer-menu-toggle { width:38px;height:38px; }
   .footer-nav { gap:10px 18px;padding:12px 14px; }
 }
+
+
+/* Subtle flowing contour waves behind the hero name */
+.hero-wave-lines {
+  position:absolute;z-index:0;left:0;right:0;top:50%;
+  height:min(360px,48vh);transform:translateY(-32%);
+  pointer-events:none;overflow:hidden;opacity:.28;
+  mask-image:linear-gradient(to bottom,transparent 0%,#000 22%,#000 78%,transparent 100%);
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 22%,#000 78%,transparent 100%);
+}
+.hero-wave-lines svg { width:100%;height:100%;overflow:visible; }
+.hero-wave-lines path {
+  fill:none;stroke:rgba(105,189,200,.36);stroke-width:1;
+  vector-effect:non-scaling-stroke;stroke-linecap:round;
+  stroke-dasharray:8 15;animation:hero-wave-flow 34s linear infinite;
+}
+.hero-wave-lines path:nth-child(2) { opacity:.72;animation-duration:39s;animation-direction:reverse; }
+.hero-wave-lines path:nth-child(3) { opacity:.52;animation-duration:44s; }
+.hero-wave-lines path:nth-child(4) { opacity:.34;animation-duration:49s;animation-direction:reverse; }
+@keyframes hero-wave-flow { to { stroke-dashoffset:-460; } }
+[data-theme="light"] .hero-wave-lines { opacity:.20; }
+[data-theme="light"] .hero-wave-lines path { stroke:rgba(45,126,145,.42); }
+.hero-content { position:relative;z-index:1; }
+.footer-top { width:100%;display:flex;justify-content:center;align-items:center;text-align:center; }
+.footer-top-link { display:inline-flex;align-items:center;justify-content:center;gap:10px;direction:ltr;margin-inline:auto; }
+.footer-rights { width:100%;margin:0!important;text-align:center!important; }
+@media (max-width:640px) {
+  .footer { gap:10px;padding-top:22px; }
+  .footer-top,.footer-rights { margin:0!important; }
+  .hero-wave-lines { height:250px;top:52%;opacity:.24; }
+  [data-theme="light"] .hero-wave-lines { opacity:.18; }
+}
+@media (prefers-reduced-motion:reduce) { .hero-wave-lines path { animation:none;stroke-dasharray:none; } }
