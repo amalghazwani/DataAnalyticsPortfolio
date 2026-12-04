@@ -1248,3 +1248,30 @@ html { scroll-behavior:smooth; scroll-padding-top:74px; }
   letter-spacing:.04em;
   color:#8296aa;
 }
+
+
+/* Skills icon tiles: match the outlined number boxes in About */
+.skill-card-dark .skill-icon-tile {
+  width:36px!important;
+  height:36px!important;
+  min-width:36px;
+  border:1px solid rgba(92,163,178,.22)!important;
+  border-radius:11px!important;
+  background:transparent!important;
+  color:var(--accent)!important;
+  box-shadow:none!important;
+}
+.skill-card-dark .skill-icon-tile svg {
+  color:var(--accent)!important;
+  stroke:currentColor!important;
+}
+.skill-card-dark:hover .skill-icon-tile {
+  background:transparent!important;
+  border-color:rgba(92,163,178,.5)!important;
+  color:var(--accent)!important;
+  box-shadow:none!important;
+}
+.skill-card-dark:hover .skill-icon-tile svg {
+  color:var(--accent)!important;
+  stroke:currentColor!important;
+}
