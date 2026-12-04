@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ArrowUpRight, BarChart3, Database, FileSpreadsheet, Github, Linkedin, Mail, Menu, Moon, Sun, X } from 'lucide-react';
+import { ArrowUpRight, BarChart3, Database, FileSpreadsheet, FileText, Github, Linkedin, Mail, Menu, Moon, PieChart, Search, Sun, WandSparkles, X } from 'lucide-react';
 import { profile, skills, projects, type Project } from './data/content';
 import { translations, type Language } from './data/translations';
 
@@ -253,7 +253,7 @@ export default function App() {
           <div className="page-container">
             <SectionTitle arabic={arabic} eyebrow={t.skills.eyebrow} title={t.skills.title} description={arabic ? 'الأدوات والمهارات التي أستخدمها لتحويل البيانات إلى رؤى واضحة.' : 'The tools and skills I use to turn data into clear insights.'}/>
             <div className="skills-page-grid">{skills.map((skill:string,i:number)=>{
-              const Icon=[FileSpreadsheet,BarChart3,Database,BarChart3,BarChart3,FileSpreadsheet][i] ?? BarChart3;
+              const Icon=[FileSpreadsheet,BarChart3,WandSparkles,Search,PieChart,FileText][i] ?? BarChart3;
               const skillAr:Record<string,string>={'Data Cleaning':'تنظيف البيانات','Data Analysis':'تحليل البيانات','Data Visualization':'تصور البيانات','Microsoft Word':'مايكروسوفت وورد'};
               const displaySkill=arabic ? (skillAr[skill] ?? skill) : skill;
               return <div className="skill-card-dark" key={skill}>
