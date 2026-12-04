@@ -3020,3 +3020,36 @@ body {
   border-color:#244e60!important;
   box-shadow:0 5px 14px rgba(25,65,83,.16)!important;
 }
+
+
+/* Arabic light-mode labels: preserve connected letterforms and natural word spacing */
+[data-theme="light"] .rtl .skill-card-dark p,
+[data-theme="light"] .rtl .stat small,
+[data-theme="light"] .rtl .stat strong {
+  letter-spacing:0!important;
+  word-spacing:normal!important;
+  text-transform:none!important;
+  font-kerning:normal!important;
+  font-variant-ligatures:normal!important;
+  direction:rtl!important;
+  unicode-bidi:plaintext;
+}
+[data-theme="light"] .rtl .stat small {
+  font-size:10px!important;
+  line-height:1.65!important;
+  white-space:normal!important;
+  overflow:visible!important;
+  text-overflow:clip!important;
+}
+[data-theme="light"] .rtl .skill-card-dark p {
+  font-size:12px!important;
+  line-height:1.65!important;
+}
+.project-recommendation strong {
+  font-weight:800!important;
+  color:#244e60!important;
+}
+[data-theme="light"] .project-recommendation strong {
+  color:#173c4d!important;
+  font-weight:800!important;
+}
