@@ -2468,3 +2468,17 @@ body {
   --accent:#39899b;
   --accent-soft:rgba(57,137,155,.1);
 }
+
+
+/* Hero greeting star: smaller, slightly lower, and solid turquoise */
+#home .hero-kicker-icon {
+  width:13px!important;
+  height:13px!important;
+  transform:translateY(2px);
+  color:#5ca3b2!important;
+  stroke:#5ca3b2!important;
+  stroke-width:2.8!important;
+  fill:#5ca3b2!important;
+  opacity:1!important;
+  filter:none!important;
+}
