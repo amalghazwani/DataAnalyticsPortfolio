@@ -317,11 +317,12 @@ export default function App() {
             <div className="projects-page-grid">{localizedProjects.map((project:Project,i:number)=>{ const cardSummary = project.name === 'تحليل مبيعات وأرباح Superstore' ? (arabic ? 'لوحة Excel لمتابعة المبيعات والأرباح والأداء حسب المنطقة.' : 'An Excel dashboard tracking sales, profit, and regional performance.') : project.description.split(/[.!؟]/)[0]; return <article className="project-card-dark" key={project.name}>
               <div className="project-image">
                 <img src={projectImageSrc(project.image)} alt={project.name}/>
-                <span>{project.tools.join(' · ')}</span>
               </div>
               <div className="project-info">
-                <div className="tool-row">{project.tools.map(tool=><span key={tool}>{tool}</span>)}</div>
-                <p className="project-number">0{i+1}</p>
+                <div className="project-meta-row">
+                  <div className="tool-row">{project.tools.map(tool=><span key={tool}>{tool}</span>)}</div>
+                  <p className="project-number">0{i+1}</p>
+                </div>
                 <h2>{project.name}</h2>
                 <p className="project-card-summary">{cardSummary}</p>
                 <p className="project-hint">{arabic ? "للاطلاع على صورة لوحة المعلومات والتفاصيل كاملة، اختاري عرض المشروع." : "Open View Project to see the full dashboard image and details."}</p>
