@@ -2499,3 +2499,44 @@ body {
   from { rotate:0deg; }
   to { rotate:-360deg; }
 }
+
+
+/* White atmospheric glow, softer navigation, and consistent hero-turquoise project action */
+body {
+  background:
+    radial-gradient(ellipse at 14% 12%,rgba(255,255,255,.105) 0%,transparent 38%),
+    radial-gradient(ellipse at 82% 24%,rgba(255,255,255,.075) 0%,transparent 34%),
+    radial-gradient(ellipse at 52% 78%,rgba(214,229,244,.055) 0%,transparent 42%),
+    #061426!important;
+  background-attachment:fixed!important;
+}
+.site-nav {
+  background:rgba(15,32,52,.88)!important;
+  border-color:rgba(190,211,230,.18)!important;
+}
+#home.hero-page:before {
+  background:radial-gradient(circle,rgba(255,255,255,.17) 0%,rgba(221,235,247,.09) 38%,transparent 72%)!important;
+}
+#home.hero-page:after {
+  background:radial-gradient(circle,rgba(255,255,255,.10) 0%,rgba(205,222,239,.055) 42%,transparent 72%)!important;
+}
+.hero-grid {
+  background-image:
+    radial-gradient(500px circle at var(--pointer-x,72%) var(--pointer-y,28%),rgba(255,255,255,.12),transparent 72%),
+    linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px)!important;
+}
+.glow-one { background:rgba(255,255,255,.16)!important; }
+.hero-art-halo {
+  background:radial-gradient(ellipse,rgba(255,255,255,.19),rgba(222,235,247,.09) 44%,transparent 74%)!important;
+}
+.hero-art-floor {
+  background:radial-gradient(ellipse,rgba(255,255,255,.24),rgba(221,235,247,.08) 42%,transparent 74%)!important;
+}
+/* Match View Project hover/focus to the bright turquoise used in the hero artwork */
+.case-link:hover,.case-link:focus-visible,.case-link:active {
+  color:#06121c!important;
+  background:#32D6D0!important;
+  border-color:#32D6D0!important;
+  box-shadow:0 8px 26px rgba(50,214,208,.22)!important;
+}
