@@ -126,6 +126,26 @@ export default function App() {
   const arabic = language === 'ar';
 
   useEffect(() => {
+    // Always start the portfolio at the Hero when the page is reloaded or reopened.
+    const previousRestoration = window.history.scrollRestoration;
+    window.history.scrollRestoration = 'manual';
+    const returnToHome = () => {
+      if (window.location.hash) {
+        window.history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    };
+    returnToHome();
+    const frame = window.requestAnimationFrame(returnToHome);
+    window.addEventListener('pageshow', returnToHome);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener('pageshow', returnToHome);
+      window.history.scrollRestoration = previousRestoration;
+    };
+  }, []);
+
+  useEffect(() => {
     const introTimer = window.setTimeout(() => setShowIntro(false), 1250);
     return () => window.clearTimeout(introTimer);
   }, []);
