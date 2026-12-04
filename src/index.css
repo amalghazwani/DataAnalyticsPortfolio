@@ -3150,3 +3150,22 @@ body {
   .modal-stats .stat,.project-insight { transition:none!important; }
   .modal-stats .stat:hover,.project-insight:hover { transform:none!important; }
 }
+
+
+/* Project highlights: keep the original muted text color; emphasize by weight and size only */
+.project-insight p strong {
+  color:inherit!important;
+  font-weight:850!important;
+  font-size:1.08em!important;
+}
+.project-insight .project-recommendation > strong:first-child {
+  color:inherit!important;
+  font-weight:850!important;
+  font-size:1.12em!important;
+}
+.project-insight h4 {
+  font-weight:800!important;
+}
+.project-insight h4::first-letter {
+  font-weight:850;
+}
