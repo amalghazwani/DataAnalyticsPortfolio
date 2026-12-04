@@ -3677,3 +3677,30 @@ body {
   .certificate-viewer-controls { gap:5px; }
   .certificate-viewer-controls button { width:31px; height:31px; }
 }
+
+
+/* Canvas-only certificate viewer: no embedded browser PDF toolbar */
+.certificate-viewer-canvas {
+  flex:1;
+  min-height:0;
+  overflow:auto;
+  display:flex;
+  align-items:flex-start;
+  justify-content:center;
+  padding:18px;
+  background:#dce4e9;
+}
+.certificate-viewer-canvas canvas {
+  display:block;
+  max-width:none;
+  height:auto;
+  background:#fff;
+  box-shadow:0 8px 28px rgba(12,30,45,.20);
+}
+.certificate-viewer-error {
+  align-self:center;
+  color:#526b7d;
+  text-align:center;
+}
+[data-theme="light"] .certificate-viewer-canvas { background:#e7eef1; }
+@media (max-width:640px) { .certificate-viewer-canvas { padding:8px; } }
