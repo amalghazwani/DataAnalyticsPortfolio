@@ -2933,3 +2933,15 @@ body {
     direction:rtl!important;
   }
 }
+
+
+/* Keep the Arabic name dark and consistent on mobile in light mode */
+@media (max-width:640px) {
+  [data-theme="light"] #home .hero-copy.rtl h1 {
+    background:none!important;
+    -webkit-background-clip:border-box!important;
+    background-clip:border-box!important;
+    -webkit-text-fill-color:#172d3d!important;
+    color:#172d3d!important;
+  }
+}
