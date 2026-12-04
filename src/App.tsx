@@ -199,7 +199,8 @@ export default function App() {
         if (entry.isIntersecting) {
           entry.target.classList.add('is-visible', 'line-active');
         } else {
-          entry.target.classList.remove('line-active');
+          // Reset the reveal state when the section leaves view so it animates again on re-entry.
+          entry.target.classList.remove('is-visible', 'line-active');
         }
       });
     }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
