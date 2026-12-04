@@ -71,6 +71,7 @@ export type Project = {
   description: string;
   stats?: StatItem[];
   image?: string;
+  video?: string;
   details?: {
     overview: string;
     analysis: string[];
@@ -126,6 +127,7 @@ export const projects: Project[] = [
     description:
       'An Excel analysis of Adidas sales, operating margin, product performance, regions, and sales channels.',
     image: '/projects/adidas-sales.png',
+    video: '/projects/Adidas Sales_demo.mp4',
     details: {
       overview: 'This project uses Excel to review Adidas sales performance and profitability, with comparisons across products, regions, and sales channels.',
       analysis: [
@@ -167,6 +169,7 @@ export const projects: Project[] = [
     description:
       'A Power BI dashboard exploring trip patterns, destinations, accommodation preferences, and travel costs.',
     image: '/projects/travel-dashboard.png',
+    video: '/projects/Travel Analytics _demo.mp4',
     details: {
       overview: 'This Power BI project explores 137 trips across 39 destinations, highlighting travel duration, destination popularity, accommodation preferences, and overall travel spending.',
       analysis: [
@@ -208,6 +211,7 @@ export const projects: Project[] = [
     description:
       'An Excel dashboard exploring Superstore sales, profitability, and regional performance from 2014 to 2017.',
     image: '/projects/Superstore_Dashboard.jpg',
+    video: '/projects/SuperStore_demo.mp4',
     details: {
       overview: 'This Excel dashboard reviews Superstore sales and profitability from 2014 to 2017. It brings together the sales and profit trend, sub-category performance, yearly sales by region, customer-segment results, and target achievement in one view.',
       analysis: [
