@@ -2540,3 +2540,26 @@ body {
   border-color:#32D6D0!important;
   box-shadow:0 8px 26px rgba(50,214,208,.22)!important;
 }
+
+
+/* Make the hero orbit rings genuinely circular and counter-rotate */
+#home .hero-orbit-one {
+  width:82%!important;
+  height:82%!important;
+  left:9%!important;
+  top:9%!important;
+  border-radius:50%!important;
+  animation:hero-orbit-clockwise 22s linear infinite!important;
+}
+#home .hero-orbit-two {
+  width:70%!important;
+  height:70%!important;
+  left:15%!important;
+  top:15%!important;
+  border-radius:50%!important;
+  animation:hero-orbit-anticlockwise 30s linear infinite!important;
+}
+@media (max-width:900px) {
+  #home .hero-orbit-one { width:82%!important;height:82%!important;left:9%!important;top:9%!important; }
+  #home .hero-orbit-two { width:70%!important;height:70%!important;left:15%!important;top:15%!important; }
+}
