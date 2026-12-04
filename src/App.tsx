@@ -119,7 +119,6 @@ export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [showIntro, setShowIntro] = useState(true);
-  const [scrollProgress, setScrollProgress] = useState(0);
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {
     try { return localStorage.getItem('theme') === 'light' ? 'light' : 'dark'; } catch { return 'dark'; }
   });
@@ -132,16 +131,25 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    let frame = 0;
+    const progressBar = document.querySelector<HTMLElement>('.scroll-progress > span');
     const updateProgress = () => {
-      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-      setScrollProgress(scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0);
+      if (frame) return;
+      frame = window.requestAnimationFrame(() => {
+        const root = document.documentElement;
+        const scrollable = root.scrollHeight - window.innerHeight;
+        const progress = scrollable > 0 ? Math.min(100, Math.max(0, (window.scrollY / scrollable) * 100)) : 0;
+        progressBar?.style.setProperty('width', progress + '%');
+        frame = 0;
+      });
     };
     updateProgress();
     window.addEventListener('scroll', updateProgress, { passive: true });
-    window.addEventListener('resize', updateProgress);
+    window.addEventListener('resize', updateProgress, { passive: true });
     return () => {
       window.removeEventListener('scroll', updateProgress);
       window.removeEventListener('resize', updateProgress);
+      if (frame) window.cancelAnimationFrame(frame);
     };
   }, []);
 
@@ -199,7 +207,7 @@ export default function App() {
 
   return (
     <div className="site-shell landing-site" data-theme={theme}>
-      <div className="scroll-progress" aria-hidden="true"><span style={{ width: `${scrollProgress}%` }} /></div>
+      <div className="scroll-progress" aria-hidden="true"><span /> </div>
       {showIntro && <div className="intro-screen" aria-hidden="true"><span className="intro-light-line" /></div>}
       <header className="site-nav">
         <div className="nav-inner">
