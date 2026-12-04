@@ -83,8 +83,33 @@ export const projects: Project[] = [
     name: 'Retail Sales Performance Analysis',
     tools: ['Microsoft Excel'],
     description:
-      'An exploratory analysis of synthetic retail sales data using Excel to evaluate revenue performance, product categories, sales channels, and returns.',
+      'An exploratory Excel analysis of retail revenue, product categories, sales channels, and returns.',
     image: '/projects/retail-sales.png',
+    details: {
+      overview: 'This project analyzes 7,000 synthetic retail order lines in Excel to understand revenue performance, product demand, sales channels, and returned orders.',
+      analysis: [
+        'Prepared and reviewed the retail dataset, then summarized 7,000 order lines and 11,853 units.',
+        'Compared revenue across product categories, sales channels, countries, and time periods.',
+        'Reviewed return patterns to identify categories that may need closer attention.'
+      ],
+      insights: [
+        {
+          title: 'Electronics leads revenue',
+          finding: 'Electronics generated the highest category revenue at $326,204.01.',
+          recommendation: 'Continue monitoring Electronics performance and review the products and sales factors contributing to its revenue leadership.'
+        },
+        {
+          title: 'Apparel has the highest return rate',
+          finding: 'Apparel recorded the highest return rate at 20.70%.',
+          recommendation: 'Investigate return reasons for Apparel products, including product descriptions, quality issues, and customer expectations.'
+        },
+        {
+          title: 'Web is the leading sales channel',
+          finding: 'The Web channel contributed the highest revenue among the sales channels in the analysis.',
+          recommendation: 'Maintain the Web channel’s performance and compare channel-level trends to identify opportunities for improvement.'
+        }
+      ]
+    },
     stats: [
       { label: 'Total Revenue', value: '$773,924.37' },
       { label: 'Order Lines', value: '7,000' },
@@ -99,8 +124,33 @@ export const projects: Project[] = [
     name: 'Adidas Sales Performance Analysis',
     tools: ['Microsoft Excel'],
     description:
-      'An analysis of Adidas sales data using Excel to evaluate sales performance, profitability, products, regions, and sales channels.',
+      'An Excel analysis of Adidas sales, operating margin, product performance, regions, and sales channels.',
     image: '/projects/adidas-sales.png',
+    details: {
+      overview: 'This project uses Excel to review Adidas sales performance and profitability, with comparisons across products, regions, and sales channels.',
+      analysis: [
+        'Reviewed total sales, operating margin, and transaction volume.',
+        'Compared product performance to identify the leading product category.',
+        'Compared regional sales performance and the contribution of in-store, online, and other sales channels.'
+      ],
+      insights: [
+        {
+          title: 'Strong overall sales and operating margin',
+          finding: 'The analysis recorded $899.9M in total sales and a 42.30% operating margin across 9,648 transactions.',
+          recommendation: 'Continue monitoring both sales growth and operating margin to ensure revenue performance remains profitable.'
+        },
+        {
+          title: 'Men’s Street Footwear is the leading product',
+          finding: 'Men’s Street Footwear was the top-performing product in the analysis.',
+          recommendation: 'Review the drivers behind this product’s performance and use them to inform inventory and product planning.'
+        },
+        {
+          title: 'The West region and in-store channel lead',
+          finding: 'The West was the top region, while In-store was the leading channel at 39.63%; Online had the smallest share.',
+          recommendation: 'Study the factors supporting the West and in-store results, and assess opportunities to strengthen the online channel.'
+        }
+      ]
+    },
     stats: [
       { label: 'Total Sales', value: '$899.9M' },
       { label: 'Operating Margin', value: '42.30%' },
@@ -115,8 +165,33 @@ export const projects: Project[] = [
     name: 'Travel Analytics Dashboard',
     tools: ['Power BI'],
     description:
-      'An interactive Power BI dashboard analyzing travel patterns, destinations, accommodation preferences, transportation, and travel costs.',
+      'A Power BI dashboard exploring trip patterns, destinations, accommodation preferences, and travel costs.',
     image: '/projects/travel-dashboard.png',
+    details: {
+      overview: 'This Power BI project explores 137 trips across 39 destinations, highlighting travel duration, destination popularity, accommodation preferences, and overall travel spending.',
+      analysis: [
+        'Summarized the number of trips, destinations, and average trip duration.',
+        'Compared destination popularity and travel spending to identify leading destinations.',
+        'Reviewed accommodation preferences and the contribution of accommodation to total travel costs.'
+      ],
+      insights: [
+        {
+          title: 'Paris leads visits and spending',
+          finding: 'Paris was the most visited destination and also recorded the highest travel spending in the dataset.',
+          recommendation: 'Review the cost drivers associated with Paris trips and compare them with other destinations before planning travel budgets.'
+        },
+        {
+          title: 'Hotels are the most common accommodation',
+          finding: 'Hotels represented 44% of accommodation choices and accommodation was the largest share of travel costs.',
+          recommendation: 'Compare hotel costs with alternative accommodation options to identify potential savings while maintaining traveler preferences.'
+        },
+        {
+          title: 'Trips average just over one week',
+          finding: 'The dashboard covers 137 trips across 39 destinations, with an average duration of 7.6 days and total travel costs of $258,325.',
+          recommendation: 'Use trip duration and destination-level spending together when setting budgets and comparing travel patterns.'
+        }
+      ]
+    },
     stats: [
       { label: 'Total Trips', value: '137' },
       { label: 'Destinations', value: '39' },
