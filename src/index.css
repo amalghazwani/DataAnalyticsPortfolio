@@ -1195,3 +1195,56 @@ html { scroll-behavior:smooth; scroll-padding-top:74px; }
 @media (max-width:900px) {
   .hero-content { grid-template-columns:1fr;gap:0;padding-top:70px; }
 }
+
+
+/* Final refinements: outlined skill icon tiles and vertically centered footer */
+.skill-icon-tile {
+  color:var(--accent);
+  background:transparent;
+  border:1px solid rgba(92,163,178,.28);
+  box-shadow:none;
+}
+.skill-card-dark:hover .skill-icon-tile {
+  color:var(--accent);
+  background:transparent;
+  border-color:rgba(92,163,178,.62);
+  box-shadow:none;
+}
+.footer {
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  padding:30px 0 38px;
+}
+.footer-top {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:0;
+  border:0;
+  background:transparent;
+  cursor:pointer;
+}
+.footer-top-link {
+  display:inline-flex;
+  flex-direction:row;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  color:#b8c8d4;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  transition:color .25s ease;
+}
+.footer-top-link svg { color:var(--accent); }
+.footer-top:hover .footer-top-link { color:var(--accent); }
+.footer-rights {
+  margin:0;
+  text-align:center;
+  font-size:10px;
+  letter-spacing:.04em;
+  color:#8296aa;
+}
