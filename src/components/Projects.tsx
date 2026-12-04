@@ -38,6 +38,7 @@ function ProjectCard({
   const [isImageOpen, setIsImageOpen] = useState(false);
   const [isVideoOpen, setIsVideoOpen] = useState(false);
   const imageSrc = project.image ? project.image.replace(/^\/+/, '') : undefined;
+  const videoSrc = project.video ? project.video.replace(/^\/+/, '') : undefined;
 
   useEffect(() => {
     if (!isImageOpen) return;
@@ -93,7 +94,7 @@ function ProjectCard({
           ) : null}
 
           <div className="mt-auto flex flex-wrap gap-3 pt-7">
-            {project.video && (
+            {videoSrc && (
               <button
                 type="button"
                 onClick={() => setIsVideoOpen(true)}
@@ -116,7 +117,7 @@ function ProjectCard({
         </div>
       </article>
 
-      {isVideoOpen && project.video && (
+      {isVideoOpen && videoSrc && (
         <div
           className="fixed inset-0 z-[60] flex items-center justify-center bg-[#02050B]/95 px-4 py-6 backdrop-blur-md"
           onClick={() => setIsVideoOpen(false)}
@@ -134,7 +135,7 @@ function ProjectCard({
               <X size={19} />
             </button>
             <video
-              src={project.video}
+              src={videoSrc}
               controls
               autoPlay
               playsInline
