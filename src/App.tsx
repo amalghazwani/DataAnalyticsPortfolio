@@ -3,8 +3,89 @@ import { ArrowUpRight, BarChart3, Database, FileSpreadsheet, FileText, Github, L
 import { profile, skills, projects, type Project } from './data/content';
 import { translations, type Language } from './data/translations';
 
-const sections = ['home', 'about', 'skills', 'projects', 'contact'] as const;
+const sections = ['home', 'about', 'certifications', 'skills', 'projects', 'contact'] as const;
 type Section = typeof sections[number];
+
+
+const certifications = [
+  {
+    file: 'tamheer-on-the-job-training.pdf',
+    title: 'شهادة إتمام التدريب على رأس العمل',
+    subtitle: 'On-the-Job Training Certificate of Completion',
+    issuer: 'Human Resources Development Fund (HRDF)',
+    issuerAr: 'صندوق تنمية الموارد البشرية (هدف)',
+    detail: 'Institutional Performance Specialist · General Directorate of Education in Jazan',
+    detailAr: 'أخصائية أداء مؤسسي · الإدارة العامة للتعليم بمنطقة جازان',
+    type: 'Professional Training',
+    typeAr: 'تدريب مهني',
+  },
+  {
+    file: 'data-analytics-guided-learning-skillup-i.pdf',
+    title: 'Data Analytics Guided Learning Experience',
+    subtitle: 'SkillUp Online · IBM SkillsBuild',
+    issuer: 'SkillUp Online & IBM SkillsBuild',
+    issuerAr: 'SkillUp Online وIBM SkillsBuild',
+    detail: '7 October – 31 December 2024',
+    detailAr: '7 أكتوبر – 31 ديسمبر 2024',
+    type: 'Guided Learning',
+    typeAr: 'تعلّم موجّه',
+  },
+  {
+    file: 'ibm-data-fundamentals.pdf',
+    title: 'Data Fundamentals',
+    subtitle: 'IBM SkillsBuild',
+    issuer: 'IBM SkillsBuild',
+    issuerAr: 'IBM SkillsBuild',
+    detail: 'Issued 23 October 2024',
+    detailAr: 'تاريخ الإصدار: 23 أكتوبر 2024',
+    type: 'Certificate',
+    typeAr: 'شهادة',
+  },
+  {
+    file: 'tharaa-first-data-journey.pdf',
+    title: 'The First Data Journey',
+    subtitle: 'Introduction to Data Analysis',
+    issuer: 'Tharaa',
+    issuerAr: 'ثراء',
+    detail: '15 training hours · Excel, Power BI, KPIs & career readiness',
+    detailAr: '15 ساعة تدريبية · Excel وPower BI ومؤشرات الأداء والاستعداد المهني',
+    type: 'Data Analytics',
+    typeAr: 'تحليل البيانات',
+  },
+  {
+    file: 'power-bi-data-analysis-visualization-workshop.pdf',
+    title: 'Data Analysis and Visualization Using Power BI',
+    subtitle: 'Workshop Attendance',
+    issuer: 'Professional Association of Statisticians and Data Scientists',
+    issuerAr: 'الجمعية المهنية للإحصائيين وعلماء البيانات',
+    detail: '4 hours · 13 & 15 October 2025',
+    detailAr: '4 ساعات · 13 و15 أكتوبر 2025',
+    type: 'Workshop',
+    typeAr: 'ورشة عمل',
+  },
+  {
+    file: 'capm-project-management-training.pdf',
+    title: 'CAPM Project Management Training',
+    subtitle: 'Preparation Camp Attendance',
+    issuer: 'Club of the College of Economics and Administration · King Abdulaziz University',
+    issuerAr: 'نادي كلية الاقتصاد والإدارة · جامعة الملك عبدالعزيز',
+    detail: '23 training hours · 19–23 November 2023',
+    detailAr: '23 ساعة تدريبية · 19–23 نوفمبر 2023',
+    type: 'Project Management',
+    typeAr: 'إدارة المشاريع',
+  },
+  {
+    file: 'fundamentals-of-artificial-intelligence.pdf',
+    title: 'Fundamentals of Artificial Intelligence',
+    subtitle: 'SDAIA',
+    issuer: 'Saudi Data & AI Authority (SDAIA)',
+    issuerAr: 'الهيئة السعودية للبيانات والذكاء الاصطناعي (سدايا)',
+    detail: 'Artificial intelligence fundamentals',
+    detailAr: 'أساسيات الذكاء الاصطناعي',
+    type: 'Artificial Intelligence',
+    typeAr: 'الذكاء الاصطناعي',
+  },
+] as const;
 
 const projectImageSrc = (image?: string) => `${import.meta.env.BASE_URL}${(image ?? '').replace(/^\/+/, '')}`;
 
@@ -19,6 +100,7 @@ const formatHighlights = (value: string) => {
 const labels: Record<Section, { en: string; ar: string }> = {
   home: { en: 'Home', ar: 'الرئيسية' },
   about: { en: 'About', ar: 'نبذة' },
+  certifications: { en: 'Certifications', ar: 'الشهادات' },
   skills: { en: 'Skills', ar: 'المهارات' },
   projects: { en: 'Projects', ar: 'المشاريع' },
   contact: { en: 'Contact', ar: 'تواصل' },
@@ -385,6 +467,55 @@ export default function App() {
             <div className="about-layout">
               <div className="feature-panel"><p className="quote">{arabic ? 'أحب أن أجد القصة خلف الأرقام.' : 'I like finding the story behind the numbers.'}</p><div className="line"/><p>{t.about.paragraphs[0]}</p></div>
               <div className="about-details">{t.about.highlights.map((item:any,i:number)=><div className="detail-row" key={item.title}><span>0{i+1}</span><div><h3>{item.title}</h3><p>{item.text}</p></div></div>)}</div>
+            </div>
+          </div>
+        </section>
+
+
+        <section id="certifications" className="landing-section inner-page certifications-section section-alt">
+          <div className="page-container">
+            <SectionTitle
+              arabic={arabic}
+              eyebrow={arabic ? 'الشهادات والإنجازات' : 'Certifications & Learning'}
+              title={arabic ? 'رحلتي في التعلّم والتطوير' : 'Learning, Growth & Credentials'}
+              description={arabic
+                ? 'مجموعة من الشهادات والبرامج التدريبية التي ساهمت في تطوير مهاراتي في تحليل البيانات والتقنية والإدارة.'
+                : 'A collection of certificates and learning experiences that have supported my growth in data analytics, technology, and professional practice.'}
+            />
+            <div className="certifications-intro">
+              <span className="certifications-count"><strong>07</strong><small>{arabic ? 'شهادات وبرامج' : 'Certificates & Programs'}</small></span>
+              <p>{arabic ? 'كل تجربة تعلّم تمثل خطوة جديدة في بناء المعرفة وتطبيقها.' : 'Every learning experience is another step toward building knowledge and putting it into practice.'}</p>
+            </div>
+            <div className="certifications-grid">
+              {certifications.map((certificate, index) => (
+                <button
+                  type="button"
+                  className="certification-card"
+                  key={certificate.file}
+                  onClick={() => setSelectedCertificate({
+                    title: arabic ? certificate.title : (certificate.subtitle ? certificate.title : certificate.title),
+                    src: projectImageSrc(`certificates/${certificate.file}`)
+                  })}
+                  aria-label={arabic ? `عرض شهادة ${certificate.title}` : `View certificate: ${certificate.title}`}
+                >
+                  <span className="certification-card-top">
+                    <span className="certification-index">{String(index + 1).padStart(2, '0')}</span>
+                    <span className="certification-type">{arabic ? certificate.typeAr : certificate.type}</span>
+                    <span className="certification-open"><ArrowUpRight size={17}/></span>
+                  </span>
+                  <span className="certification-icon"><FileText size={23}/></span>
+                  <span className="certification-copy">
+                    <strong>{certificate.title}</strong>
+                    <span className="certification-subtitle">{certificate.subtitle}</span>
+                    <span className="certification-issuer">{arabic ? certificate.issuerAr : certificate.issuer}</span>
+                    <span className="certification-detail">{arabic ? certificate.detailAr : certificate.detail}</span>
+                  </span>
+                  <span className="certification-card-footer">
+                    <span>{arabic ? 'اضغطي لعرض الشهادة' : 'Click to view certificate'}</span>
+                    <span className="certification-view-icon"><Search size={15}/></span>
+                  </span>
+                </button>
+              ))}
             </div>
           </div>
         </section>
