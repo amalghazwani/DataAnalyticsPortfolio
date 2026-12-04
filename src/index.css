@@ -4033,3 +4033,42 @@ body {
   .certificate-viewer-canvas { padding:8px; }
   .certificate-rendered-document { gap:10px; }
 }
+
+
+/* Use the browser's native PDF renderer to avoid PDF.js glyph overlap. */
+.certificate-viewer-canvas {
+  flex:1;
+  min-height:0;
+  min-width:0;
+  overflow:hidden;
+  padding:0;
+  background:#202a33;
+}
+.certificate-native-pdf {
+  display:block;
+  width:100%;
+  height:100%;
+  min-height:0;
+  border:0;
+  background:#fff;
+}
+.certificate-open-original {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:34px;
+  padding:0 12px;
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:8px;
+  color:inherit;
+  text-decoration:none;
+  font-size:12px;
+}
+[data-theme="light"] .certificate-open-original {
+  border-color:rgba(35,65,85,.2);
+}
+@media (max-width:640px) {
+  .certificate-viewer-canvas { padding:0; }
+  .certificate-native-pdf { width:100%; height:100%; }
+  .certificate-open-original { min-height:30px; padding:0 8px; font-size:10px; }
+}
