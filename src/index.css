@@ -1816,3 +1816,54 @@ html { scroll-behavior:smooth; scroll-padding-top:74px; }
   .hero-page::before,.hero-page::after { animation:none;opacity:.45; }
   .inner-page.line-active .page-title .eyebrow span { animation:none;width:34px;flex-basis:34px; }
 }
+
+/* Slow, ambient teal light across every portfolio section */
+.hero-page::before,
+.hero-page::after {
+  animation-duration:18s !important;
+  filter:blur(108px);
+}
+.hero-page::after { animation-delay:9s !important; }
+@keyframes hero-corner-glow-visible {
+  0%,12% { opacity:0;transform:scale(.94); }
+  34%,52% { opacity:.78;transform:scale(1); }
+  76%,100% { opacity:0;transform:scale(1.06); }
+}
+
+/* Repeating ambient glow on About, Skills, Projects, and Contact */
+.inner-page {
+  position:relative;
+  isolation:isolate;
+}
+.inner-page::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  opacity:0;
+  background:
+    radial-gradient(ellipse 440px 340px at 100% 0%,rgba(92,163,178,.15) 0%,rgba(92,163,178,.07) 38%,transparent 74%),
+    radial-gradient(ellipse 420px 340px at 0% 100%,rgba(92,163,178,.12) 0%,rgba(92,163,178,.055) 40%,transparent 74%);
+  animation:page-ambient-glow 20s ease-in-out infinite;
+}
+.inner-page > .page-container {
+  position:relative;
+  z-index:1;
+}
+@keyframes page-ambient-glow {
+  0%,10% { opacity:0; }
+  32%,48% { opacity:.9; }
+  70%,100% { opacity:.18; }
+}
+[data-theme="light"] .inner-page::after {
+  background:
+    radial-gradient(ellipse 440px 340px at 100% 0%,rgba(57,137,155,.12) 0%,rgba(57,137,155,.055) 38%,transparent 74%),
+    radial-gradient(ellipse 420px 340px at 0% 100%,rgba(57,137,155,.10) 0%,rgba(57,137,155,.045) 40%,transparent 74%);
+}
+@media (prefers-reduced-motion:reduce) {
+  .hero-page::before,.hero-page::after,.inner-page::after {
+    animation:none;
+    opacity:.22;
+  }
+}
