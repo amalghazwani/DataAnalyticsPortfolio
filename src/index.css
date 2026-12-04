@@ -2986,3 +2986,26 @@ body {
     letter-spacing:0!important;
   }
 }
+
+
+/* Fine-tune light-mode mobile name gradients */
+@media (max-width:640px) {
+  [data-theme="light"] #home .hero-copy h1 {
+    /* English: vertical gradient across the letterforms, not left-to-right */
+    background-image:linear-gradient(180deg,#258c98 0%,#397f94 48%,#315c76 100%)!important;
+    -webkit-background-clip:text!important;
+    background-clip:text!important;
+    -webkit-text-fill-color:transparent!important;
+    color:transparent!important;
+  }
+  [data-theme="light"] #home .hero-copy.rtl h1 {
+    /* Arabic: lighten the navy and add a subtle top-to-bottom teal tint */
+    background-image:linear-gradient(180deg,#398b9a 0%,#477f91 52%,#365f78 100%)!important;
+    -webkit-background-clip:text!important;
+    background-clip:text!important;
+    -webkit-text-fill-color:transparent!important;
+    color:transparent!important;
+    font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif!important;
+    font-weight:600!important;
+  }
+}
