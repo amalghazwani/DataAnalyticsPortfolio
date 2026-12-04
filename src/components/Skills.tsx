@@ -36,9 +36,8 @@ export default function Skills({ translations }: { translations: SkillsTranslati
                 style={{ transitionDelay: `${index * 90}ms` }}
                 className={`group relative min-h-[150px] overflow-hidden rounded-2xl border border-ink-line bg-ink-card/55 p-5 transition-all duration-700 hover:-translate-y-1 hover:border-accent/35 hover:bg-ink-card/75 hover:shadow-card ${visible ? 'translate-y-0 opacity-100' : 'translate-y-8 scale-[0.98] opacity-0'}`}
               >
-                <div className="absolute -right-10 -top-10 h-24 w-24 rounded-full bg-accent/[0.055] blur-2xl transition-transform duration-500 group-hover:scale-150" />
                 <div className="relative flex h-full flex-col justify-between">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-accent/15 bg-accent/[0.07] text-accent transition-all duration-300 group-hover:border-accent/30 group-hover:bg-accent group-hover:text-ink-deep">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-accent/15 text-accent transition-all duration-300 group-hover:bg-accent group-hover:text-ink-deep">
                     <Icon size={19} strokeWidth={1.7} />
                   </span>
                   <div>
