@@ -192,8 +192,99 @@ const projectArabic: Record<string, { name: string; description: string; labels:
 };
 
 
+declare global {
+  interface Window {
+    pdfjsLib?: any;
+  }
+}
+
+let pdfJsLoader: Promise<any> | null = null;
+
+function loadPdfJs() {
+  if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
+  if (!pdfJsLoader) {
+    pdfJsLoader = new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+      script.onload = () => {
+        if (!window.pdfjsLib) {
+          reject(new Error('PDF viewer library could not be initialized.'));
+          return;
+        }
+        window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+        resolve(window.pdfjsLib);
+      };
+      script.onerror = () => reject(new Error('PDF viewer library could not be loaded.'));
+      document.head.appendChild(script);
+    });
+  }
+  return pdfJsLoader;
+}
+
 function CertificateViewer({ title, src, arabic, onClose }: { title: string; src: string; arabic: boolean; onClose: () => void }) {
   const [zoom, setZoom] = useState(100);
+  const [error, setError] = useState('');
+  const [pageCount, setPageCount] = useState(0);
+  const canvasRef = useRef<HTMLDivElement>(null);
+  const renderTaskRef = useRef<any[]>([]);
+
+  useEffect(() => {
+    let cancelled = false;
+    let pdfDocument: any;
+    const render = async () => {
+      setError('');
+      setPageCount(0);
+      renderTaskRef.current.forEach(task => { try { task.cancel(); } catch {} });
+      renderTaskRef.current = [];
+      try {
+        const pdfjs = await loadPdfJs();
+        if (cancelled || !canvasRef.current) return;
+        const loadingTask = pdfjs.getDocument({ url: src });
+        pdfDocument = await loadingTask.promise;
+        if (cancelled || !canvasRef.current) return;
+        const host = canvasRef.current;
+        host.innerHTML = '';
+        setPageCount(pdfDocument.numPages);
+        const availableWidth = Math.max(240, host.clientWidth - 32);
+        const availableHeight = Math.max(240, host.clientHeight - 32);
+
+        for (let pageNumber = 1; pageNumber <= pdfDocument.numPages; pageNumber += 1) {
+          if (cancelled) return;
+          const page = await pdfDocument.getPage(pageNumber);
+          const baseViewport = page.getViewport({ scale: 1 });
+          const fitScale = Math.min(availableWidth / baseViewport.width, availableHeight / baseViewport.height);
+          const scale = fitScale * (zoom / 100);
+          const viewport = page.getViewport({ scale });
+          const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+          const pageWrap = document.createElement('div');
+          pageWrap.className = 'certificate-rendered-page';
+          pageWrap.style.width = `${viewport.width}px`;
+          pageWrap.style.height = `${viewport.height}px`;
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.ceil(viewport.width * pixelRatio);
+          canvas.height = Math.ceil(viewport.height * pixelRatio);
+          canvas.style.width = `${viewport.width}px`;
+          canvas.style.height = `${viewport.height}px`;
+          pageWrap.appendChild(canvas);
+          host.appendChild(pageWrap);
+          const context = canvas.getContext('2d');
+          if (!context) continue;
+          const task = page.render({ canvasContext: context, viewport, transform: pixelRatio !== 1 ? [pixelRatio, 0, 0, pixelRatio, 0, 0] : null });
+          renderTaskRef.current.push(task);
+          await task.promise;
+        }
+      } catch (err) {
+        if (!cancelled) setError(arabic ? 'تعذر عرض الشهادة. تأكدي من الاتصال بالإنترنت ثم حاولي مرة أخرى.' : 'The certificate could not be displayed. Check your connection and try again.');
+      }
+    };
+    render();
+    return () => {
+      cancelled = true;
+      renderTaskRef.current.forEach(task => { try { task.cancel(); } catch {} });
+      renderTaskRef.current = [];
+      if (pdfDocument) pdfDocument.destroy();
+    };
+  }, [src, zoom, arabic]);
 
   return (
     <div className="certificate-viewer-backdrop" role="presentation" onClick={onClose}>
@@ -201,31 +292,17 @@ function CertificateViewer({ title, src, arabic, onClose }: { title: string; src
         <div className="certificate-viewer-header">
           <h3>{title}</h3>
           <div className="certificate-viewer-controls">
-            <button type="button" onClick={() => setZoom(value => Math.max(10, value - 5))} disabled={zoom <= 10} aria-label={arabic ? 'تصغير الشهادة' : 'Zoom out'}>−</button>
-            <input
-              className="certificate-zoom-slider"
-              type="range"
-              min="10"
-              max="300"
-              step="1"
-              value={zoom}
-              onChange={event => setZoom(Number(event.target.value))}
-              aria-label={arabic ? 'مستوى تكبير الشهادة' : 'Certificate zoom level'}
-            />
+            <button type="button" onClick={() => setZoom(value => Math.max(25, value - 10))} disabled={zoom <= 25} aria-label={arabic ? 'تصغير الشهادة' : 'Zoom out'}>−</button>
+            <input className="certificate-zoom-slider" type="range" min="25" max="300" step="5" value={zoom} onChange={event => setZoom(Number(event.target.value))} aria-label={arabic ? 'مستوى تكبير الشهادة' : 'Certificate zoom level'} />
             <span className="certificate-zoom-value">{zoom}%</span>
-            <button type="button" onClick={() => setZoom(value => Math.min(300, value + 5))} disabled={zoom >= 300} aria-label={arabic ? 'تكبير الشهادة' : 'Zoom in'}>+</button>
+            <button type="button" onClick={() => setZoom(value => Math.min(300, value + 10))} disabled={zoom >= 300} aria-label={arabic ? 'تكبير الشهادة' : 'Zoom in'}>+</button>
             <button type="button" onClick={onClose} aria-label={arabic ? 'إغلاق الشهادة' : 'Close certificate'}><X size={20}/></button>
           </div>
         </div>
         <div className="certificate-viewer-canvas">
-          <div className="certificate-native-frame">
-            <iframe
-              key={`${src}-${zoom}`}
-              src={`${src}#toolbar=0&navpanes=0&scrollbar=0&view=Fit&zoom=${zoom === 100 ? 'page-fit' : zoom}`}
-              title={title}
-              loading="eager"
-            />
-          </div>
+          <div className="certificate-rendered-document" ref={canvasRef} />
+          {error && <p className="certificate-viewer-error">{error}</p>}
+          {!error && pageCount === 0 && <p className="certificate-viewer-loading">{arabic ? 'جارٍ تحميل الشهادة…' : 'Loading certificate…'}</p>}
         </div>
       </section>
     </div>
