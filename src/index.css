@@ -3009,3 +3009,14 @@ body {
     font-weight:600!important;
   }
 }
+
+
+/* Light mode: keep the View Project pressed/hover state in the same deep tone as the hero CTA */
+[data-theme="light"] .project-view-btn:hover,
+[data-theme="light"] .project-view-btn:focus-visible,
+[data-theme="light"] .project-view-btn:active {
+  color:#ffffff!important;
+  background:#244e60!important;
+  border-color:#244e60!important;
+  box-shadow:0 5px 14px rgba(25,65,83,.16)!important;
+}
