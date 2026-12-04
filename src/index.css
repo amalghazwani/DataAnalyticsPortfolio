@@ -1275,3 +1275,16 @@ html { scroll-behavior:smooth; scroll-padding-top:74px; }
   color:var(--accent)!important;
   stroke:currentColor!important;
 }
+
+
+/* Skills icons: teal accent inside the transparent outlined tiles */
+.skill-card-dark .skill-icon-tile,
+.skill-card-dark .skill-icon-tile svg {
+  color:#5CA3B2!important;
+  stroke:#5CA3B2!important;
+}
+.skill-card-dark:hover .skill-icon-tile,
+.skill-card-dark:hover .skill-icon-tile svg {
+  color:#5CA3B2!important;
+  stroke:#5CA3B2!important;
+}
