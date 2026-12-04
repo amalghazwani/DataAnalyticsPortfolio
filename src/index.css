@@ -1867,3 +1867,30 @@ html { scroll-behavior:smooth; scroll-padding-top:74px; }
     opacity:.22;
   }
 }
+
+/* Light-mode parity: preserve the same ambient teal atmosphere, softened for light surfaces */
+[data-theme="light"] .hero-page::before,
+[data-theme="light"] .hero-page::after {
+  background:radial-gradient(ellipse at center,
+    rgba(57,137,155,.20) 0%,
+    rgba(57,137,155,.105) 28%,
+    rgba(57,137,155,.045) 52%,
+    rgba(57,137,155,0) 76%) !important;
+}
+[data-theme="light"] .inner-page::after {
+  background:
+    radial-gradient(ellipse 440px 340px at 100% 0%,rgba(57,137,155,.13) 0%,rgba(57,137,155,.06) 38%,transparent 74%),
+    radial-gradient(ellipse 420px 340px at 0% 100%,rgba(57,137,155,.11) 0%,rgba(57,137,155,.05) 40%,transparent 74%) !important;
+}
+
+/* Soft pale-teal icon tiles for Skills in light mode */
+[data-theme="light"] .skill-icon-tile {
+  background:linear-gradient(145deg,#e5f4f5,#d8edef) !important;
+  border:1px solid rgba(57,137,155,.24) !important;
+  color:#39899b !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.82),0 3px 10px rgba(57,137,155,.08);
+}
+[data-theme="light"] .skill-icon-tile svg {
+  color:#39899b !important;
+  stroke:#39899b !important;
+}
