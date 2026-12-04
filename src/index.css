@@ -3405,3 +3405,37 @@ body {
 [data-theme="light"] .section-title h2 {
   font-size:clamp(34px,4vw,46px)!important;
 }
+
+
+/* Skills cards: restore light-mode type sizes to the balanced dark-mode scale */
+[data-theme="light"] .skill-card-dark h3 {
+  font-size:17px!important;
+  font-weight:650!important;
+  line-height:1.55!important;
+}
+[data-theme="light"] .skill-card-dark p {
+  font-size:9px!important;
+  font-weight:500!important;
+  line-height:1.5!important;
+  letter-spacing:.15em!important;
+  text-transform:uppercase!important;
+}
+[data-theme="light"] .rtl .skill-card-dark h3 {
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif!important;
+  font-size:19px!important;
+  font-weight:700!important;
+  line-height:1.7!important;
+  letter-spacing:0!important;
+}
+[data-theme="light"] .rtl .skill-card-dark p {
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif!important;
+  font-size:12px!important;
+  font-weight:500!important;
+  line-height:1.7!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+@media (max-width:640px) {
+  [data-theme="light"] .rtl .skill-card-dark h3 { font-size:17px!important; }
+  [data-theme="light"] .rtl .skill-card-dark p { font-size:10px!important; }
+}
