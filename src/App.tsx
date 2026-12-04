@@ -467,7 +467,7 @@ export default function App() {
                 : 'A collection of certificates and learning experiences that have supported my growth in data analytics, technology, and professional practice.'}
             />
             <div className="certifications-intro">
-              <span className="certifications-count"><strong>07</strong><small>{arabic ? 'شهادات وبرامج' : 'Certificates & Programs'}</small></span>
+              <span className="certifications-count"><span className="certifications-count-icon" aria-hidden="true"><Award size={21}/></span><strong>07</strong><small>{arabic ? 'شهادات وبرامج' : 'Certificates & Programs'}</small></span>
               <p>{arabic ? 'كل تجربة تعلّم تمثل خطوة جديدة في بناء المعرفة وتطبيقها.' : 'Every learning experience is another step toward building knowledge and putting it into practice.'}</p>
             </div>
             <div className="certifications-grid">
