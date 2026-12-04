@@ -276,12 +276,36 @@ export default function App() {
           <div className="hero-grid" />
           <div className="hero-glow glow-one" />
           <div className="hero-content page-container">
-            <div className={arabic ? 'hero-copy rtl' : 'hero-copy'}>
-              <h1>{arabic ? "أمل غزواني" : "Amal Ghazwani"}</h1>
-              <p className="hero-tagline">{t.hero.tagline}</p>
-              <div className="hero-buttons">
-                <button className="btn btn-primary" onClick={() => scrollTo('projects')}>{t.hero.projects}<ArrowUpRight size={16}/></button>
-                <button className="btn btn-outline" onClick={() => scrollTo('contact')}>{t.hero.contact}</button>
+            <div className="hero-layout">
+              <div className={arabic ? 'hero-copy rtl' : 'hero-copy'}>
+                <p className="hero-kicker"><span className="hero-kicker-line" />{arabic ? 'مرحباً، أنا' : "Hello, I'm"}</p>
+                <h1>{arabic ? "أمل غزواني" : "Amal Ghazwani"}</h1>
+                <p className="hero-tagline">{t.hero.tagline}</p>
+                <div className="hero-buttons">
+                  <button className="btn btn-primary" onClick={() => scrollTo('projects')}>{t.hero.projects}<ArrowUpRight size={16}/></button>
+                  <button className="btn btn-outline" onClick={() => scrollTo('contact')}>{t.hero.contact}</button>
+                </div>
+                <div className="hero-specialties" aria-label={arabic ? 'مجالات العمل' : 'Areas of focus'}>
+                  <span><Database size={17}/>{arabic ? 'تحليل البيانات' : 'Data Analysis'}</span>
+                  <i />
+                  <span><BarChart3 size={17}/>{arabic ? 'تصوير البيانات' : 'Visualization'}</span>
+                  <i />
+                  <span><WandSparkles size={17}/>{arabic ? 'رؤى الأعمال' : 'Business Insights'}</span>
+                </div>
+              </div>
+              <div className="hero-art" aria-hidden="true">
+                <div className="hero-art-halo" />
+                <div className="hero-orbit hero-orbit-one"><b /><b /></div>
+                <div className="hero-orbit hero-orbit-two"><b /></div>
+                <div className="hero-glass-card hero-chart-card">
+                  <div className="hero-chart-top"><span /><span /><span /></div>
+                  <div className="hero-bars"><i /><i /><i /><i /><i /></div>
+                  <svg className="hero-chart-line" viewBox="0 0 260 90" fill="none"><path d="M8 72 L65 44 L111 56 L166 18 L248 30" stroke="url(#heroLine)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/><defs><linearGradient id="heroLine"><stop stopColor="#A78BFA"/><stop offset="1" stopColor="#32D6D0"/></linearGradient></defs><circle cx="8" cy="72" r="5" fill="#A78BFA"/><circle cx="65" cy="44" r="5" fill="#8D9DFB"/><circle cx="111" cy="56" r="5" fill="#7FC8E8"/><circle cx="166" cy="18" r="5" fill="#32D6D0"/><circle cx="248" cy="30" r="5" fill="#32D6D0"/></svg>
+                </div>
+                <div className="hero-glass-card hero-donut-card"><div className="hero-donut" /><span /><span /></div>
+                <div className="hero-glass-card hero-mini-card"><i /><i /><i /><i /></div>
+                <span className="hero-spark spark-a" /><span className="hero-spark spark-b" /><span className="hero-spark spark-c" /><span className="hero-spark spark-d" />
+                <div className="hero-art-floor" />
               </div>
             </div>
           </div>
