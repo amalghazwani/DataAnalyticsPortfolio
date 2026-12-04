@@ -339,8 +339,7 @@ export default function App() {
       )}
       <footer className="footer">
         <button className="footer-top" onClick={() => scrollTo('home')} aria-label={arabic ? 'العودة إلى الأعلى' : 'Back to top'}>
-          <span className="footer-brand">{arabic ? 'أمل غزواني' : 'Amal Ghazwani'}</span>
-          <span className="footer-top-link">{arabic ? 'العودة للأعلى' : 'Back to top'} <ArrowUpRight size={15}/></span>
+          <span className="footer-top-link"><ArrowUpRight size={15}/>{arabic ? 'العودة للأعلى' : 'Back to top'}</span>
         </button>
         <p className="footer-rights">© {new Date().getFullYear()} {t.footer.copyright}</p>
       </footer>
