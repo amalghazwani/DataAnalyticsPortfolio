@@ -1301,3 +1301,10 @@ html { scroll-behavior:smooth; scroll-padding-top:74px; }
 [data-theme="light"] .footer-top:hover .footer-top-link {
   color:#174f5c;
 }
+
+/* Make skill card numbers clear and consistent in light mode */
+[data-theme="light"] .skill-card-dark .skill-no {
+  color:#286d7c!important;
+  opacity:1;
+  font-weight:800;
+}
