@@ -2945,3 +2945,25 @@ body {
     color:#172d3d!important;
   }
 }
+
+
+/* Unified light-mode mobile name treatment for Arabic and English */
+@media (max-width:640px) {
+  [data-theme="light"] #home .hero-copy h1 {
+    background-image:linear-gradient(
+      180deg,
+      #258c98 0%,
+      #4f91a0 42%,
+      #315c76 100%
+    )!important;
+    -webkit-background-clip:text!important;
+    background-clip:text!important;
+    -webkit-text-fill-color:transparent!important;
+    color:transparent!important;
+    font-weight:650!important;
+  }
+  [data-theme="light"] #home .hero-copy.rtl h1 {
+    font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif!important;
+    font-weight:600!important;
+  }
+}
