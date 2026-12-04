@@ -2854,3 +2854,51 @@ body {
 [data-theme="light"] .rtl .skill-card-dark p {
   color:#526b7d!important;
 }
+
+
+/* Three evenly sized orbital loops: independent, phase-offset motion */
+#home .hero-orbit-one,
+#home .hero-orbit-two,
+#home .hero-orbit-three {
+  width:78%!important;
+  height:46%!important;
+  left:11%!important;
+  top:27%!important;
+  border-radius:50%!important;
+  transform-origin:50% 50%!important;
+}
+#home .hero-orbit-one {
+  animation:hero-orbit-clockwise 24s linear infinite!important;
+}
+#home .hero-orbit-two {
+  animation:hero-orbit-anticlockwise 31s linear infinite!important;
+}
+#home .hero-orbit-three {
+  animation:hero-orbit-third 38s linear infinite!important;
+  border-color:rgba(50,214,208,.30)!important;
+}
+@keyframes hero-orbit-third {
+  from { rotate:135deg; }
+  to { rotate:495deg; }
+}
+#home .hero-orbit-one b { animation:hero-dot-one 24s linear infinite!important; }
+#home .hero-orbit-two b { animation:hero-dot-two 31s linear infinite!important; }
+#home .hero-orbit-three b { animation:hero-dot-three 38s linear infinite!important; }
+@keyframes hero-dot-one { from { transform:rotate(0deg); } to { transform:rotate(-360deg); } }
+@keyframes hero-dot-two { from { transform:rotate(0deg); } to { transform:rotate(360deg); } }
+@keyframes hero-dot-three { from { transform:rotate(0deg); } to { transform:rotate(-360deg); } }
+@media (max-width:900px) {
+  #home .hero-orbit-one,
+  #home .hero-orbit-two,
+  #home .hero-orbit-three {
+    width:78%!important;height:46%!important;left:11%!important;top:27%!important;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  #home .hero-orbit-one,
+  #home .hero-orbit-two,
+  #home .hero-orbit-three,
+  #home .hero-orbit-one b,
+  #home .hero-orbit-two b,
+  #home .hero-orbit-three b { animation:none!important; }
+}
