@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowUpRight, BarChart3, Database, FileSpreadsheet, FileText, Github, Linkedin, Mail, Menu, Moon, PieChart, Search, Sparkle, Sun, WandSparkles, X } from 'lucide-react';
+import { ArrowUpRight, Award, BarChart3, Database, FileSpreadsheet, FileText, Github, Linkedin, Mail, Menu, Moon, PieChart, Search, Sparkle, Sun, WandSparkles, X } from 'lucide-react';
 import { profile, skills, projects, type Project } from './data/content';
 import { translations, type Language } from './data/translations';
 
