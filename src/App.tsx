@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ArrowUpRight, BarChart3, Database, FileSpreadsheet, FileText, Github, Linkedin, Mail, Menu, Moon, PieChart, Search, Sun, WandSparkles, X } from 'lucide-react';
+import { ArrowUpRight, BarChart3, Database, FileSpreadsheet, FileText, Github, Linkedin, Mail, Menu, Moon, PieChart, Search, Sparkle, Sun, WandSparkles, X } from 'lucide-react';
 import { profile, skills, projects, type Project } from './data/content';
 import { translations, type Language } from './data/translations';
 
@@ -278,7 +278,7 @@ export default function App() {
           <div className="hero-content page-container">
             <div className="hero-layout">
               <div className={arabic ? 'hero-copy rtl' : 'hero-copy'}>
-                <p className="hero-kicker"><WandSparkles className="hero-kicker-icon" size={17} strokeWidth={1.7} /><span>{arabic ? 'مرحباً، أنا' : "Hello, I'm"}</span></p>
+                <p className="hero-kicker"><Sparkle className="hero-kicker-icon" size={17} strokeWidth={1.7} /><span>{arabic ? 'مرحباً، أنا' : "Hello, I'm"}</span></p>
                 <h1>{arabic ? "أمل غزواني" : "Amal Ghazwani"}</h1>
                 <p className="hero-tagline">{t.hero.tagline}</p>
                 <div className="hero-buttons">
