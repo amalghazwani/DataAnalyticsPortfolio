@@ -221,7 +221,7 @@ function CertificateViewer({ title, src, arabic, onClose }: { title: string; src
           <div className="certificate-native-frame" style={{ transform: `scale(${zoom / 100})` }}>
             <iframe
               key={src}
-              src={`${src}#toolbar=0&navpanes=0&scrollbar=0&view=Fit`}
+              src={`${src}#toolbar=0&navpanes=0&scrollbar=0&view=Fit&zoom=page-fit`}
               title={title}
               loading="eager"
             />
