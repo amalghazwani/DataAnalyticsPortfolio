@@ -3439,3 +3439,111 @@ body {
   [data-theme="light"] .rtl .skill-card-dark h3 { font-size:17px!important; }
   [data-theme="light"] .rtl .skill-card-dark p { font-size:10px!important; }
 }
+
+
+/* Project certificates: compact, accessible cards inside the project details modal */
+.project-certificates {
+  margin:26px 0 8px;
+  padding:22px;
+  border:1px solid rgba(92,163,178,.24);
+  border-radius:16px;
+  background:linear-gradient(145deg,rgba(15,39,57,.78),rgba(9,24,39,.72));
+}
+.project-certificates-heading {
+  display:flex;
+  align-items:center;
+  gap:13px;
+  margin-bottom:17px;
+}
+.project-certificates-icon {
+  width:42px;
+  height:42px;
+  flex:0 0 42px;
+  display:grid;
+  place-items:center;
+  border:1px solid rgba(92,163,178,.3);
+  border-radius:12px;
+  color:#62c5cc;
+  background:rgba(92,163,178,.10);
+}
+.project-certificates-heading h3 {
+  margin:0 0 4px;
+  color:#e3edf2;
+  font-size:16px;
+  font-weight:750;
+}
+.project-certificates-heading p {
+  margin:0;
+  color:#91a5ba;
+  font-size:11px;
+  line-height:1.6;
+}
+.project-certificates-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+.project-certificate-card {
+  min-width:0;
+  display:flex;
+  align-items:center;
+  gap:11px;
+  padding:15px;
+  border:1px solid rgba(155,181,205,.16);
+  border-radius:12px;
+  color:inherit;
+  text-decoration:none;
+  background:rgba(255,255,255,.025);
+  transition:transform .2s ease,border-color .2s ease,background .2s ease;
+}
+.project-certificate-card:hover {
+  transform:translateY(-3px);
+  border-color:rgba(50,214,208,.48);
+  background:rgba(50,214,208,.06);
+}
+.project-certificate-number {
+  color:#62c5cc;
+  font-size:10px;
+  font-weight:850;
+  letter-spacing:.08em;
+}
+.project-certificate-copy {
+  min-width:0;
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+}
+.project-certificate-copy strong {
+  color:#e3edf2;
+  font-size:12px;
+  line-height:1.5;
+  font-weight:750;
+}
+.project-certificate-copy small {
+  color:#91a5ba;
+  font-size:10px;
+}
+.project-certificate-card > svg {
+  flex:0 0 auto;
+  color:#62c5cc;
+}
+.rtl .project-certificates-heading { flex-direction:row; }
+.rtl .project-certificate-card { direction:rtl; }
+[data-theme="light"] .project-certificates {
+  background:linear-gradient(145deg,#f3fafb,#e9f3f6);
+  border-color:rgba(57,137,155,.24);
+}
+[data-theme="light"] .project-certificates-heading h3,
+[data-theme="light"] .project-certificate-copy strong { color:#20394a; }
+[data-theme="light"] .project-certificates-heading p,
+[data-theme="light"] .project-certificate-copy small { color:#607789; }
+[data-theme="light"] .project-certificate-card {
+  background:rgba(255,255,255,.78);
+  border-color:rgba(57,137,155,.18);
+}
+@media (max-width:640px) {
+  .project-certificates { padding:16px; margin-top:20px; }
+  .project-certificates-grid { grid-template-columns:1fr; }
+  .project-certificate-card { padding:13px; }
+}
