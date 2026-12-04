@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap");
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -2901,4 +2902,22 @@ body {
   #home .hero-orbit-one b,
   #home .hero-orbit-two b,
   #home .hero-orbit-three b { animation:none!important; }
+}
+
+
+/* Formal Arabic name typography preview */
+.rtl .hero-copy h1 {
+  font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif!important;
+  font-size:clamp(48px,5.1vw,70px)!important;
+  font-weight:600!important;
+  line-height:1.5!important;
+  letter-spacing:0!important;
+  white-space:normal!important;
+  padding-bottom:.12em!important;
+}
+@media (max-width:640px) {
+  .rtl .hero-copy h1 {
+    font-size:clamp(39px,9vw,49px)!important;
+    line-height:1.55!important;
+  }
 }
