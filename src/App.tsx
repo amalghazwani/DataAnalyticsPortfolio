@@ -127,6 +127,7 @@ export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [footerMenuOpen, setFooterMenuOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [selectedCertificate, setSelectedCertificate] = useState<{ title: string; src: string } | null>(null);
   const [showIntro, setShowIntro] = useState(true);
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {
     try { return localStorage.getItem('theme') === 'light' ? 'light' : 'dark'; } catch { return 'dark'; }
@@ -424,27 +425,38 @@ export default function App() {
                     </div>
                   </div>
                   <div className="project-certificates-grid">
-                    <a className="project-certificate-card" href={projectImageSrc('projects/adidas project completion certificate.pdf')} target="_blank" rel="noreferrer">
+                    <button type="button" className="project-certificate-card" onClick={() => setSelectedCertificate({ title: arabic ? 'شهادة إتمام المشروع' : 'Project Completion Certificate', src: projectImageSrc('projects/adidas project completion certificate.pdf') })}>
                       <span className="project-certificate-number">01</span>
                       <span className="project-certificate-copy">
                         <strong>{arabic ? 'شهادة إتمام المشروع' : 'Project Completion Certificate'}</strong>
                         <small>{arabic ? 'عرض الشهادة كاملة' : 'View full certificate'}</small>
                       </span>
-                      <ArrowUpRight size={17}/>
-                    </a>
-                    <a className="project-certificate-card" href={projectImageSrc('projects/adidas attendance certificate.pdf')} target="_blank" rel="noreferrer">
+                      <Search size={17}/>
+                    </button>
+                    <button type="button" className="project-certificate-card" onClick={() => setSelectedCertificate({ title: arabic ? 'شهادة الحضور' : 'Attendance Certificate', src: projectImageSrc('projects/adidas attendance certificate.pdf') })}>
                       <span className="project-certificate-number">02</span>
                       <span className="project-certificate-copy">
                         <strong>{arabic ? 'شهادة الحضور' : 'Attendance Certificate'}</strong>
                         <small>{arabic ? 'عرض الشهادة كاملة' : 'View full certificate'}</small>
                       </span>
-                      <ArrowUpRight size={17}/>
-                    </a>
+                      <Search size={17}/>
+                    </button>
                   </div>
                 </section>
               )}
               <div className="modal-stats">{selectedProject.stats?.map(stat=><div className="stat" key={stat.label}><small>{stat.label}</small><strong>{stat.value}</strong></div>)}</div>
             </div>
+          </section>
+        </div>
+      )}
+      {selectedCertificate && (
+        <div className="certificate-viewer-backdrop" role="presentation" onClick={() => setSelectedCertificate(null)}>
+          <section className="certificate-viewer" role="dialog" aria-modal="true" aria-label={selectedCertificate.title} onClick={event => event.stopPropagation()}>
+            <div className="certificate-viewer-header">
+              <h3>{selectedCertificate.title}</h3>
+              <button type="button" onClick={() => setSelectedCertificate(null)} aria-label={arabic ? 'إغلاق الشهادة' : 'Close certificate'}><X size={20}/></button>
+            </div>
+            <iframe src={selectedCertificate.src} title={selectedCertificate.title} />
           </section>
         </div>
       )}
