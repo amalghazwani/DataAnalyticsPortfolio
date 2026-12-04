@@ -424,7 +424,7 @@ export default function App() {
                     </div>
                   </div>
                   <div className="project-certificates-grid">
-                    <a className="project-certificate-card" href={projectImageSrc('projects/adidas-project-completion-certificate.pdf')} target="_blank" rel="noreferrer">
+                    <a className="project-certificate-card" href={projectImageSrc('projects/adidas project completion certificate.pdf')} target="_blank" rel="noreferrer">
                       <span className="project-certificate-number">01</span>
                       <span className="project-certificate-copy">
                         <strong>{arabic ? 'شهادة إتمام المشروع' : 'Project Completion Certificate'}</strong>
@@ -432,7 +432,7 @@ export default function App() {
                       </span>
                       <ArrowUpRight size={17}/>
                     </a>
-                    <a className="project-certificate-card" href={projectImageSrc('projects/adidas-attendance-certificate.pdf')} target="_blank" rel="noreferrer">
+                    <a className="project-certificate-card" href={projectImageSrc('projects/adidas attendance certificate.pdf')} target="_blank" rel="noreferrer">
                       <span className="project-certificate-number">02</span>
                       <span className="project-certificate-copy">
                         <strong>{arabic ? 'شهادة الحضور' : 'Attendance Certificate'}</strong>
