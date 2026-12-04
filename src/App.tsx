@@ -463,8 +463,8 @@ export default function App() {
               eyebrow={arabic ? 'الشهادات والإنجازات' : 'Certifications & Learning'}
               title={arabic ? 'رحلتي في التعلّم والتطوير' : 'Learning, Growth & Credentials'}
               description={arabic
-                ? 'مجموعة من الشهادات والبرامج التدريبية التي ساهمت في تطوير مهاراتي في تحليل البيانات والتقنية والإدارة.'
-                : 'A collection of certificates and learning experiences that have supported my growth in data analytics, technology, and professional practice.'}
+                ? 'تعكس هذه الشهادات والبرامج جزءًا من رحلتي في تطوير مهاراتي في تحليل البيانات والتقنية والإدارة. وأحرص على مواصلة التعلم واستكشاف المعارف والأدوات الجديدة وتطبيقها عمليًا.'
+                : 'These certificates and learning experiences reflect part of my growth in data analytics, technology, and professional practice. I remain committed to continuous learning, exploring new knowledge and tools, and applying them in practice.'}
             />
             <div className="certifications-intro">
               <span className="certifications-count"><span className="certifications-count-icon" aria-hidden="true"><Award size={21}/></span><strong>07</strong><small>{arabic ? 'شهادات وبرامج' : 'Certificates & Programs'}</small></span>
