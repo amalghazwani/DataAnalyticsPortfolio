@@ -274,6 +274,7 @@ export default function App() {
         }}>
           <div className="hero-grid" />
           <div className="hero-glow glow-one" />
+          <div className="hero-wave-lines" aria-hidden="true"><svg viewBox="0 0 1440 360" preserveAspectRatio="none"><path d="M-80 230 C180 80 360 90 560 190 S930 350 1160 210 S1390 100 1520 170"/><path d="M-80 250 C180 100 360 110 560 210 S930 370 1160 230 S1390 120 1520 190"/><path d="M-80 270 C180 120 360 130 560 230 S930 390 1160 250 S1390 140 1520 210"/><path d="M-80 290 C180 140 360 150 560 250 S930 410 1160 270 S1390 160 1520 230"/></svg></div>
           <div className="hero-content page-container">
             <div className={arabic ? 'hero-copy rtl' : 'hero-copy'}>
               <h1>{arabic ? "أمل غزواني" : "Amal Ghazwani"}</h1>
@@ -406,7 +407,7 @@ export default function App() {
           </nav>
         )}
         <button className="footer-top" onClick={() => scrollTo('home')} aria-label={arabic ? 'العودة إلى الأعلى' : 'Back to top'}>
-          <span className="footer-top-link"><ArrowUpRight size={15}/>{arabic ? 'العودة للأعلى' : 'Back to top'}</span>
+          <span className="footer-top-link">{arabic ? 'العودة للأعلى' : 'Back to top'}<ArrowUpRight size={15}/></span>
         </button>
         <p className="footer-rights">© {new Date().getFullYear()} {t.footer.copyright}</p>
       </footer>
