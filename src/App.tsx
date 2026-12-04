@@ -278,7 +278,7 @@ export default function App() {
           <div className="hero-content page-container">
             <div className="hero-layout">
               <div className={arabic ? 'hero-copy rtl' : 'hero-copy'}>
-                <p className="hero-kicker">{arabic ? 'مرحباً، أنا' : "Hello, I'm"}<span className="hero-kicker-line" /></p>
+                <p className="hero-kicker"><WandSparkles className="hero-kicker-icon" size={17} strokeWidth={1.7} /><span>{arabic ? 'مرحباً، أنا' : "Hello, I'm"}</span></p>
                 <h1>{arabic ? "أمل غزواني" : "Amal Ghazwani"}</h1>
                 <p className="hero-tagline">{t.hero.tagline}</p>
                 <div className="hero-buttons">
