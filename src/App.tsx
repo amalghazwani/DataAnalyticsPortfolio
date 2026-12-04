@@ -11,7 +11,7 @@ const projectImageSrc = (image?: string) => `${import.meta.env.BASE_URL}${(image
 const formatKeyFigures = (value: string) => {
   const figurePattern = /(\$\s?\d[\d,]*(?:\.\d+)?(?:\s?[KMB])?|\d[\d,]*(?:\.\d+)?\s?%|\d[\d,]*(?:\.\d+)?\s?(?:ألف|مليون)\s?دولار|\d[\d,]*(?:\.\d+)?\s?دولار(?:ًا)?)/g;
   return value.split(figurePattern).map((part, index) =>
-    figurePattern.test(part) ? <strong key={index}>{part}</strong> : part
+    new RegExp(figurePattern.source).test(part) ? <strong key={index}>{part}</strong> : part
   );
 };
 
