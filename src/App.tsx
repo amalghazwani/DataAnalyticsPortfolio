@@ -414,6 +414,35 @@ export default function App() {
                   </section>
                 </div>
               )}
+              {selectedProject.image === '/projects/adidas-sales.png' && (
+                <section className="project-certificates">
+                  <div className="project-certificates-heading">
+                    <span className="project-certificates-icon"><FileText size={19}/></span>
+                    <div>
+                      <h3>{arabic ? 'شهادات المشروع' : 'Project Certificates'}</h3>
+                      <p>{arabic ? 'شهادات المشاركة وإتمام مشروع Adidas' : 'Certificates of participation and project completion'}</p>
+                    </div>
+                  </div>
+                  <div className="project-certificates-grid">
+                    <a className="project-certificate-card" href={projectImageSrc('projects/adidas-project-completion-certificate.pdf')} target="_blank" rel="noreferrer">
+                      <span className="project-certificate-number">01</span>
+                      <span className="project-certificate-copy">
+                        <strong>{arabic ? 'شهادة إتمام المشروع' : 'Project Completion Certificate'}</strong>
+                        <small>{arabic ? 'عرض الشهادة كاملة' : 'View full certificate'}</small>
+                      </span>
+                      <ArrowUpRight size={17}/>
+                    </a>
+                    <a className="project-certificate-card" href={projectImageSrc('projects/adidas-attendance-certificate.pdf')} target="_blank" rel="noreferrer">
+                      <span className="project-certificate-number">02</span>
+                      <span className="project-certificate-copy">
+                        <strong>{arabic ? 'شهادة الحضور' : 'Attendance Certificate'}</strong>
+                        <small>{arabic ? 'عرض الشهادة كاملة' : 'View full certificate'}</small>
+                      </span>
+                      <ArrowUpRight size={17}/>
+                    </a>
+                  </div>
+                </section>
+              )}
               <div className="modal-stats">{selectedProject.stats?.map(stat=><div className="stat" key={stat.label}><small>{stat.label}</small><strong>{stat.value}</strong></div>)}</div>
             </div>
           </section>
