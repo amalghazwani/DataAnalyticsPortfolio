@@ -36,6 +36,7 @@ function ProjectCard({
   translations: ProjectsTranslations;
 }) {
   const [isImageOpen, setIsImageOpen] = useState(false);
+  const [isVideoOpen, setIsVideoOpen] = useState(false);
   const imageSrc = project.image ? project.image.replace(/^\/+/, '') : undefined;
 
   useEffect(() => {
@@ -91,7 +92,17 @@ function ProjectCard({
             </div>
           ) : null}
 
-          <div className="mt-auto pt-7">
+          <div className="mt-auto flex flex-wrap gap-3 pt-7">
+            {project.video && (
+              <button
+                type="button"
+                onClick={() => setIsVideoOpen(true)}
+                className="inline-flex items-center gap-2 rounded-lg bg-accent px-4 py-2.5 text-sm font-semibold text-ink-deep transition-all duration-300 hover:-translate-y-0.5 hover:shadow-glow"
+              >
+                <span aria-hidden="true">▶</span>
+                Watch Project Demo
+              </button>
+            )}
             <button
               type="button"
               onClick={() => setIsImageOpen(true)}
@@ -104,6 +115,37 @@ function ProjectCard({
           </div>
         </div>
       </article>
+
+      {isVideoOpen && project.video && (
+        <div
+          className="fixed inset-0 z-[60] flex items-center justify-center bg-[#02050B]/95 px-4 py-6 backdrop-blur-md"
+          onClick={() => setIsVideoOpen(false)}
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${project.name} video demo`}
+        >
+          <div className="relative w-full max-w-5xl" onClick={(event) => event.stopPropagation()}>
+            <button
+              type="button"
+              onClick={() => setIsVideoOpen(false)}
+              aria-label="Close project video"
+              className="absolute -right-2 -top-12 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-ink-line bg-ink-card text-text transition-all duration-200 hover:border-accent hover:bg-accent hover:text-ink-deep sm:right-0"
+            >
+              <X size={19} />
+            </button>
+            <video
+              src={project.video}
+              controls
+              autoPlay
+              playsInline
+              className="max-h-[82vh] w-full rounded-xl border border-ink-line bg-black shadow-cardHover"
+            >
+              Your browser does not support the video tag.
+            </video>
+            <p className="mt-3 text-center text-sm text-text-muted">{project.name}</p>
+          </div>
+        </div>
+      )}
 
       {isImageOpen && imageSrc && (
         <div
