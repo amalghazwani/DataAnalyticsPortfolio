@@ -1288,3 +1288,16 @@ html { scroll-behavior:smooth; scroll-padding-top:74px; }
   color:#5CA3B2!important;
   stroke:#5CA3B2!important;
 }
+
+/* Improve Back to Top contrast in light mode */
+[data-theme="light"] .footer-top-link {
+  color:#286d7c;
+  font-weight:800;
+}
+[data-theme="light"] .footer-top-link svg {
+  color:#286d7c;
+  stroke:#286d7c;
+}
+[data-theme="light"] .footer-top:hover .footer-top-link {
+  color:#174f5c;
+}
