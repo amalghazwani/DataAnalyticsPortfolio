@@ -117,6 +117,7 @@ export default function App() {
   });
   const [activeSection, setActiveSection] = useState<Section>('home');
   const [menuOpen, setMenuOpen] = useState(false);
+  const [footerMenuOpen, setFooterMenuOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [showIntro, setShowIntro] = useState(true);
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {
@@ -385,18 +386,25 @@ export default function App() {
         </div>
       )}
       <footer className="footer">
-        <nav className="footer-nav" aria-label={arabic ? 'روابط التنقل' : 'Footer navigation'}>
-          {sections.map(section => (
-            <button key={section} type="button" onClick={() => scrollTo(section)}>
-              {arabic ? labels[section].ar : labels[section].en}
-            </button>
-          ))}
-        </nav>
-        <div className="footer-socials" aria-label={arabic ? 'روابط التواصل' : 'Social links'}>
-          <a href={'mailto:' + profile.email} aria-label="Email"><Mail size={19}/></a>
-          <a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={19}/></a>
-          <a href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={19}/></a>
+        <div className="footer-action-row">
+          <div className="footer-socials" aria-label={arabic ? 'روابط التواصل' : 'Social links'}>
+            <a href={'mailto:' + profile.email} aria-label="Email"><Mail size={19}/></a>
+            <a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={19}/></a>
+            <a href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={19}/></a>
+          </div>
+          <button className="footer-menu-toggle" type="button" aria-label={arabic ? 'فتح روابط التنقل' : 'Open navigation links'} aria-expanded={footerMenuOpen} onClick={() => setFooterMenuOpen(open => !open)}>
+            {footerMenuOpen ? <X size={20}/> : <Menu size={20}/>}
+          </button>
         </div>
+        {footerMenuOpen && (
+          <nav className="footer-nav" aria-label={arabic ? 'روابط التنقل' : 'Footer navigation'}>
+            {sections.map(section => (
+              <button key={section} type="button" onClick={() => { scrollTo(section); setFooterMenuOpen(false); }}>
+                {arabic ? labels[section].ar : labels[section].en}
+              </button>
+            ))}
+          </nav>
+        )}
         <button className="footer-top" onClick={() => scrollTo('home')} aria-label={arabic ? 'العودة إلى الأعلى' : 'Back to top'}>
           <span className="footer-top-link"><ArrowUpRight size={15}/>{arabic ? 'العودة للأعلى' : 'Back to top'}</span>
         </button>
