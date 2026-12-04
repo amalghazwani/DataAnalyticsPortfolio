@@ -174,9 +174,9 @@ export default function App() {
   }), [arabic]);
 
   const selectedVideo = selectedProject?.image === '/projects/Superstore_Dashboard.jpg'
-    ? '/projects/SuperStore_demo.mov'
+    ? '/projects/SuperStore_demo.mp4'
     : selectedProject?.image === '/projects/travel-dashboard.png'
-      ? '/projects/Travel Analytic_demo.mov'
+      ? '/projects/Travel Analytics _demo.mp4'
       : selectedProject?.image === '/projects/adidas-sales.png'
         ? '/projects/Adidas Sales_demo.mp4'
         : null;
