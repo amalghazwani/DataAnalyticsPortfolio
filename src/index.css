@@ -2346,3 +2346,25 @@ html { scroll-behavior:smooth; scroll-padding-top:74px; }
   filter:drop-shadow(0 0 5px rgba(50,214,208,.22));
 }
 [data-theme="light"] .hero-kicker-icon { color:#258c98; }
+
+
+/* Counter-rotating hero rings, with the greeting centered on mobile */
+#home .hero-orbit-two {
+  animation:hero-orbit-counter 16s linear infinite;
+}
+@keyframes hero-orbit-counter {
+  from { rotate:0deg; }
+  to { rotate:-360deg; }
+}
+@media (max-width:900px) {
+  #home .hero-kicker,
+  #home .hero-copy.rtl .hero-kicker {
+    width:100%;
+    justify-content:center!important;
+    text-align:center;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  #home .hero-orbit-one,
+  #home .hero-orbit-two { animation:none!important; }
+}
