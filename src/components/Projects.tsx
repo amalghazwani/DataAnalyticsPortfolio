@@ -37,8 +37,11 @@ function ProjectCard({
 }) {
   const [isImageOpen, setIsImageOpen] = useState(false);
   const [isVideoOpen, setIsVideoOpen] = useState(false);
-  const imageSrc = project.image ? project.image.replace(/^\/+/, '') : undefined;
-  const videoSrc = project.video ? project.video.replace(/^\/+/, '') : undefined;
+  // Resolve public assets against Vite's configured base path (GitHub Pages) and safely encode spaces in filenames.
+  const getPublicAssetUrl = (path: string) =>
+    `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '').split('/').map(encodeURIComponent).join('/')}`;
+  const imageSrc = project.image ? getPublicAssetUrl(project.image) : undefined;
+  const videoSrc = project.video ? getPublicAssetUrl(project.video) : undefined;
 
   useEffect(() => {
     if (!isImageOpen) return;
