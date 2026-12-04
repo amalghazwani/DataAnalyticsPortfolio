@@ -385,6 +385,18 @@ export default function App() {
         </div>
       )}
       <footer className="footer">
+        <nav className="footer-nav" aria-label={arabic ? 'روابط التنقل' : 'Footer navigation'}>
+          {sections.map(section => (
+            <button key={section} type="button" onClick={() => scrollTo(section)}>
+              {arabic ? labels[section].ar : labels[section].en}
+            </button>
+          ))}
+        </nav>
+        <div className="footer-socials" aria-label={arabic ? 'روابط التواصل' : 'Social links'}>
+          <a href={'mailto:' + profile.email} aria-label="Email"><Mail size={19}/></a>
+          <a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={19}/></a>
+          <a href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={19}/></a>
+        </div>
         <button className="footer-top" onClick={() => scrollTo('home')} aria-label={arabic ? 'العودة إلى الأعلى' : 'Back to top'}>
           <span className="footer-top-link"><ArrowUpRight size={15}/>{arabic ? 'العودة للأعلى' : 'Back to top'}</span>
         </button>
