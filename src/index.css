@@ -2967,3 +2967,22 @@ body {
     font-weight:600!important;
   }
 }
+
+
+/* Mobile hero name: use the same typography and horizontal gradient as desktop */
+@media (max-width:640px) {
+  [data-theme="light"] #home .hero-copy h1 {
+    background-image:linear-gradient(100deg,#18354b 12%,#315c76 60%,#258c98 100%)!important;
+    -webkit-background-clip:text!important;
+    background-clip:text!important;
+    -webkit-text-fill-color:transparent!important;
+    color:transparent!important;
+  }
+  [data-theme="light"] #home .hero-copy.rtl h1 {
+    font-family:"Segoe UI",Tahoma,Arial,sans-serif!important;
+    font-size:clamp(39px,9vw,49px)!important;
+    font-weight:700!important;
+    line-height:1.5!important;
+    letter-spacing:0!important;
+  }
+}
