@@ -2123,10 +2123,10 @@ html { scroll-behavior:smooth; scroll-padding-top:74px; }
 }
 
 
-/* Soft continuous contour waves, lowered beneath the hero text */
+/* Gentle continuous waves, lifted away from the section boundary */
 .hero-wave-lines {
-  position:absolute;z-index:0;left:0;right:0;top:62%;
-  height:min(330px,44vh);transform:translateY(-14%);
+  position:absolute;z-index:0;left:0;right:0;top:56%;
+  height:min(300px,40vh);transform:translateY(-12%);
   pointer-events:none;overflow:hidden;opacity:.30;
   mask-image:linear-gradient(to bottom,transparent 0%,#000 18%,#000 80%,transparent 100%);
   -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 18%,#000 80%,transparent 100%);
@@ -2135,15 +2135,15 @@ html { scroll-behavior:smooth; scroll-padding-top:74px; }
 .hero-wave-lines path {
   fill:none;stroke:rgba(105,189,200,.40);stroke-width:1.05;
   vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round;
-  stroke-dasharray:none;
-  animation:hero-wave-drift 28s ease-in-out infinite alternate;
+  stroke-dasharray:none;transform-box:fill-box;transform-origin:center;
+  animation:hero-wave-float 12s ease-in-out infinite;
 }
-.hero-wave-lines path:nth-child(2) { opacity:.72;animation-duration:34s;animation-direction:alternate-reverse; }
-.hero-wave-lines path:nth-child(3) { opacity:.52;animation-duration:39s; }
-.hero-wave-lines path:nth-child(4) { opacity:.34;animation-duration:44s;animation-direction:alternate-reverse; }
-@keyframes hero-wave-drift {
-  from { transform:translateX(-9px); }
-  to { transform:translateX(9px); }
+.hero-wave-lines path:nth-child(2) { opacity:.72;animation-duration:14s;animation-delay:-3s; }
+.hero-wave-lines path:nth-child(3) { opacity:.52;animation-duration:16s;animation-delay:-6s; }
+.hero-wave-lines path:nth-child(4) { opacity:.34;animation-duration:18s;animation-delay:-9s; }
+@keyframes hero-wave-float {
+  0%,100% { transform:translateY(0); }
+  50% { transform:translateY(-5px); }
 }
 [data-theme="light"] .hero-wave-lines { opacity:.22; }
 [data-theme="light"] .hero-wave-lines path { stroke:rgba(45,126,145,.42); }
@@ -2154,7 +2154,7 @@ html { scroll-behavior:smooth; scroll-padding-top:74px; }
 @media (max-width:640px) {
   .footer { gap:10px;padding-top:22px; }
   .footer-top,.footer-rights { margin:0!important; }
-  .hero-wave-lines { height:230px;top:65%;transform:translateY(-10%);opacity:.24; }
+  .hero-wave-lines { height:205px;top:58%;transform:translateY(-8%);opacity:.24; }
   [data-theme="light"] .hero-wave-lines { opacity:.18; }
 }
 @media (prefers-reduced-motion:reduce) { .hero-wave-lines path { animation:none; } }
