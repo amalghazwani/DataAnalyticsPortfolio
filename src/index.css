@@ -3273,3 +3273,135 @@ body {
   color:#526b7d!important;
   font-weight:800!important;
 }
+
+
+/* Light mode: brighten project detail surfaces and make recommendation label stand out */
+[data-theme="light"] .project-detail-section {
+  background:linear-gradient(145deg,#f4fafb,#eaf3f6)!important;
+  border-color:rgba(57,137,155,.22)!important;
+}
+[data-theme="light"] .project-insight {
+  background:rgba(255,255,255,.88)!important;
+  border-color:rgba(57,137,155,.18)!important;
+  box-shadow:0 5px 16px rgba(35,65,86,.045);
+}
+[data-theme="light"] .project-insight h4 {
+  color:#20394a!important;
+  font-size:14px!important;
+  font-weight:800!important;
+}
+[data-theme="light"] .project-insight p,
+[data-theme="light"] .project-detail-section > p,
+[data-theme="light"] .project-detail-section ul {
+  color:#526b7d!important;
+  font-size:13px!important;
+}
+[data-theme="light"] .project-insight p.project-recommendation > strong:first-child {
+  color:#39899b!important;
+  font-weight:850!important;
+  font-size:1.04em!important;
+}
+
+/* Project KPI cards on the project overview: labels explain the metric at a glance */
+.stats-grid .stat {
+  min-height:88px!important;
+  padding:14px 12px!important;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:5px;
+}
+.stats-grid .stat small {
+  font-size:10px!important;
+  line-height:1.5!important;
+  letter-spacing:0!important;
+  white-space:normal!important;
+  overflow:visible!important;
+  text-overflow:clip!important;
+  font-weight:750!important;
+}
+.stats-grid .stat strong {
+  font-size:16px!important;
+  line-height:1.35!important;
+  font-weight:800!important;
+}
+[data-theme="light"] .stats-grid .stat {
+  background:linear-gradient(145deg,#ffffff,#edf5f7)!important;
+  border-color:rgba(57,137,155,.20)!important;
+}
+[data-theme="light"] .stats-grid .stat small { color:#526b7d!important; }
+[data-theme="light"] .stats-grid .stat strong { color:#244e60!important; }
+
+/* Keep the same clearer KPI hierarchy inside project details in both themes */
+.modal-stats .stat small {
+  font-size:11px!important;
+  font-weight:750!important;
+  letter-spacing:0!important;
+}
+.modal-stats .stat strong {
+  font-size:clamp(17px,1.65vw,22px)!important;
+  font-weight:800!important;
+}
+[data-theme="light"] .modal-stats .stat {
+  background:linear-gradient(145deg,#ffffff,#edf5f7)!important;
+  border-color:rgba(57,137,155,.20)!important;
+}
+[data-theme="light"] .modal-stats .stat small { color:#526b7d!important; }
+[data-theme="light"] .modal-stats .stat strong { color:#244e60!important; }
+
+/* Slightly improve readability of About and Skills in light mode */
+[data-theme="light"] .about-details,
+[data-theme="light"] .detail-row h3,
+[data-theme="light"] .skill-card-dark h3 {
+  color:#20394a!important;
+}
+[data-theme="light"] .detail-row h3 { font-size:clamp(18px,1.6vw,22px)!important; }
+[data-theme="light"] .skill-card-dark h3 { font-size:27px!important; font-weight:600!important; }
+[data-theme="light"] .skill-card-dark p {
+  font-size:12px!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+  line-height:1.7!important;
+}
+
+/* Arabic skill cards on mobile: prevent separated letterforms and preserve natural shaping */
+@media (max-width:640px) {
+  .rtl .skill-card-dark h3,
+  .rtl .skill-card-dark p {
+    direction:rtl!important;
+    unicode-bidi:plaintext!important;
+    letter-spacing:0!important;
+    word-spacing:normal!important;
+    font-kerning:normal!important;
+    font-variant-ligatures:normal!important;
+    text-transform:none!important;
+    word-break:normal!important;
+    overflow-wrap:normal!important;
+  }
+  .rtl .skill-card-dark h3 {
+    font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif!important;
+    font-size:clamp(16px,4.3vw,19px)!important;
+    line-height:1.7!important;
+    font-weight:650!important;
+  }
+  .rtl .skill-card-dark p {
+    font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif!important;
+    font-size:11px!important;
+    line-height:1.7!important;
+    white-space:normal!important;
+  }
+  .stats-grid .stat { min-height:82px!important;padding:11px 9px!important; }
+  .stats-grid .stat small { font-size:9px!important; }
+  .stats-grid .stat strong { font-size:14px!important; }
+  .modal-stats .stat strong { font-size:17px!important; }
+}
+
+/* More readable section headings in the light theme */
+[data-theme="light"] .page-title h1,
+[data-theme="light"] .section-title h2 {
+  color:#20394a!important;
+}
+[data-theme="light"] .page-title h1,
+[data-theme="light"] .section-title h2 {
+  font-size:clamp(34px,4vw,46px)!important;
+}
