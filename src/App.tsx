@@ -8,10 +8,11 @@ type Section = typeof sections[number];
 
 const projectImageSrc = (image?: string) => `${import.meta.env.BASE_URL}${(image ?? '').replace(/^\/+/, '')}`;
 
-const formatKeyFigures = (value: string) => {
-  const figurePattern = /(\$\s?\d[\d,]*(?:\.\d+)?(?:\s?[KMB])?|\d[\d,]*(?:\.\d+)?\s?%|\d[\d,]*(?:\.\d+)?\s?(?:ألف|مليون)\s?دولار|\d[\d,]*(?:\.\d+)?\s?دولار(?:ًا)?)/g;
-  return value.split(figurePattern).map((part, index) =>
-    new RegExp(figurePattern.source).test(part) ? <strong key={index}>{part}</strong> : part
+const formatHighlights = (value: string) => {
+  const highlightPattern = /(\$\s?\d[\d,]*(?:\.\d+)?(?:\s?[KMB])?|\d[\d,]*(?:\.\d+)?\s?%|\d[\d,]*(?:\.\d+)?\s?(?:ألف|مليون)\s?دولار|\d[\d,]*(?:\.\d+)?\s?دولار(?:ًا)?|Electronics|Apparel|Technology|Tables|Central|East|South|West|Paris|Hotels?|Men’s Street Footwear|In-store|Online|Web|Consumer|Corporate|Home Office|Superstore|الإلكترونكس|إلكترونيات|أباريل|التقنية|الجداول|المنطقة الوسطى|الشرقية|الغربية|الجنوبية|باريس|الفنادق|المتجر|الإنترنت|الويب)/gi;
+  const isHighlight = new RegExp('^(?:' + highlightPattern.source + ')$', 'i');
+  return value.split(highlightPattern).map((part, index) =>
+    isHighlight.test(part) ? <strong key={index}>{part}</strong> : part
   );
 };
 
@@ -405,8 +406,8 @@ export default function App() {
                       {selectedProject.details.insights.map((insight,index)=>(
                         <article className="project-insight" key={index}>
                           <h4>{String(index+1).padStart(2,'0')} · {insight.title}</h4>
-                          <p>{insight.finding}</p>
-                          <p className="project-recommendation"><strong>{arabic ? 'التوصية:' : 'Recommendation:'}</strong> {formatKeyFigures(insight.recommendation)}</p>
+                          <p>{formatHighlights(insight.finding)}</p>
+                          <p className="project-recommendation"><strong>{arabic ? 'التوصية:' : 'Recommendation:'}</strong> {formatHighlights(insight.recommendation)}</p>
                         </article>
                       ))}
                     </div>
