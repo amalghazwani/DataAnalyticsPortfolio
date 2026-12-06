@@ -424,9 +424,9 @@ export default function App() {
 
         <section id="about" className="landing-section inner-page">
           <div className="page-container">
-            <SectionTitle arabic={arabic} eyebrow={t.about.eyebrow} title={t.about.title} description={t.about.paragraphs[1]}/>
+            <SectionTitle arabic={arabic} eyebrow={t.about.eyebrow} title={t.about.title} description={t.about.paragraphs[0]}/>
             <div className="about-layout">
-              <div className="feature-panel"><p className="quote">{arabic ? 'بيانات نظيفة، لوحات واضحة، وتوصيات مفيدة.' : 'Clean data, clear dashboards, useful recommendations.'}</p><div className="line"/><p>{t.about.paragraphs[0]}</p></div>
+              <div className="feature-panel"><p className="quote">{t.about.cardTitle}</p><div className="line"/><p>{t.about.paragraphs[1]}</p></div>
               <div className="about-details">{t.about.highlights.map((item:any,i:number)=><div className="detail-row" key={item.title}><span>0{i+1}</span><div><h3>{item.title}</h3><p>{item.text}</p></div></div>)}</div>
             </div>
           </div>
