@@ -58,8 +58,8 @@ export const translations: Record<Language, TranslationSet> = {
       caseStudy: 'Project', keyMetrics: 'Key Metrics', viewCaseStudy: 'View Project', noProjects: 'No projects found for this filter.',
     },
     contact: {
-      eyebrow: 'Contact', title: 'Let’s connect',
-      description: 'Have a project, opportunity, or inquiry? I’d be happy to connect and discuss how I can help.',
+      eyebrow: 'Contact', title: 'Get in touch',
+      description: 'I’d love to hear from you about job opportunities or data project collaborations.',
       email: 'Email', linkedin: 'LinkedIn', github: 'GitHub',
     },
     footer: { copyright: 'All rights reserved.' },
