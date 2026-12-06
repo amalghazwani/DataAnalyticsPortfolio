@@ -4553,3 +4553,135 @@ body {
     line-height:1.8;
   }
 }
+
+
+/* Final exact portfolio palette — user-approved light and dark themes */
+:root,
+[data-theme="dark"] {
+  color-scheme:dark;
+  --bg:#0F1A20;
+  --bg-deep:#0F1A20;
+  --panel:#17262E;
+  --panel-2:#17262E;
+  --line:#2A3E49;
+  --line-strong:#2A3E49;
+  --text:#EAF1F4;
+  --muted:#9FB4C0;
+  --soft:#9FB4C0;
+  --accent:#4FC0CF;
+  --accent-soft:rgba(79,192,207,.12);
+  --focus:#F0B73A;
+  --gold:#F0B73A;
+}
+[data-theme="light"] {
+  color-scheme:light;
+  --bg:#F2F6F8;
+  --bg-deep:#F2F6F8;
+  --panel:#FFFFFF;
+  --panel-2:#FFFFFF;
+  --line:#D5E0E6;
+  --line-strong:#D5E0E6;
+  --text:#13222B;
+  --muted:#4D6270;
+  --soft:#4D6270;
+  --accent:#0E6B78;
+  --accent-soft:rgba(14,107,120,.09);
+  --focus:#E9A820;
+  --gold:#E9A820;
+}
+html,body,#root,.site-shell,.page-main,.inner-page,.home-intro {
+  background:var(--bg);
+  color:var(--text);
+}
+.site-nav {
+  background:color-mix(in srgb,var(--bg) 94%,transparent);
+  border-bottom-color:var(--line);
+}
+.section-alt,.hero-page { background:var(--bg)!important; }
+.site-shell h1,.site-shell h2,.site-shell h3,.site-shell h4,
+.hero-copy h1,.hero-headline,.page-title h1,.project-detail-copy h1 {
+  color:var(--text);
+}
+.site-shell p,.site-shell small,.site-shell .page-description,
+.site-shell .detail-row p,.site-shell .timeline-card p,
+.site-shell .project-info > p:not(.project-number),
+.site-shell .contact-card-dark small {
+  color:var(--muted);
+}
+.brand,.brand-name,.nav-link,.mobile-link,.text-link,.case-link,
+.back-link,.footer,.footer strong,.contact-card-dark strong,
+.project-info h2,.timeline-card h2,.detail-row h3 {
+  color:var(--text);
+}
+.language-toggle,.theme-toggle,.mobile-menu,.mobile-panel,
+.mobile-link.active,.mobile-link:hover,.feature-panel,.skill-card-dark,
+.project-card-dark,.project-info,.project-detail-image,.stat,
+.contact-card-dark,.certificate-viewer-header,.mobile-cv-link {
+  background:var(--panel);
+  border-color:var(--line);
+}
+.site-shell * { border-color:var(--line); }
+.hero-professional-title,
+.hero-accent-line,
+.hero-kicker-icon,
+.panel-number,.timeline-index,.project-number,
+.skill-card-dark svg,.contact-icon,.contact-cv-actions a {
+  color:var(--accent)!important;
+}
+.hero-accent-line { background:var(--accent)!important; }
+.hero-kicker-icon { filter:none!important; }
+.hero-buttons .btn-primary {
+  background:var(--accent)!important;
+  border-color:var(--accent)!important;
+}
+[data-theme="light"] .hero-buttons .btn-primary { color:#FFFFFF!important; }
+[data-theme="dark"] .hero-buttons .btn-primary { color:#0F1A20!important; }
+.hero-buttons .btn-outline {
+  color:var(--accent)!important;
+  border-color:var(--accent)!important;
+  background:transparent!important;
+}
+.hero-buttons .btn-outline:hover { background:var(--accent-soft)!important; }
+.project-view-btn {
+  color:var(--accent)!important;
+  border-color:var(--accent)!important;
+}
+.tool-row span {
+  color:var(--accent);
+  border-color:var(--accent);
+  background:var(--accent-soft);
+}
+.nav-cv-link,.language-toggle,.theme-toggle,.mobile-menu {
+  background:var(--panel);
+  color:var(--text);
+  border-color:var(--line);
+}
+.nav-cv-link:hover,.language-toggle:hover,.theme-toggle:hover,
+.mobile-menu:hover {
+  color:var(--accent);
+  border-color:var(--accent);
+  background:var(--accent-soft);
+}
+.hero-copy h1,.page-title h1,.project-detail-copy h1 { color:var(--text)!important; }
+.hero-headline { color:var(--muted)!important; }
+.hero-professional-title { color:var(--accent)!important; }
+.hero-kicker { color:var(--muted); }
+.hero-kicker-icon { color:var(--accent)!important; }
+.hero-grid { opacity:.08; }
+.hero-glow { display:none; }
+.site-shell a:focus-visible,.site-shell button:focus-visible,
+.site-shell input:focus-visible,.site-shell select:focus-visible,
+.site-shell textarea:focus-visible {
+  outline:2px solid var(--focus)!important;
+  outline-offset:3px;
+}
+[data-theme="light"] .hero-page:focus-within :focus-visible,
+[data-theme="light"] .site-shell a:focus-visible,
+[data-theme="light"] .site-shell button:focus-visible {
+  outline-color:#E9A820!important;
+}
+[data-theme="dark"] .hero-page:focus-within :focus-visible,
+[data-theme="dark"] .site-shell a:focus-visible,
+[data-theme="dark"] .site-shell button:focus-visible {
+  outline-color:#F0B73A!important;
+}
