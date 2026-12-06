@@ -5570,3 +5570,30 @@ html,body,#root,.site-shell,.page-main,.inner-page,.home-intro,
 .site-shell .contact-page-grid > a.contact-cv-card:hover > div > strong {
   color:var(--text)!important;
 }
+
+/* Final hard lock: identical Arabic hero-name font metrics in both themes */
+.site-shell.rtl #home .hero-copy > .hero-name-gradient,
+.site-shell[data-theme="light"].rtl #home .hero-copy > .hero-name-gradient,
+.site-shell[data-theme="dark"].rtl #home .hero-copy > .hero-name-gradient {
+  font-family:"IBM Plex Sans Arabic",sans-serif!important;
+  font-size:clamp(54px,7.5vw,92px)!important;
+  font-weight:700!important;
+  font-style:normal!important;
+  font-stretch:normal!important;
+  font-kerning:normal!important;
+  font-optical-sizing:auto!important;
+  letter-spacing:0!important;
+  line-height:1.2!important;
+  transform:none!important;
+  scale:1!important;
+  width:auto!important;
+  max-width:100%!important;
+}
+@media (max-width:640px) {
+  .site-shell.rtl #home .hero-copy > .hero-name-gradient,
+  .site-shell[data-theme="light"].rtl #home .hero-copy > .hero-name-gradient,
+  .site-shell[data-theme="dark"].rtl #home .hero-copy > .hero-name-gradient {
+    font-size:clamp(39px,9vw,58px)!important;
+    line-height:1.35!important;
+  }
+}
