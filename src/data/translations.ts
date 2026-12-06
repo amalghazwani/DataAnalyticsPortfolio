@@ -30,14 +30,15 @@ export const translations: Record<Language, TranslationSet> = {
     about: {
       eyebrow: 'About',
       title: 'I turn numbers into clear stories',
+      cardTitle: 'Clean data, clear dashboards, useful recommendations.',
       paragraphs: [
-        'I hold a Bachelor’s degree in Management Information Systems from Jazan University and have a strong interest in data analytics. I use Microsoft Excel and Power BI to analyze data, prepare reports, and build dashboards. I also work on hands-on projects to develop my skills in data cleaning, analysis, and visualization, turning data into clear insights.',
-        'I am committed to continuously developing my skills through learning and practical experience with diverse projects. My goal is to use data analytics to provide insights that support performance understanding and informed decision-making.',
+        "I'm a data analyst with a Management Information Systems degree from Jazan University. I use Excel and Power BI to turn raw data into reports and dashboards that help people make decisions.",
+        'I work with Excel and Power BI, and I build hands-on projects that cover data cleaning, analysis, visualization, and recommendations.',
       ],
       highlights: [
-        { title: 'Turning raw data into insight', text: 'Cleaning messy, unstructured data and shaping it into something clear and understandable.' },
+        { title: 'Cleaning and preparing data', text: 'Turning messy, unstructured data into clean tables that are ready to analyze.' },
         { title: 'Building dashboards', text: 'Designing dashboards that make trends and patterns easy to read at a glance.' },
-        { title: 'Supporting decisions', text: 'Presenting findings as decision-ready stories that support data-driven choices.' },
+        { title: 'Recommending next steps', text: 'Ending every project with clear recommendations that support decisions.' },
       ],
     },
     experience: { eyebrow: 'Professional Experience', title: 'Where I’ve applied my skills' },
@@ -82,14 +83,15 @@ export const translations: Record<Language, TranslationSet> = {
     about: {
       eyebrow: 'نبذة عني',
       title: 'أحوّل الأرقام إلى قصص واضحة',
+      cardTitle: 'بيانات نظيفة، لوحات واضحة، وتوصيات مفيدة.',
       paragraphs: [
-        'حاصلة على بكالوريوس نظم المعلومات الإدارية من جامعة جازان، ومهتمة بمجال تحليل البيانات. أستخدم Microsoft Excel وPower BI في تحليل البيانات، وإعداد التقارير ولوحات المعلومات، وأعمل على مشاريع تطبيقية لتطوير مهاراتي في تنظيف البيانات وتحليلها وتصويرها وتحويلها إلى رؤى واضحة.',
-        'أحرص على تطوير مهاراتي بشكل مستمر من خلال التعلم والتطبيق العملي على مشاريع متنوعة، وأسعى إلى توظيف مهارات تحليل البيانات في تقديم رؤى تدعم فهم الأداء واتخاذ القرارات.',
+        'محللة بيانات، حاصلة على بكالوريوس نظم المعلومات الإدارية من جامعة جازان. أستخدم Excel وPower BI لتحويل البيانات الخام إلى تقارير ولوحات معلومات تساعد على اتخاذ القرار.',
+        'أعمل بـ Excel وPower BI، وأبني مشاريع تطبيقية تشمل تنظيف البيانات وتحليلها وتصويرها وكتابة التوصيات.',
       ],
       highlights: [
-        { title: 'تحويل البيانات الخام إلى رؤى', text: 'تنظيف البيانات غير المرتبة وغير المنظمة وتشكيلها بطريقة واضحة وسهلة الفهم.' },
-        { title: 'بناء لوحات المعلومات', text: 'تصميم لوحات معلومات تجعل الاتجاهات والأنماط سهلة القراءة والفهم من النظرة الأولى.' },
-        { title: 'دعم اتخاذ القرار', text: 'عرض النتائج كقصص واضحة تساعد على اتخاذ قرارات مبنية على البيانات.' },
+        { title: 'تنظيف البيانات وتجهيزها', text: 'أحوّل البيانات غير المرتبة إلى جداول نظيفة جاهزة للتحليل.' },
+        { title: 'بناء لوحات المعلومات', text: 'أصمم لوحات تجعل الاتجاهات والأنماط واضحة من النظرة الأولى.' },
+        { title: 'التوصية بالخطوات القادمة', text: 'أنهي كل مشروع بتوصيات واضحة تدعم القرار.' },
       ],
     },
     experience: { eyebrow: 'الخبرات العملية', title: 'خبراتي في تطبيق مهاراتي' },
