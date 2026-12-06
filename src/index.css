@@ -5597,3 +5597,11 @@ html,body,#root,.site-shell,.page-main,.inner-page,.home-intro,
     line-height:1.35!important;
   }
 }
+
+/* Keep English tool names isolated in left-to-right order inside Arabic copy */
+.site-shell .hero-description .bidi-ltr {
+  direction:ltr!important;
+  unicode-bidi:isolate!important;
+  display:inline-block;
+  white-space:nowrap;
+}
