@@ -3,7 +3,7 @@ export type Language = 'en' | 'ar';
 export type TranslationSet = {
   nav: { home: string; about: string; experience: string; skills: string; process: string; projects: string; contact: string };
   hero: { name: string; professionalTitle: string; headline: string; description: string; processWords: string; education: string; projects: string; contact: string };
-  about: { eyebrow: string; title: string; paragraphs: string[]; highlights: { title: string; text: string }[] };
+  about: { eyebrow: string; title: string; cardTitle: string; paragraphs: string[]; highlights: { title: string; text: string }[] };
   experience: { eyebrow: string; title: string; },
   skills: { eyebrow: string; title: string };
   process: { eyebrow: string; title: string; steps: { number: string; title: string; description: string }[] };
