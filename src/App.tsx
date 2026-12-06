@@ -410,7 +410,6 @@ export default function App() {
                   <button className="btn btn-primary" onClick={() => scrollTo('projects')}>{t.hero.projects}<ArrowUpRight size={16}/></button>
                   <button className="btn btn-outline" onClick={() => scrollTo('contact')}>{t.hero.contact}</button>
                 </div>
-                <p className="hero-education">{t.hero.education}</p>
               </div>
             </div>
           </div>
