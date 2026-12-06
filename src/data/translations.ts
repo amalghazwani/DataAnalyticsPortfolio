@@ -27,8 +27,8 @@ export const translations: Record<Language, TranslationSet> = {
       eyebrow: 'About',
       title: 'I turn numbers into clear stories',
       paragraphs: [
-        'I enjoy exploring data and finding the story behind the numbers. I’m interested in understanding patterns, uncovering meaningful insights, and presenting information in a way that feels clear and easy to follow.',
-        'I believe good analysis is not only about finding the numbers, but also about understanding what they mean and turning them into something useful. My goal is to make data simpler, clearer, and more meaningful.',
+        'I hold a Bachelor’s degree in Management Information Systems from Jazan University and have a strong interest in data analytics. I use Microsoft Excel and Power BI to analyze data, prepare reports, and build dashboards. I also work on hands-on projects to develop my skills in data cleaning, analysis, and visualization, turning data into clear insights.',
+        'I am committed to continuously developing my skills through learning and practical experience with diverse projects. My goal is to use data analytics to provide insights that support performance understanding and informed decision-making.',
       ],
       highlights: [
         { title: 'Turning raw data into insight', text: 'Cleaning messy, unstructured data and shaping it into something clear and understandable.' },
@@ -75,8 +75,8 @@ export const translations: Record<Language, TranslationSet> = {
       eyebrow: 'نبذة عني',
       title: 'أحوّل الأرقام إلى قصص واضحة',
       paragraphs: [
-        'أستمتع باستكشاف البيانات والبحث عن القصة الموجودة خلف الأرقام. أهتم بفهم الأنماط، واكتشاف الرؤى المهمة، وتقديم المعلومات بطريقة واضحة وسهلة المتابعة.',
-        'أؤمن أن التحليل الجيد لا يقتصر على إيجاد الأرقام، بل يشمل فهم معناها وتحويلها إلى شيء مفيد. هدفي هو جعل البيانات أبسط وأوضح وأكثر معنى.',
+        'حاصلة على بكالوريوس نظم المعلومات الإدارية من جامعة جازان، ومهتمة بمجال تحليل البيانات. أستخدم Microsoft Excel وPower BI في تحليل البيانات، وإعداد التقارير ولوحات المعلومات، وأعمل على مشاريع تطبيقية لتطوير مهاراتي في تنظيف البيانات وتحليلها وتصويرها وتحويلها إلى رؤى واضحة.',
+        'أحرص على تطوير مهاراتي بشكل مستمر من خلال التعلم والتطبيق العملي على مشاريع متنوعة، وأسعى إلى توظيف مهارات تحليل البيانات في تقديم رؤى تدعم فهم الأداء واتخاذ القرارات.',
       ],
       highlights: [
         { title: 'تحويل البيانات الخام إلى رؤى', text: 'تنظيف البيانات غير المرتبة وغير المنظمة وتشكيلها بطريقة واضحة وسهلة الفهم.' },
