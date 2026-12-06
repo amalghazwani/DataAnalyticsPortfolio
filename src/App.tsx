@@ -402,10 +402,15 @@ export default function App() {
             <div className="hero-layout">
               <div className={arabic ? 'hero-copy rtl' : 'hero-copy'}>
                 <p className="hero-kicker"><Sparkle className="hero-kicker-icon" size={17} strokeWidth={1.7} /><span>{arabic ? 'مرحباً، أنا' : "Hello, I'm"}</span></p>
-                <h1>{arabic ? "أمل غزواني" : "Amal Ghazwani"}</h1>
-                <span className="hero-accent-line" aria-hidden="true"/>
-                <p className="hero-professional-title">{t.hero.professionalTitle}</p>
+                <h1 className="hero-name-gradient">{arabic ? "أمل غزواني" : "Amal Ghazwani"}</h1>
                 <p className="hero-headline">{t.hero.headline}</p>
+                <div className="hero-specialties" aria-label={arabic ? 'التخصص والأدوات' : 'Role and tools'}>
+                  <span><BarChart3 size={16} strokeWidth={1.8}/>{arabic ? 'محللة بيانات' : 'Data Analyst'}</span>
+                  <i aria-hidden="true"/>
+                  <span><FileSpreadsheet size={16} strokeWidth={1.8}/>Excel</span>
+                  <i aria-hidden="true"/>
+                  <span><PieChart size={16} strokeWidth={1.8}/>Power BI</span>
+                </div>
                 <p className="hero-description">{t.hero.description}</p>
                 <div className="hero-buttons">
                   <button className="btn btn-primary" onClick={() => scrollTo('projects')}>{t.hero.projects}<ArrowUpRight size={16}/></button>
