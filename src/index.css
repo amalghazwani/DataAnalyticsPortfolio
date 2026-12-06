@@ -5543,3 +5543,30 @@ html,body,#root,.site-shell,.page-main,.inner-page,.home-intro,
   font-synthesis:none;
   letter-spacing:0!important;
 }
+
+/* CV contact card mirrors Email and LinkedIn: two aligned rows and a single whole-card link */
+.site-shell .contact-page-grid > a.contact-cv-card {
+  cursor:pointer!important;
+  text-decoration:none!important;
+}
+.site-shell .contact-page-grid > a.contact-cv-card > div {
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:12px;
+  min-width:0;
+}
+.site-shell .contact-page-grid > a.contact-cv-card > div > small {
+  margin:0!important;
+  line-height:1.5!important;
+}
+.site-shell .contact-page-grid > a.contact-cv-card > div > strong {
+  margin:0!important;
+  color:var(--text)!important;
+  font-size:12px!important;
+  font-weight:700!important;
+  line-height:1.5!important;
+}
+.site-shell .contact-page-grid > a.contact-cv-card:hover > div > strong {
+  color:var(--text)!important;
+}
