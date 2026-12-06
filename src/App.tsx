@@ -532,7 +532,7 @@ export default function App() {
               <div className="contact-card-dark contact-cv-card">
                 <span className="contact-icon"><FileText size={19}/></span>
                 <div className="contact-cv-options">
-                  <small>CV</small>
+                  <small>{arabic ? 'السيرة الذاتية' : 'CV'}</small>
                   <strong>{arabic ? 'السيرة الذاتية باللغة الإنجليزية' : 'English CV'}</strong>
                   <div className="contact-cv-actions">
                     <a href={`${import.meta.env.BASE_URL}cv/Amal_Ghazwani_CV_EN.pdf`} target="_blank" rel="noreferrer">{arabic ? 'عرض' : 'View'}</a>
