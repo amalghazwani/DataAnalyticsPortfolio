@@ -5117,3 +5117,46 @@ html,body,#root,.site-shell,.page-main,.inner-page,.home-intro,
     transform:translateY(10px);
   }
 }
+
+
+/* Header controls must stay readable in both themes */
+[data-theme="light"] .site-shell .nav-cv-link,
+[data-theme="light"] .site-shell .language-toggle {
+  color:#13222B!important;
+  background:#FFFFFF!important;
+  border-color:#D5E0E6!important;
+}
+[data-theme="light"] .site-shell .nav-cv-link:hover,
+[data-theme="light"] .site-shell .language-toggle:hover,
+[data-theme="light"] .site-shell .nav-cv-link:focus-visible,
+[data-theme="light"] .site-shell .language-toggle:focus-visible {
+  color:#13222B!important;
+  background:rgba(79,192,207,.10)!important;
+  border-color:#4FC0CF!important;
+}
+[data-theme="dark"] .site-shell .nav-cv-link,
+[data-theme="dark"] .site-shell .language-toggle {
+  color:#FFFFFF!important;
+  background:#17262E!important;
+  border-color:#2A3E49!important;
+}
+[data-theme="dark"] .site-shell .nav-cv-link:hover,
+[data-theme="dark"] .site-shell .language-toggle:hover,
+[data-theme="dark"] .site-shell .nav-cv-link:focus-visible,
+[data-theme="dark"] .site-shell .language-toggle:focus-visible {
+  color:#FFFFFF!important;
+  background:rgba(79,192,207,.10)!important;
+  border-color:#4FC0CF!important;
+}
+[data-theme="light"] .site-shell .desktop-nav .nav-link {
+  color:#13222B!important;
+}
+[data-theme="dark"] .site-shell .desktop-nav .nav-link {
+  color:#FFFFFF!important;
+}
+[data-theme="light"] .site-shell .desktop-nav .nav-link.active,
+[data-theme="dark"] .site-shell .desktop-nav .nav-link.active {
+  color:#4FC0CF!important;
+  border-color:#4FC0CF!important;
+  background:rgba(79,192,207,.10)!important;
+}
