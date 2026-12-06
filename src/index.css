@@ -5304,3 +5304,68 @@ html,body,#root,.site-shell,.page-main,.inner-page,.home-intro,
   border-color:#3B5966!important;
   box-shadow:0 0 0 2px rgba(79,192,207,.12)!important;
 }
+
+
+/* Desktop hero matches the mobile name treatment: turquoise glow from the top */
+#home .hero-name-gradient {
+  background-image:linear-gradient(
+    to bottom,
+    rgba(79,192,207,.82) 0%,
+    rgba(79,192,207,.38) 22%,
+    var(--text) 68%
+  )!important;
+  background-position:center top!important;
+  background-size:100% 100%!important;
+  -webkit-background-clip:text!important;
+  background-clip:text!important;
+  -webkit-text-fill-color:transparent!important;
+  color:transparent!important;
+  filter:drop-shadow(0 0 10px rgba(79,192,207,.10));
+}
+
+/* Sequential hero entrance: greeting, name, headline, description, actions, tools */
+#home .hero-copy > .hero-kicker,
+#home .hero-copy > .hero-name-gradient,
+#home .hero-copy > .hero-headline,
+#home .hero-copy > .hero-description,
+#home .hero-copy > .hero-buttons,
+#home .hero-copy > .hero-specialties {
+  opacity:0;
+  animation:heroSequentialReveal .75s cubic-bezier(.2,.7,.2,1) forwards;
+}
+#home .hero-copy > .hero-kicker { animation-delay:.12s; }
+#home .hero-copy > .hero-name-gradient { animation-delay:.52s; }
+#home .hero-copy > .hero-headline { animation-delay:.92s; }
+#home .hero-copy > .hero-description { animation-delay:1.22s; }
+#home .hero-copy > .hero-buttons { animation-delay:1.52s; }
+#home .hero-copy > .hero-specialties { animation-delay:1.84s; }
+@keyframes heroSequentialReveal {
+  from { opacity:0; transform:translateY(18px); filter:blur(4px); }
+  to { opacity:1; transform:translateY(0); filter:blur(0); }
+}
+
+/* Contact Me uses the same approved turquoise for text, outline, and soft glow */
+#home .hero-buttons .btn-outline,
+#home .hero-buttons .btn-outline:hover,
+#home .hero-buttons .btn-outline:focus-visible {
+  color:#4FC0CF!important;
+  border-color:#4FC0CF!important;
+  box-shadow:0 0 0 1px rgba(79,192,207,.12),0 0 14px rgba(79,192,207,.16)!important;
+}
+#home .hero-buttons .btn-outline:hover {
+  background:rgba(79,192,207,.10)!important;
+  box-shadow:0 0 0 1px rgba(79,192,207,.18),0 0 18px rgba(79,192,207,.22)!important;
+}
+@media (prefers-reduced-motion:reduce) {
+  #home .hero-copy > .hero-kicker,
+  #home .hero-copy > .hero-name-gradient,
+  #home .hero-copy > .hero-headline,
+  #home .hero-copy > .hero-description,
+  #home .hero-copy > .hero-buttons,
+  #home .hero-copy > .hero-specialties {
+    opacity:1;
+    animation:none;
+    filter:none;
+    transform:none;
+  }
+}
