@@ -33,7 +33,7 @@ export const translations: Record<Language, TranslationSet> = {
       cardTitle: 'Clean data, clear dashboards, useful recommendations.',
       paragraphs: [
         "I'm a data analyst with a Management Information Systems degree from Jazan University. I use Excel and Power BI to turn raw data into reports and dashboards that help people make decisions.",
-        'I work with Excel and Power BI, and I build hands-on projects that cover data cleaning, analysis, visualization, and recommendations.',
+        'Every project starts with a question. I explore the data to uncover what’s happening, understand why it matters, and identify opportunities for improvement.',
       ],
       highlights: [
         { title: 'Cleaning and preparing data', text: 'Turning messy, unstructured data into clean tables that are ready to analyze.' },
@@ -86,7 +86,7 @@ export const translations: Record<Language, TranslationSet> = {
       cardTitle: 'بيانات نظيفة، لوحات واضحة، وتوصيات مفيدة.',
       paragraphs: [
         'محللة بيانات، حاصلة على بكالوريوس نظم المعلومات الإدارية من جامعة جازان. أستخدم Excel وPower BI لتحويل البيانات الخام إلى تقارير ولوحات معلومات تساعد على اتخاذ القرار.',
-        'أعمل بـ Excel وPower BI، وأبني مشاريع تطبيقية تشمل تنظيف البيانات وتحليلها وتصويرها وكتابة التوصيات.',
+        'يبدأ كل مشروع بسؤال. أستكشف البيانات لفهم ما يحدث، واكتشاف ما تعنيه النتائج، وتحديد فرص التحسين.',
       ],
       highlights: [
         { title: 'تنظيف البيانات وتجهيزها', text: 'أحوّل البيانات غير المرتبة إلى جداول نظيفة جاهزة للتحليل.' },
