@@ -67,7 +67,7 @@ export const translations: Record<Language, TranslationSet> = {
 
   ar: {
     nav: {
-      home: 'الرئيسية', about: 'نبذة عني', experience: 'الخبرات والتعليم', skills: 'المهارات', process: 'طريقة عملي', projects: 'المشاريع', contact: 'تواصل معي',
+      home: 'الرئيسية', about: 'نبذة عني', experience: 'الخبرات والتعليم', skills: 'المهارات', process: 'طريقة عملي', projects: 'المشاريع', contact: 'لنتواصل',
     },
     hero: {
       name: 'أمل غزواني',
@@ -110,7 +110,7 @@ export const translations: Record<Language, TranslationSet> = {
       caseStudy: 'مشروع', keyMetrics: 'أهم المؤشرات', viewCaseStudy: 'عرض المشروع', noProjects: 'لا توجد مشاريع لهذا الفلتر.',
     },
     contact: {
-      eyebrow: 'تواصل معي', title: 'خلّنا نتواصل',
+      eyebrow: 'لنتواصل', title: 'خلّنا نتواصل',
       description: 'عندك مشروع، فرصة عمل، أو استفسار؟ يسعدني نتواصل ونناقش كيف يمكنني المساعدة.',
       email: 'البريد الإلكتروني', linkedin: 'LinkedIn', github: 'GitHub',
     },
