@@ -406,6 +406,7 @@ export default function App() {
                 <span className="hero-accent-line" aria-hidden="true"/>
                 <p className="hero-professional-title">{t.hero.professionalTitle}</p>
                 <p className="hero-headline">{t.hero.headline}</p>
+                <p className="hero-description">{t.hero.description}</p>
                 <div className="hero-buttons">
                   <button className="btn btn-primary" onClick={() => scrollTo('projects')}>{t.hero.projects}<ArrowUpRight size={16}/></button>
                   <button className="btn btn-outline" onClick={() => scrollTo('contact')}>{t.hero.contact}</button>
