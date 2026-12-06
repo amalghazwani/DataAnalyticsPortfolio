@@ -5495,3 +5495,18 @@ html,body,#root,.site-shell,.page-main,.inner-page,.home-intro,
 [data-theme="light"] #home .hero-buttons .btn-outline:hover {
   background:rgba(24,91,104,.06)!important;
 }
+
+
+/* Hero sparkle follows the active theme's primary project button color */
+[data-theme="dark"] .site-shell #home .hero-kicker-icon {
+  color:#4FC0CF!important;
+  filter:drop-shadow(0 0 4px rgba(79,192,207,.30))!important;
+}
+[data-theme="light"] .site-shell #home .hero-kicker-icon {
+  color:#185B68!important;
+  filter:drop-shadow(0 0 4px rgba(24,91,104,.22))!important;
+}
+@keyframes hero-kicker-approved {
+  0%,100% { opacity:.78;transform:scale(.94) rotate(-8deg); }
+  48% { opacity:1;transform:scale(1.18) rotate(8deg); }
+}
