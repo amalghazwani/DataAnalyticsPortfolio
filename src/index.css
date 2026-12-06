@@ -4700,3 +4700,76 @@ html,body,#root,.site-shell,.page-main,.inner-page,.home-intro,
 .site-nav {
   background:color-mix(in srgb,var(--bg) 94%,transparent);
 }
+
+
+/* Hero refinement: one Arabic font across themes, visible supporting copy,
+   pill-shaped actions, and calm header controls without glow */
+.site-shell .rtl,
+.site-shell .rtl * {
+  font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif!important;
+}
+#home .hero-description {
+  display:block!important;
+  max-width:760px;
+  margin:0 auto;
+  color:var(--muted)!important;
+  font-size:clamp(14px,1.35vw,17px)!important;
+  font-weight:400;
+  line-height:1.9;
+  letter-spacing:0;
+}
+#home .hero-buttons .btn {
+  min-height:50px;
+  padding:0 27px;
+  border-radius:999px!important;
+  box-shadow:none!important;
+  filter:none!important;
+  transition:background-color .2s ease,border-color .2s ease,color .2s ease,transform .2s ease;
+}
+#home .hero-buttons .btn-primary {
+  box-shadow:none!important;
+}
+#home .hero-buttons .btn-primary:hover,
+#home .hero-buttons .btn-outline:hover {
+  box-shadow:none!important;
+  filter:none!important;
+  transform:translateY(-1px);
+}
+#home .hero-buttons .btn-outline {
+  border-radius:999px!important;
+}
+.nav-cv-link,
+.language-toggle,
+.theme-toggle {
+  border-radius:999px!important;
+  box-shadow:none!important;
+  filter:none!important;
+  transition:color .2s ease,background-color .2s ease,border-color .2s ease,transform .2s ease;
+}
+.nav-cv-link:hover,
+.nav-cv-link:focus-visible,
+.language-toggle:hover,
+.language-toggle:focus-visible,
+.theme-toggle:hover,
+.theme-toggle:focus-visible {
+  box-shadow:none!important;
+  filter:none!important;
+  transform:translateY(-1px);
+}
+.nav-cv-link:active,
+.language-toggle:active,
+.theme-toggle:active {
+  box-shadow:none!important;
+  transform:translateY(0);
+}
+@media (max-width:640px) {
+  #home .hero-description {
+    max-width:94%;
+    font-size:14px!important;
+    line-height:1.85;
+  }
+  #home .hero-buttons .btn {
+    min-height:48px;
+    padding-inline:22px;
+  }
+}
