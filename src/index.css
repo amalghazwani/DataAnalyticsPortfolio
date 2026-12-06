@@ -5611,3 +5611,12 @@ html,body,#root,.site-shell,.page-main,.inner-page,.home-intro,
   unicode-bidi:isolate!important;
   display:inline;
 }
+
+/* Refine About card contrast and supporting copy size */
+.site-shell:not([data-theme="light"]) .feature-panel .quote {
+  color:#ffffff!important;
+}
+.site-shell .feature-panel > p:last-child {
+  font-size:clamp(15px,1.2vw,16px)!important;
+  line-height:1.9!important;
+}
