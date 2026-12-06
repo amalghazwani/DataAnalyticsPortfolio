@@ -5369,3 +5369,24 @@ html,body,#root,.site-shell,.page-main,.inner-page,.home-intro,
     transform:none;
   }
 }
+
+
+/* Light theme: calm deep-teal CTA buttons with soft white labels */
+[data-theme="light"] .site-shell .hero-buttons .btn-primary,
+[data-theme="light"] .site-shell .hero-buttons .btn-outline,
+[data-theme="light"] .site-shell .project-view-btn,
+[data-theme="light"] .site-shell .case-link {
+  color:#F5FAFC!important;
+  background:#185B68!important;
+  border-color:#185B68!important;
+  box-shadow:0 5px 15px rgba(24,91,104,.14)!important;
+}
+[data-theme="light"] .site-shell .hero-buttons .btn-primary:hover,
+[data-theme="light"] .site-shell .hero-buttons .btn-outline:hover,
+[data-theme="light"] .site-shell .project-view-btn:hover,
+[data-theme="light"] .site-shell .case-link:hover {
+  color:#FFFFFF!important;
+  background:#124A56!important;
+  border-color:#124A56!important;
+  box-shadow:0 7px 18px rgba(18,74,86,.18)!important;
+}
