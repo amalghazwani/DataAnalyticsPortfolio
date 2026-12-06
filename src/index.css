@@ -4103,3 +4103,24 @@ body {
 @media (max-width:640px) {
   .contact-page-grid > .contact-card-dark { min-height:130px; }
 }
+
+
+/* CV English stays primary; Arabic is a quiet secondary option on the Arabic site */
+.hero-cv-link { flex-wrap:wrap; }
+.hero-cv-link .hero-cv-secondary {
+  color:#91a8b8;
+  font-size:10px;
+  font-weight:600;
+  letter-spacing:0;
+}
+.contact-cv-card .contact-cv-ar {
+  display:inline-block;
+  margin-top:9px;
+  color:#91a8b8;
+  font-size:10px;
+  text-decoration:none;
+}
+.contact-cv-card .contact-cv-ar:hover { color:var(--accent); }
+.contact-cv-card strong a { color:#e9f1f5; text-decoration:none; }
+.contact-cv-card strong a:hover { color:var(--accent); }
+[data-theme="light"] .contact-cv-card strong a { color:#20394a; }
