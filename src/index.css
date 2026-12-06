@@ -5510,3 +5510,19 @@ html,body,#root,.site-shell,.page-main,.inner-page,.home-intro,
   0%,100% { opacity:.78;transform:scale(.94) rotate(-8deg); }
   48% { opacity:1;transform:scale(1.18) rotate(8deg); }
 }
+
+
+/* Light theme project technology tags match the transparent Contact Me button */
+[data-theme="light"] .site-shell .tool-row span,
+[data-theme="light"] .site-shell .tool-row a {
+  color:#185B68!important;
+  background:transparent!important;
+  border:1px solid #185B68!important;
+  box-shadow:none!important;
+}
+[data-theme="light"] .site-shell .tool-row span:hover,
+[data-theme="light"] .site-shell .tool-row a:hover {
+  color:#124A56!important;
+  background:rgba(24,91,104,.06)!important;
+  border-color:#124A56!important;
+}
