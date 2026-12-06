@@ -4072,3 +4072,14 @@ body {
   .certificate-native-pdf { width:100%; height:100%; }
   .certificate-open-original { min-height:30px; padding:0 8px; font-size:10px; }
 }
+
+
+/* Compact CV link in the hero */
+.hero-cv-link { display:flex;align-items:center;gap:12px;margin-top:15px;font-size:10px;font-weight:700;letter-spacing:.08em;color:#71899d; }
+.hero-cv-link a { display:inline-flex;align-items:center;gap:7px;color:#91a8b8;text-decoration:none;transition:color .2s ease; }
+.hero-cv-link a:hover { color:var(--accent); }
+.hero-cv-link a:first-child { color:var(--accent); }
+.contact-cv-card { text-decoration:none; }
+.contact-cv-card strong a { color:#e9f1f5;text-decoration:none; }
+.contact-cv-card strong a:hover,.contact-cv-ar:hover { color:var(--accent); }
+.contact-cv-ar { display:inline-block;margin-top:10px;color:#91a8b8;font-size:10px;text-decoration:none; }

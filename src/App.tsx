@@ -406,6 +406,11 @@ export default function App() {
                   <button className="btn btn-primary" onClick={() => scrollTo('projects')}>{t.hero.projects}<ArrowUpRight size={16}/></button>
                   <button className="btn btn-outline" onClick={() => scrollTo('contact')}>{t.hero.contact}</button>
                 </div>
+                <div className="hero-cv-link">
+                  <a href={`${import.meta.env.BASE_URL}cv/Amal_Ghazwani_CV_EN.pdf`} download="Amal-Ghazwani-CV-English.pdf"><FileText size={15}/>{arabic ? 'تحميل السيرة الذاتية' : 'Download CV'}</a>
+                  <span>·</span>
+                  <a href={`${import.meta.env.BASE_URL}cv/Amal_Ghazwani_CV_AR.pdf`} download="Amal-Ghazwani-CV-Arabic.pdf">{arabic ? 'English' : 'عربي'}</a>
+                </div>
                 <div className="hero-specialties" aria-label={arabic ? 'المهارات والأدوات' : 'Tools and skills'}>
                   <span><FileSpreadsheet size={17}/>Excel</span>
                   <i />
@@ -534,53 +539,20 @@ export default function App() {
           <div className="page-container">
             <SectionTitle arabic={arabic} eyebrow={t.contact.eyebrow} title={t.contact.title} description={t.contact.description}/>
             <div className="contact-page-grid">
-              {[[Mail,t.contact.email,profile.email,'mailto:'+profile.email],[Linkedin,t.contact.linkedin,'amal-ghazwani',profile.linkedin]].map(([Icon,label,value,href]:any)=>
-                <a className="contact-card-dark" key={String(label)} href={String(href)} target={String(href).startsWith('mailto:')?undefined:'_blank'} rel={String(href).startsWith('mailto:')?undefined:'noreferrer'}>
-                  <span className="contact-icon"><Icon size={19}/></span><div><small>{String(label)}</small><strong>{String(value)}</strong></div><ArrowUpRight size={16}/>
-                </a>
-              )}
-      
-            <div className="contact-page-grid mt-3">
-              <a className="contact-card-dark" href={`${import.meta.env.BASE_URL}cv/Amal_Ghazwani_CV_EN.pdf`} download="Amal-Ghazwani-CV-English.pdf">
-                <span className="contact-icon"><FileText size={19}/></span><div><small>{arabic ? 'السيرة الذاتية' : 'Curriculum Vitae'}</small><strong>{arabic ? 'تحميل السيرة الذاتية – الإنجليزية' : 'Download CV – English'}</strong></div><ArrowUpRight size={16}/>
+              <a className="contact-card-dark" href={'mailto:' + profile.email}>
+                <span className="contact-icon"><Mail size={19}/></span><div><small>{t.contact.email}</small><strong>{profile.email}</strong></div><ArrowUpRight size={16}/>
               </a>
-              <a className="contact-card-dark" href={`${import.meta.env.BASE_URL}cv/Amal_Ghazwani_CV_AR.pdf`} download="Amal-Ghazwani-CV-Arabic.pdf">
-                <span className="contact-icon"><FileText size={19}/></span><div><small>{arabic ? 'السيرة الذاتية' : 'Curriculum Vitae'}</small><strong>{arabic ? 'تحميل السيرة الذاتية – العربية' : 'Download CV – Arabic'}</strong></div><ArrowUpRight size={16}/>
+              <a className="contact-card-dark" href={profile.linkedin} target="_blank" rel="noreferrer">
+                <span className="contact-icon"><Linkedin size={19}/></span><div><small>{t.contact.linkedin}</small><strong>amal-ghazwani</strong></div><ArrowUpRight size={16}/>
               </a>
+              <div className="contact-card-dark contact-cv-card">
+                <span className="contact-icon"><FileText size={19}/></span>
+                <div><small>{arabic ? 'السيرة الذاتية' : 'Curriculum Vitae'}</small>
+                  <strong><a href={`${import.meta.env.BASE_URL}cv/Amal_Ghazwani_CV_EN.pdf`} download="Amal-Ghazwani-CV-English.pdf">{arabic ? 'تحميل النسخة الإنجليزية' : 'Download CV – English'}</a></strong>
+                  <a className="contact-cv-ar" href={`${import.meta.env.BASE_URL}cv/Amal_Ghazwani_CV_AR.pdf`} download="Amal-Ghazwani-CV-Arabic.pdf">{arabic ? 'تحميل النسخة العربية' : 'تحميل السيرة الذاتية بالعربية'}</a>
+                </div><ArrowUpRight size={16}/>
+              </div>
             </div>      </div>
-          </div>
-        </section>
-      </main>
-
-      {selectedProject && (
-        <div className="project-modal-backdrop" role="presentation" onClick={() => setSelectedProject(null)}>
-          <section className="project-modal" role="dialog" aria-modal="true" aria-label={selectedProject.name} onClick={event => event.stopPropagation()}>
-            <button className="project-modal-close" onClick={() => setSelectedProject(null)} aria-label={arabic ? "إغلاق" : "Close"}><X size={20}/></button>
-            <div className={selectedVideo ? 'project-modal-media project-modal-media-video' : 'project-modal-image'}><div className="project-modal-image"><img src={projectImageSrc(selectedProject.image)} alt={selectedProject.name}/></div>{selectedVideo && <div className="project-modal-video"><video controls playsInline preload="metadata" aria-label={arabic ? 'عرض توضيحي للمشروع' : 'Project walkthrough'}><source src={projectImageSrc(selectedVideo)}/>{arabic ? 'متصفحك لا يدعم تشغيل الفيديو.' : 'Your browser does not support video playback.'}</video></div>}</div>
-            <div className="project-modal-info">
-              <div className="tool-row">{selectedProject.tools.map(tool=><span key={tool}>{tool}</span>)}</div>
-              <h2>{selectedProject.name}</h2><p>{selectedProject.description}</p>
-              {selectedProject.details && (
-                <div className="project-detail-sections">
-                  <section className="project-detail-section">
-                    <h3>{arabic ? 'نبذة عن المشروع' : 'Project Overview'}</h3>
-                    <p>{selectedProject.details.overview}</p>
-                  </section>
-                  <section className="project-detail-section">
-                    <h3>{arabic ? 'ما الذي تم تحليله؟' : 'Analysis Performed'}</h3>
-                    <ul>{selectedProject.details.analysis.map((item,index)=><li key={index}>{item}</li>)}</ul>
-                  </section>
-                  <section className="project-detail-section">
-                    <h3>{arabic ? 'أهم النتائج والتوصيات' : 'Key Findings & Recommendations'}</h3>
-                    <div className="project-insights">
-                      {selectedProject.details.insights.map((insight,index)=>(
-                        <article className="project-insight" key={index}>
-                          <h4>{String(index+1).padStart(2,'0')} · {insight.title}</h4>
-                          <p>{formatHighlights(insight.finding)}</p>
-                          <p className="project-recommendation"><strong>{arabic ? 'التوصية:' : 'Recommendation:'}</strong> {formatHighlights(insight.recommendation)}</p>
-                        </article>
-                      ))}
-                    </div>
                   </section>
                 </div>
               )}
