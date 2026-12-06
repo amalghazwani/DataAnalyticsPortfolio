@@ -5160,3 +5160,48 @@ html,body,#root,.site-shell,.page-main,.inner-page,.home-intro,
   border-color:#4FC0CF!important;
   background:rgba(79,192,207,.10)!important;
 }
+
+
+/* One consistent selected/hover treatment for every navigation item and CV */
+.site-shell .desktop-nav .nav-link,
+.site-shell .nav-actions .nav-cv-link {
+  border:1px solid transparent!important;
+  outline:none!important;
+  box-shadow:none!important;
+  transition:background-color .2s ease,color .2s ease,border-color .2s ease,transform .2s ease;
+}
+.site-shell .desktop-nav .nav-link:hover,
+.site-shell .desktop-nav .nav-link:focus-visible,
+.site-shell .desktop-nav .nav-link.active,
+.site-shell .desktop-nav .nav-link.active:hover,
+.site-shell .nav-actions .nav-cv-link:hover,
+.site-shell .nav-actions .nav-cv-link:focus-visible {
+  color:#FFFFFF!important;
+  background:#172B3B!important;
+  border:1px solid #172B3B!important;
+  outline:none!important;
+  box-shadow:0 0 0 2px rgba(23,43,59,.16)!important;
+}
+[data-theme="dark"] .site-shell .desktop-nav .nav-link:hover,
+[data-theme="dark"] .site-shell .desktop-nav .nav-link:focus-visible,
+[data-theme="dark"] .site-shell .desktop-nav .nav-link.active,
+[data-theme="dark"] .site-shell .desktop-nav .nav-link.active:hover,
+[data-theme="dark"] .site-shell .nav-actions .nav-cv-link:hover,
+[data-theme="dark"] .site-shell .nav-actions .nav-cv-link:focus-visible {
+  color:#FFFFFF!important;
+  background:#294657!important;
+  border-color:#294657!important;
+  box-shadow:0 0 0 2px rgba(79,192,207,.12)!important;
+}
+.site-shell .nav-actions .nav-cv-link {
+  color:var(--text)!important;
+  background:var(--panel)!important;
+  border-color:var(--line)!important;
+}
+.site-shell .nav-actions .nav-cv-link:focus {
+  outline:none!important;
+}
+@media (prefers-reduced-motion:reduce) {
+  .site-shell .desktop-nav .nav-link,
+  .site-shell .nav-actions .nav-cv-link { transition:none; }
+}
