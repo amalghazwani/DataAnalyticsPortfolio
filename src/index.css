@@ -4935,3 +4935,19 @@ html,body,#root,.site-shell,.page-main,.inner-page,.home-intro,
   outline-offset:3px;
 }
 :root,[data-theme="dark"],[data-theme="light"] { --focus:#4FC0CF; }
+
+
+/* Align the Email, LinkedIn, and CV labels on the same top baseline */
+.contact-page-grid > .contact-card-dark {
+  align-items:flex-start!important;
+}
+.contact-page-grid > .contact-card-dark > .contact-icon {
+  margin-top:0;
+}
+.contact-cv-options {
+  align-items:flex-start;
+}
+.contact-cv-options > small {
+  line-height:1.4;
+  margin:0;
+}
