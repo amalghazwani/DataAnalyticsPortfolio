@@ -5609,4 +5609,5 @@ html,body,#root,.site-shell,.page-main,.inner-page,.home-intro,
 .site-shell .hero-description .bidi-rtl {
   direction:rtl!important;
   unicode-bidi:isolate!important;
+  display:inline;
 }
