@@ -4951,3 +4951,61 @@ html,body,#root,.site-shell,.page-main,.inner-page,.home-intro,
   line-height:1.4;
   margin:0;
 }
+
+
+/* Header controls: circular CV/language buttons and a clear animated active section */
+.site-shell .nav-cv-link,
+.site-shell .language-toggle {
+  width:44px!important;
+  height:44px!important;
+  min-width:44px;
+  flex:0 0 44px;
+  border-radius:50%!important;
+  color:#FFFFFF!important;
+  background:var(--panel)!important;
+  border:1px solid var(--line)!important;
+  box-shadow:none!important;
+}
+.site-shell .nav-cv-link:hover,
+.site-shell .nav-cv-link:focus-visible,
+.site-shell .language-toggle:hover,
+.site-shell .language-toggle:focus-visible {
+  color:#FFFFFF!important;
+  border-color:#4FC0CF!important;
+  background:rgba(79,192,207,.10)!important;
+}
+.site-shell .nav-link {
+  position:relative;
+  border:1px solid transparent;
+  border-radius:9px!important;
+  color:var(--text);
+  transition:color .25s ease,background-color .25s ease,border-color .25s ease,box-shadow .25s ease;
+}
+.site-shell .nav-link:hover {
+  color:#FFFFFF!important;
+  background:rgba(79,192,207,.07)!important;
+  border-color:rgba(79,192,207,.35)!important;
+  box-shadow:0 0 0 2px rgba(79,192,207,.06);
+}
+.site-shell .nav-link.active {
+  color:#4FC0CF!important;
+  background:rgba(79,192,207,.10)!important;
+  border-color:#4FC0CF!important;
+  box-shadow:0 0 0 2px rgba(79,192,207,.10),0 0 16px rgba(79,192,207,.10)!important;
+  animation:activeNavFrame 2.8s ease-in-out infinite;
+}
+@keyframes activeNavFrame {
+  0%,100% { box-shadow:0 0 0 2px rgba(79,192,207,.08),0 0 10px rgba(79,192,207,.06); }
+  50% { box-shadow:0 0 0 3px rgba(79,192,207,.14),0 0 17px rgba(79,192,207,.13); }
+}
+.site-shell .mobile-menu {
+  border-radius:13px!important;
+}
+@media (max-width:640px) {
+  .site-shell .nav-cv-link,.site-shell .language-toggle {
+    width:38px!important;height:38px!important;min-width:38px;flex-basis:38px;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  .site-shell .nav-link.active { animation:none; }
+}
