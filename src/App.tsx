@@ -331,6 +331,7 @@ export default function App() {
 
   const scrollTo = (id: Section) => {
     setMenuOpen(false);
+    setActiveSection(id);
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
@@ -381,7 +382,7 @@ export default function App() {
                   {arabic ? labels[id].ar : labels[id].en}
                 </button>
               ))}
-              <a className="mobile-link mobile-cv-link" href={`${import.meta.env.BASE_URL}cv/${arabic ? 'Amal_Ghazwani_CV_AR.pdf' : 'Amal_Ghazwani_CV_EN.pdf'}`} target="_blank" rel="noreferrer">CV · {arabic ? 'السيرة الذاتية' : 'Curriculum Vitae'}</a>
+              <a className="mobile-link mobile-cv-link" href={`${import.meta.env.BASE_URL}cv/${arabic ? 'Amal_Ghazwani_CV_AR.pdf' : 'Amal_Ghazwani_CV_EN.pdf'}`} target="_blank" rel="noreferrer">CV</a>
             </div>
           )}
         </div>
