@@ -5526,3 +5526,12 @@ html,body,#root,.site-shell,.page-main,.inner-page,.home-intro,
   background:rgba(24,91,104,.06)!important;
   border-color:#124A56!important;
 }
+
+/* Make the small contact-card labels easier to read in both themes and languages */
+.site-shell .contact-page-grid > .contact-card-dark > div > small,
+.site-shell .contact-page-grid > .contact-cv-card .contact-cv-options > small {
+  font-size:10px!important;
+  line-height:1.5!important;
+  font-weight:700!important;
+  letter-spacing:normal!important;
+}
