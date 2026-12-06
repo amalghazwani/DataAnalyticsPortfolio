@@ -5092,3 +5092,28 @@ html,body,#root,.site-shell,.page-main,.inner-page,.home-intro,
 .site-shell .mobile-cv-link:hover {
   color:#FFFFFF!important;
 }
+
+
+/* Keep the CV label and English CV title aligned with Email and LinkedIn;
+   the View/Download actions sit beneath without shifting the text rows upward. */
+.contact-page-grid > .contact-cv-card > .contact-cv-options {
+  align-self:center!important;
+  transform:translateY(12px);
+  justify-content:flex-start!important;
+}
+.contact-page-grid > .contact-cv-card .contact-cv-options > small {
+  margin:0!important;
+  line-height:1.4!important;
+}
+.contact-page-grid > .contact-cv-card .contact-cv-options > strong {
+  margin-top:12px!important;
+  line-height:1.4!important;
+}
+.contact-page-grid > .contact-cv-card .contact-cv-actions {
+  margin-top:12px!important;
+}
+@media (max-width:640px) {
+  .contact-page-grid > .contact-cv-card > .contact-cv-options {
+    transform:translateY(10px);
+  }
+}
