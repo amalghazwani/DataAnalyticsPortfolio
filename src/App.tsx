@@ -368,6 +368,7 @@ export default function App() {
           </nav>
 
           <div className="nav-actions">
+            <a className="nav-cv-link" href={`${import.meta.env.BASE_URL}cv/${arabic ? 'Amal_Ghazwani_CV_AR.pdf' : 'Amal_Ghazwani_CV_EN.pdf'}`} target="_blank" rel="noreferrer" aria-label={arabic ? 'عرض السيرة الذاتية' : 'View CV'}>CV <ArrowUpRight size={13}/></a>
             <button className="theme-toggle" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} aria-label={theme === 'dark' ? (arabic ? 'تفعيل الوضع الفاتح' : 'Switch to light mode') : (arabic ? 'تفعيل الوضع الداكن' : 'Switch to dark mode')} title={theme === 'dark' ? (arabic ? 'الوضع الفاتح' : 'Light mode') : (arabic ? 'الوضع الداكن' : 'Dark mode')}>{theme === 'dark' ? <Sun size={17}/> : <Moon size={17}/>}</button>
             <button className="language-toggle" onClick={() => setLanguage(arabic ? 'en' : 'ar')}>{arabic ? 'EN' : 'AR'}</button>
             <button className="mobile-menu" onClick={() => setMenuOpen(v => !v)} aria-label={menuOpen ? (arabic ? "إغلاق القائمة" : "Close menu") : (arabic ? "فتح القائمة" : "Open menu")} aria-expanded={menuOpen} aria-controls="site-menu">{menuOpen ? <X size={20}/> : <Menu size={20}/>}</button>
@@ -380,6 +381,7 @@ export default function App() {
                   {arabic ? labels[id].ar : labels[id].en}
                 </button>
               ))}
+              <a className="mobile-link mobile-cv-link" href={`${import.meta.env.BASE_URL}cv/${arabic ? 'Amal_Ghazwani_CV_AR.pdf' : 'Amal_Ghazwani_CV_EN.pdf'}`} target="_blank" rel="noreferrer">CV · {arabic ? 'عرض السيرة الذاتية' : 'View CV'}</a>
             </div>
           )}
         </div>
@@ -401,20 +403,16 @@ export default function App() {
               <div className={arabic ? 'hero-copy rtl' : 'hero-copy'}>
                 <p className="hero-kicker"><Sparkle className="hero-kicker-icon" size={17} strokeWidth={1.7} /><span>{arabic ? 'مرحباً، أنا' : "Hello, I'm"}</span></p>
                 <h1>{arabic ? "أمل غزواني" : "Amal Ghazwani"}</h1>
-                <p className="hero-tagline">{t.hero.tagline}</p>
+                <span className="hero-accent-line" aria-hidden="true"/>
+                <p className="hero-professional-title">{t.hero.professionalTitle}</p>
+                <h2 className="hero-headline">{t.hero.headline}</h2>
+                <p className="hero-description">{t.hero.description}</p>
                 <div className="hero-buttons">
                   <button className="btn btn-primary" onClick={() => scrollTo('projects')}>{t.hero.projects}<ArrowUpRight size={16}/></button>
                   <button className="btn btn-outline" onClick={() => scrollTo('contact')}>{t.hero.contact}</button>
                 </div>
-                <div className="hero-specialties" aria-label={arabic ? 'المهارات والأدوات' : 'Tools and skills'}>
-                  <span><FileSpreadsheet size={17}/>Excel</span>
-                  <i />
-                  <span><BarChart3 size={17}/>Power BI</span>
-                  <i />
-                  <span><PieChart size={17}/>{arabic ? 'تصوير البيانات' : 'Data Visualization'}</span>
-                  <i />
-                  <a className="hero-cv-tool" href={`${import.meta.env.BASE_URL}cv/${arabic ? 'Amal_Ghazwani_CV_AR.pdf' : 'Amal_Ghazwani_CV_EN.pdf'}`} download={arabic ? 'Amal-Ghazwani-CV-Arabic.pdf' : 'Amal-Ghazwani-CV-English.pdf'}><FileText size={17}/>{arabic ? 'تحميل السيرة الذاتية' : 'Download CV'}</a>
-                </div>
+                <p className="hero-process-words">{t.hero.processWords}</p>
+                <p className="hero-education">{t.hero.education}</p>
               </div>
             </div>
           </div>
@@ -529,9 +527,18 @@ export default function App() {
               </a>
               <div className="contact-card-dark contact-cv-card">
                 <span className="contact-icon"><FileText size={19}/></span>
-                <div><small>{arabic ? 'السيرة الذاتية' : 'Curriculum Vitae'}</small>
-                  <strong><a href={`${import.meta.env.BASE_URL}cv/Amal_Ghazwani_CV_EN.pdf`} download="Amal-Ghazwani-CV-English.pdf">{arabic ? 'تحميل السيرة الذاتية' : 'Download CV'}</a></strong>
-                  {arabic && <a className="contact-cv-ar" href={`${import.meta.env.BASE_URL}cv/Amal_Ghazwani_CV_AR.pdf`} download="Amal-Ghazwani-CV-Arabic.pdf">النسخة العربية</a>}
+                <div className="contact-cv-options">
+                  <small>{arabic ? 'السيرة الذاتية' : 'Curriculum Vitae'}</small>
+                  <strong>{arabic ? 'النسخة الإنجليزية' : 'English version'}</strong>
+                  <div className="contact-cv-actions">
+                    <a href={`${import.meta.env.BASE_URL}cv/Amal_Ghazwani_CV_EN.pdf`} target="_blank" rel="noreferrer">{arabic ? 'عرض' : 'View'}</a>
+                    <a href={`${import.meta.env.BASE_URL}cv/Amal_Ghazwani_CV_EN.pdf`} download="Amal-Ghazwani-CV-English.pdf">{arabic ? 'تحميل' : 'Download'}</a>
+                  </div>
+                  <strong>{arabic ? 'النسخة العربية' : 'Arabic version'}</strong>
+                  <div className="contact-cv-actions">
+                    <a href={`${import.meta.env.BASE_URL}cv/Amal_Ghazwani_CV_AR.pdf`} target="_blank" rel="noreferrer">{arabic ? 'عرض' : 'View'}</a>
+                    <a href={`${import.meta.env.BASE_URL}cv/Amal_Ghazwani_CV_AR.pdf`} download="Amal-Ghazwani-CV-Arabic.pdf">{arabic ? 'تحميل' : 'Download'}</a>
+                  </div>
                 </div><ArrowUpRight size={16}/>
               </div>
             </div>
