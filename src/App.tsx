@@ -368,7 +368,7 @@ export default function App() {
           </nav>
 
           <div className="nav-actions">
-            <a className="nav-cv-link" href={`${import.meta.env.BASE_URL}cv/${arabic ? 'Amal_Ghazwani_CV_AR.pdf' : 'Amal_Ghazwani_CV_EN.pdf'}`} target="_blank" rel="noreferrer" aria-label={arabic ? 'عرض السيرة الذاتية' : 'View CV'}>CV <ArrowUpRight size={13}/></a>
+            <a className="nav-cv-link" href={`${import.meta.env.BASE_URL}cv/${arabic ? 'Amal_Ghazwani_CV_AR.pdf' : 'Amal_Ghazwani_CV_EN.pdf'}`} target="_blank" rel="noreferrer" aria-label={arabic ? 'عرض السيرة الذاتية' : 'View CV'}>CV</a>
             <button className="theme-toggle" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} aria-label={theme === 'dark' ? (arabic ? 'تفعيل الوضع الفاتح' : 'Switch to light mode') : (arabic ? 'تفعيل الوضع الداكن' : 'Switch to dark mode')} title={theme === 'dark' ? (arabic ? 'الوضع الفاتح' : 'Light mode') : (arabic ? 'الوضع الداكن' : 'Dark mode')}>{theme === 'dark' ? <Sun size={17}/> : <Moon size={17}/>}</button>
             <button className="language-toggle" onClick={() => setLanguage(arabic ? 'en' : 'ar')}>{arabic ? 'EN' : 'AR'}</button>
             <button className="mobile-menu" onClick={() => setMenuOpen(v => !v)} aria-label={menuOpen ? (arabic ? "إغلاق القائمة" : "Close menu") : (arabic ? "فتح القائمة" : "Open menu")} aria-expanded={menuOpen} aria-controls="site-menu">{menuOpen ? <X size={20}/> : <Menu size={20}/>}</button>
@@ -405,13 +405,11 @@ export default function App() {
                 <h1>{arabic ? "أمل غزواني" : "Amal Ghazwani"}</h1>
                 <span className="hero-accent-line" aria-hidden="true"/>
                 <p className="hero-professional-title">{t.hero.professionalTitle}</p>
-                <h2 className="hero-headline">{t.hero.headline}</h2>
-                <p className="hero-description">{t.hero.description}</p>
+                <p className="hero-headline">{t.hero.headline}</p>
                 <div className="hero-buttons">
                   <button className="btn btn-primary" onClick={() => scrollTo('projects')}>{t.hero.projects}<ArrowUpRight size={16}/></button>
                   <button className="btn btn-outline" onClick={() => scrollTo('contact')}>{t.hero.contact}</button>
                 </div>
-                <p className="hero-process-words">{t.hero.processWords}</p>
                 <p className="hero-education">{t.hero.education}</p>
               </div>
             </div>
