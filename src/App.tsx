@@ -551,11 +551,12 @@ export default function App() {
                   {arabic && <a className="contact-cv-ar" href={`${import.meta.env.BASE_URL}cv/Amal_Ghazwani_CV_AR.pdf`} download="Amal-Ghazwani-CV-Arabic.pdf">النسخة العربية</a>}
                 </div><ArrowUpRight size={16}/>
               </div>
-            </div>      </div>
-                  </section>
-                </div>
-              )}
-              {selectedProject.image === '/projects/adidas-sales.png' && (
+            </div>
+          </div>
+        </section>
+
+      )}
+      {selectedProject && selectedProject.image === '/projects/adidas-sales.png' && (
                 <section className="project-certificates">
                   <div className="project-certificates-heading">
                     <span className="project-certificates-icon"><FileText size={19}/></span>
