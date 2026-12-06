@@ -368,7 +368,7 @@ export default function App() {
           </nav>
 
           <div className="nav-actions">
-            <a className="nav-cv-link" href={`${import.meta.env.BASE_URL}cv/${arabic ? 'Amal_Ghazwani_CV_AR.pdf' : 'Amal_Ghazwani_CV_EN.pdf'}`} target="_blank" rel="noreferrer" aria-label={arabic ? 'عرض السيرة الذاتية' : 'View CV'}>CV</a>
+            <a className="nav-cv-link" href={`${import.meta.env.BASE_URL}cv/${arabic ? 'Amal_Ghazwani_CV_AR.pdf' : 'Amal_Ghazwani_CV_EN.pdf'}`} target="_blank" rel="noreferrer" aria-label={arabic ? 'CV (السيرة الذاتية)' : 'CV (Curriculum Vitae)'}>CV</a>
             <button className="theme-toggle" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} aria-label={theme === 'dark' ? (arabic ? 'تفعيل الوضع الفاتح' : 'Switch to light mode') : (arabic ? 'تفعيل الوضع الداكن' : 'Switch to dark mode')} title={theme === 'dark' ? (arabic ? 'الوضع الفاتح' : 'Light mode') : (arabic ? 'الوضع الداكن' : 'Dark mode')}>{theme === 'dark' ? <Sun size={17}/> : <Moon size={17}/>}</button>
             <button className="language-toggle" onClick={() => setLanguage(arabic ? 'en' : 'ar')}>{arabic ? 'EN' : 'AR'}</button>
             <button className="mobile-menu" onClick={() => setMenuOpen(v => !v)} aria-label={menuOpen ? (arabic ? "إغلاق القائمة" : "Close menu") : (arabic ? "فتح القائمة" : "Open menu")} aria-expanded={menuOpen} aria-controls="site-menu">{menuOpen ? <X size={20}/> : <Menu size={20}/>}</button>
@@ -381,7 +381,7 @@ export default function App() {
                   {arabic ? labels[id].ar : labels[id].en}
                 </button>
               ))}
-              <a className="mobile-link mobile-cv-link" href={`${import.meta.env.BASE_URL}cv/${arabic ? 'Amal_Ghazwani_CV_AR.pdf' : 'Amal_Ghazwani_CV_EN.pdf'}`} target="_blank" rel="noreferrer">CV · {arabic ? 'عرض السيرة الذاتية' : 'View CV'}</a>
+              <a className="mobile-link mobile-cv-link" href={`${import.meta.env.BASE_URL}cv/${arabic ? 'Amal_Ghazwani_CV_AR.pdf' : 'Amal_Ghazwani_CV_EN.pdf'}`} target="_blank" rel="noreferrer">CV · {arabic ? 'السيرة الذاتية' : 'Curriculum Vitae'}</a>
             </div>
           )}
         </div>
@@ -525,16 +525,11 @@ export default function App() {
               <div className="contact-card-dark contact-cv-card">
                 <span className="contact-icon"><FileText size={19}/></span>
                 <div className="contact-cv-options">
-                  <small>{arabic ? 'السيرة الذاتية' : 'Curriculum Vitae'}</small>
-                  <strong>{arabic ? 'النسخة الإنجليزية' : 'English version'}</strong>
+                  <small>{arabic ? 'CV (السيرة الذاتية)' : 'CV (Curriculum Vitae)'}</small>
+                  <strong>{arabic ? 'السيرة الذاتية باللغة العربية' : 'English CV'}</strong>
                   <div className="contact-cv-actions">
-                    <a href={`${import.meta.env.BASE_URL}cv/Amal_Ghazwani_CV_EN.pdf`} target="_blank" rel="noreferrer">{arabic ? 'عرض' : 'View'}</a>
-                    <a href={`${import.meta.env.BASE_URL}cv/Amal_Ghazwani_CV_EN.pdf`} download="Amal-Ghazwani-CV-English.pdf">{arabic ? 'تحميل' : 'Download'}</a>
-                  </div>
-                  <strong>{arabic ? 'النسخة العربية' : 'Arabic version'}</strong>
-                  <div className="contact-cv-actions">
-                    <a href={`${import.meta.env.BASE_URL}cv/Amal_Ghazwani_CV_AR.pdf`} target="_blank" rel="noreferrer">{arabic ? 'عرض' : 'View'}</a>
-                    <a href={`${import.meta.env.BASE_URL}cv/Amal_Ghazwani_CV_AR.pdf`} download="Amal-Ghazwani-CV-Arabic.pdf">{arabic ? 'تحميل' : 'Download'}</a>
+                    <a href={`${import.meta.env.BASE_URL}cv/${arabic ? 'Amal_Ghazwani_CV_AR.pdf' : 'Amal_Ghazwani_CV_EN.pdf'}`} target="_blank" rel="noreferrer">{arabic ? 'عرض' : 'View'}</a>
+                    <a href={`${import.meta.env.BASE_URL}cv/${arabic ? 'Amal_Ghazwani_CV_AR.pdf' : 'Amal_Ghazwani_CV_EN.pdf'}`} download={arabic ? 'Amal-Ghazwani-CV-Arabic.pdf' : 'Amal-Ghazwani-CV-English.pdf'}>{arabic ? 'تحميل' : 'Download'}</a>
                   </div>
                 </div><ArrowUpRight size={16}/>
               </div>
