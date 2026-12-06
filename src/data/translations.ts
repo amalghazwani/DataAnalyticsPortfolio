@@ -21,7 +21,7 @@ export const translations: Record<Language, TranslationSet> = {
       name: 'Amal Ghazwani',
       professionalTitle: 'Data Analyst | Excel · Power BI',
       headline: 'I turn data into insights that support decisions',
-      description: 'I build reports and dashboards with Power BI and Excel, from cleaning data to visualizing it and writing recommendations.',
+      description: 'I use Excel and Power BI to clean and analyze data, then turn the results into clear visualizations, dashboards, and actionable recommendations.',
       processWords: 'Cleaning · Analysis · Visualization and recommendations',
       education: 'B.Sc. in Management Information Systems, Jazan University',
       projects: 'View my projects',
