@@ -5283,3 +5283,24 @@ html,body,#root,.site-shell,.page-main,.inner-page,.home-intro,
   border-color:#294657!important;
   color:#FFFFFF!important;
 }
+
+
+/* Explicitly unify all three header circles in dark mode as well */
+[data-theme="dark"] .site-shell .nav-actions .nav-cv-link,
+[data-theme="dark"] .site-shell .nav-actions .language-toggle,
+[data-theme="dark"] .site-shell .nav-actions .theme-toggle {
+  color:#EAF1F4!important;
+  background:#17262E!important;
+  border:1px solid #2A3E49!important;
+}
+[data-theme="dark"] .site-shell .nav-actions .nav-cv-link:hover,
+[data-theme="dark"] .site-shell .nav-actions .language-toggle:hover,
+[data-theme="dark"] .site-shell .nav-actions .theme-toggle:hover,
+[data-theme="dark"] .site-shell .nav-actions .nav-cv-link:focus-visible,
+[data-theme="dark"] .site-shell .nav-actions .language-toggle:focus-visible,
+[data-theme="dark"] .site-shell .nav-actions .theme-toggle:focus-visible {
+  color:#EAF1F4!important;
+  background:#203640!important;
+  border-color:#3B5966!important;
+  box-shadow:0 0 0 2px rgba(79,192,207,.12)!important;
+}
