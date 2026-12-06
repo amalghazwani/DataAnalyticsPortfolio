@@ -554,9 +554,41 @@ export default function App() {
             </div>
           </div>
         </section>
+      </main>
 
-      )}
-      {selectedProject && selectedProject.image === '/projects/adidas-sales.png' && (
+      {selectedProject && (
+        <div className="project-modal-backdrop" role="presentation" onClick={() => setSelectedProject(null)}>
+          <section className="project-modal" role="dialog" aria-modal="true" aria-label={selectedProject.name} onClick={event => event.stopPropagation()}>
+            <button className="project-modal-close" onClick={() => setSelectedProject(null)} aria-label={arabic ? "إغلاق" : "Close"}><X size={20}/></button>
+            <div className={selectedVideo ? 'project-modal-media project-modal-media-video' : 'project-modal-image'}><div className="project-modal-image"><img src={projectImageSrc(selectedProject.image)} alt={selectedProject.name}/></div>{selectedVideo && <div className="project-modal-video"><video controls playsInline preload="metadata" aria-label={arabic ? 'عرض توضيحي للمشروع' : 'Project walkthrough'}><source src={projectImageSrc(selectedVideo)}/>{arabic ? 'متصفحك لا يدعم تشغيل الفيديو.' : 'Your browser does not support video playback.'}</video></div>}</div>
+            <div className="project-modal-info">
+              <div className="tool-row">{selectedProject.tools.map(tool=><span key={tool}>{tool}</span>)}</div>
+              <h2>{selectedProject.name}</h2><p>{selectedProject.description}</p>
+              {selectedProject.details && (
+                <div className="project-detail-sections">
+                  <section className="project-detail-section">
+                    <h3>{arabic ? 'نبذة عن المشروع' : 'Project Overview'}</h3>
+                    <p>{selectedProject.details.overview}</p>
+                  </section>
+                  <section className="project-detail-section">
+                    <h3>{arabic ? 'ما الذي تم تحليله؟' : 'Analysis Performed'}</h3>
+                    <ul>{selectedProject.details.analysis.map((item,index)=><li key={index}>{item}</li>)}</ul>
+                  </section>
+                  <section className="project-detail-section">
+                    <h3>{arabic ? 'أهم النتائج والتوصيات' : 'Key Findings & Recommendations'}</h3>
+                    <div className="project-insights">
+                      {selectedProject.details.insights.map((insight,index)=>(
+                        <article className="project-insight" key={index}>
+                          <h4>{String(index+1).padStart(2,'0')} · {insight.title}</h4>
+                          <p>{formatHighlights(insight.finding)}</p>
+                          <p className="project-recommendation"><strong>{arabic ? 'التوصية:' : 'Recommendation:'}</strong> {formatHighlights(insight.recommendation)}</p>
+                        </article>
+                      ))}
+                    </div>
+                  </section>
+                </div>
+              )}
+              {selectedProject.image === '/projects/adidas-sales.png' && (
                 <section className="project-certificates">
                   <div className="project-certificates-heading">
                     <span className="project-certificates-icon"><FileText size={19}/></span>
