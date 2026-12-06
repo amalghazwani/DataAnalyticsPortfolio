@@ -2,7 +2,7 @@ export type Language = 'en' | 'ar';
 
 export type TranslationSet = {
   nav: { home: string; about: string; experience: string; skills: string; process: string; projects: string; contact: string };
-  hero: { name: string; tagline: string; projects: string; contact: string };
+  hero: { name: string; professionalTitle: string; headline: string; description: string; processWords: string; education: string; projects: string; contact: string };
   about: { eyebrow: string; title: string; paragraphs: string[]; highlights: { title: string; text: string }[] };
   experience: { eyebrow: string; title: string; },
   skills: { eyebrow: string; title: string };
@@ -19,9 +19,13 @@ export const translations: Record<Language, TranslationSet> = {
     },
     hero: {
       name: 'Amal Ghazwani',
-      tagline: 'Data analyst turning complex data into clear insights and actionable decisions.',
-      projects: 'View Projects',
-      contact: 'Get in Touch',
+      professionalTitle: 'Data Analyst | Excel · Power BI',
+      headline: 'I turn data into insights that support decisions',
+      description: 'I build reports and dashboards with Power BI and Excel, from cleaning data to visualizing it and writing recommendations.',
+      processWords: 'Cleaning · Analysis · Visualization and recommendations',
+      education: 'B.Sc. in Management Information Systems, Jazan University',
+      projects: 'View my projects',
+      contact: 'Contact me',
     },
     about: {
       eyebrow: 'About',
@@ -67,9 +71,13 @@ export const translations: Record<Language, TranslationSet> = {
     },
     hero: {
       name: 'أمل غزواني',
-      tagline: 'محللة بيانات أحوّل البيانات المعقدة إلى رؤى واضحة وقرارات قابلة للتنفيذ.',
-      projects: 'استعرض المشاريع',
-      contact: 'تواصل معي',
+      professionalTitle: 'محللة بيانات | Excel · Power BI',
+      headline: 'أحوّل البيانات إلى رؤى تدعم القرار',
+      description: 'أبني تقارير ولوحات معلومات باستخدام Power BI وExcel، من تنظيف البيانات إلى تصويرها وكتابة التوصيات.',
+      processWords: 'تنظيف البيانات | التحليل | التصوير والتوصيات',
+      education: 'بكالوريوس نظم المعلومات الإدارية، جامعة جازان',
+      projects: 'شاهد مشاريعي',
+      contact: 'تواصلي معي',
     },
     about: {
       eyebrow: 'نبذة عني',
