@@ -4685,3 +4685,18 @@ html,body,#root,.site-shell,.page-main,.inner-page,.home-intro {
 [data-theme="dark"] .site-shell button:focus-visible {
   outline-color:#F0B73A!important;
 }
+
+
+/* Dark theme: use a clearer navy background instead of near-black */
+:root,
+[data-theme="dark"] {
+  --bg:#172B3B;
+  --bg-deep:#172B3B;
+}
+html,body,#root,.site-shell,.page-main,.inner-page,.home-intro,
+.section-alt,.hero-page {
+  background:var(--bg)!important;
+}
+.site-nav {
+  background:color-mix(in srgb,var(--bg) 94%,transparent);
+}
