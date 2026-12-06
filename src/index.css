@@ -5035,3 +5035,22 @@ html,body,#root,.site-shell,.page-main,.inner-page,.home-intro,
     padding:16px 18px!important;
   }
 }
+
+
+/* Contact cards: left-aligned content, vertically centered within each card */
+.contact-page-grid > .contact-card-dark {
+  direction:ltr!important;
+  text-align:left!important;
+  align-items:center!important;
+}
+.contact-page-grid > .contact-card-dark > div {
+  align-self:center!important;
+  text-align:left!important;
+}
+.contact-page-grid .contact-cv-options,
+.contact-page-grid .contact-cv-options > small,
+.contact-page-grid .contact-cv-options > strong,
+.contact-page-grid .contact-cv-actions {
+  text-align:left!important;
+  align-items:flex-start!important;
+}
