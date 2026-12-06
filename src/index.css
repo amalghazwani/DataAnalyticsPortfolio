@@ -5605,3 +5605,8 @@ html,body,#root,.site-shell,.page-main,.inner-page,.home-intro,
   display:inline-block;
   white-space:nowrap;
 }
+
+.site-shell .hero-description .bidi-rtl {
+  direction:rtl!important;
+  unicode-bidi:isolate!important;
+}
