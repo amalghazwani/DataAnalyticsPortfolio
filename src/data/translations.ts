@@ -73,7 +73,7 @@ export const translations: Record<Language, TranslationSet> = {
       name: 'أمل غزواني',
       professionalTitle: 'محللة بيانات | Excel · Power BI',
       headline: 'أحوّل البيانات إلى رؤى تدعم القرار',
-      description: 'أستخدم (Excel) و(Power BI) لتنظيف البيانات وتحليلها، ثم تحويل النتائج إلى تصورات ولوحات معلومات واضحة وتوصيات قابلة للتطبيق.',
+      description: 'أستخدم Excel وPower BI لتنظيف البيانات وتحليلها، ثم تحويل النتائج إلى تصورات ولوحات معلومات واضحة وتوصيات قابلة للتطبيق.',
       processWords: 'تنظيف البيانات | التحليل | التصوير والتوصيات',
       education: 'بكالوريوس نظم المعلومات الإدارية، جامعة جازان',
       projects: 'شاهد مشاريعي',
