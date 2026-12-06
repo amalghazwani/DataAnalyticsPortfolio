@@ -5205,3 +5205,81 @@ html,body,#root,.site-shell,.page-main,.inner-page,.home-intro,
   .site-shell .desktop-nav .nav-link,
   .site-shell .nav-actions .nav-cv-link { transition:none; }
 }
+
+
+/* Match CV and language circles to the theme-toggle circle in both themes */
+.site-shell .nav-actions .nav-cv-link,
+.site-shell .nav-actions .language-toggle,
+.site-shell .nav-actions .theme-toggle {
+  width:44px!important;
+  height:44px!important;
+  min-width:44px!important;
+  flex:0 0 44px!important;
+  padding:0!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  border-radius:50%!important;
+  background:var(--panel)!important;
+  border:1px solid var(--line)!important;
+  color:var(--text)!important;
+  box-shadow:none!important;
+  text-decoration:none!important;
+  transform:none;
+}
+.site-shell .nav-actions .nav-cv-link:hover,
+.site-shell .nav-actions .language-toggle:hover,
+.site-shell .nav-actions .theme-toggle:hover,
+.site-shell .nav-actions .nav-cv-link:focus-visible,
+.site-shell .nav-actions .language-toggle:focus-visible,
+.site-shell .nav-actions .theme-toggle:focus-visible {
+  color:var(--text)!important;
+  background:var(--panel-2)!important;
+  border-color:var(--line-strong)!important;
+  outline:none!important;
+  box-shadow:0 0 0 2px var(--accent-soft)!important;
+}
+@media (max-width:640px) {
+  .site-shell .nav-actions .nav-cv-link,
+  .site-shell .nav-actions .language-toggle,
+  .site-shell .nav-actions .theme-toggle {
+    width:38px!important;height:38px!important;min-width:38px!important;flex-basis:38px!important;
+  }
+}
+
+/* The CV entry inside the dropdown follows exactly the same readable menu states */
+.site-shell .mobile-panel .mobile-link,
+.site-shell .mobile-panel .mobile-cv-link {
+  display:block!important;
+  width:100%!important;
+  box-sizing:border-box!important;
+  padding:13px 14px!important;
+  border:1px solid transparent!important;
+  border-radius:9px!important;
+  text-align:start!important;
+  font-weight:600!important;
+  color:var(--text)!important;
+  background:transparent!important;
+  text-decoration:none!important;
+  box-shadow:none!important;
+}
+.site-shell .mobile-panel .mobile-link:hover,
+.site-shell .mobile-panel .mobile-link:focus-visible,
+.site-shell .mobile-panel .mobile-link.active,
+.site-shell .mobile-panel .mobile-cv-link:hover,
+.site-shell .mobile-panel .mobile-cv-link:focus-visible {
+  color:#FFFFFF!important;
+  background:#172B3B!important;
+  border-color:#172B3B!important;
+  outline:none!important;
+  box-shadow:none!important;
+}
+[data-theme="dark"] .site-shell .mobile-panel .mobile-link:hover,
+[data-theme="dark"] .site-shell .mobile-panel .mobile-link:focus-visible,
+[data-theme="dark"] .site-shell .mobile-panel .mobile-link.active,
+[data-theme="dark"] .site-shell .mobile-panel .mobile-cv-link:hover,
+[data-theme="dark"] .site-shell .mobile-panel .mobile-cv-link:focus-visible {
+  background:#294657!important;
+  border-color:#294657!important;
+  color:#FFFFFF!important;
+}
