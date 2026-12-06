@@ -5009,3 +5009,29 @@ html,body,#root,.site-shell,.page-main,.inner-page,.home-intro,
 @media (prefers-reduced-motion:reduce) {
   .site-shell .nav-link.active { animation:none; }
 }
+
+
+/* Center contact card content vertically and make the cards more compact */
+.contact-page-grid > .contact-card-dark {
+  min-height:154px!important;
+  height:auto!important;
+  padding:18px 20px!important;
+  align-items:center!important;
+}
+.contact-page-grid > .contact-card-dark > div {
+  align-self:center!important;
+}
+.contact-cv-options {
+  justify-content:center;
+}
+.contact-cv-options > small,
+.contact-cv-options > strong,
+.contact-cv-actions {
+  text-align:start;
+}
+@media (max-width:640px) {
+  .contact-page-grid > .contact-card-dark {
+    min-height:118px!important;
+    padding:16px 18px!important;
+  }
+}
