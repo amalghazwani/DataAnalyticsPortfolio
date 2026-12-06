@@ -406,32 +406,15 @@ export default function App() {
                   <button className="btn btn-primary" onClick={() => scrollTo('projects')}>{t.hero.projects}<ArrowUpRight size={16}/></button>
                   <button className="btn btn-outline" onClick={() => scrollTo('contact')}>{t.hero.contact}</button>
                 </div>
-                <div className="hero-cv-link">
-                  <a href={`${import.meta.env.BASE_URL}cv/Amal_Ghazwani_CV_EN.pdf`} download="Amal-Ghazwani-CV-English.pdf"><FileText size={15}/>{arabic ? 'تحميل السيرة الذاتية' : 'Download CV'}</a>
-                  {arabic && <a className="hero-cv-secondary" href={`${import.meta.env.BASE_URL}cv/Amal_Ghazwani_CV_AR.pdf`} download="Amal-Ghazwani-CV-Arabic.pdf">النسخة العربية</a>}
-                </div>
                 <div className="hero-specialties" aria-label={arabic ? 'المهارات والأدوات' : 'Tools and skills'}>
                   <span><FileSpreadsheet size={17}/>Excel</span>
                   <i />
                   <span><BarChart3 size={17}/>Power BI</span>
                   <i />
                   <span><PieChart size={17}/>{arabic ? 'تصوير البيانات' : 'Data Visualization'}</span>
+                  <i />
+                  <a className="hero-cv-tool" href={`${import.meta.env.BASE_URL}cv/${arabic ? 'Amal_Ghazwani_CV_AR.pdf' : 'Amal_Ghazwani_CV_EN.pdf'}`} download={arabic ? 'Amal-Ghazwani-CV-Arabic.pdf' : 'Amal-Ghazwani-CV-English.pdf'}><FileText size={17}/>{arabic ? 'تحميل السيرة الذاتية' : 'Download CV'}</a>
                 </div>
-              </div>
-              <div className="hero-art" aria-hidden="true">
-                <div className="hero-art-halo" />
-                <div className="hero-orbit hero-orbit-one"><b /><b /></div>
-                <div className="hero-orbit hero-orbit-two"><b /></div>
-                <div className="hero-orbit hero-orbit-three"><b /></div>
-                <div className="hero-glass-card hero-chart-card">
-                  <div className="hero-chart-top"><span /><span /><span /></div>
-                  <div className="hero-bars"><i /><i /><i /><i /><i /></div>
-                  <svg className="hero-chart-line" viewBox="0 0 260 90" fill="none"><path d="M8 72 L65 44 L111 56 L166 18 L248 30" stroke="url(#heroLine)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/><defs><linearGradient id="heroLine"><stop stopColor="#A78BFA"/><stop offset="1" stopColor="#32D6D0"/></linearGradient></defs><circle cx="8" cy="72" r="5" fill="#A78BFA"/><circle cx="65" cy="44" r="5" fill="#8D9DFB"/><circle cx="111" cy="56" r="5" fill="#7FC8E8"/><circle cx="166" cy="18" r="5" fill="#32D6D0"/><circle cx="248" cy="30" r="5" fill="#32D6D0"/></svg>
-                </div>
-                <div className="hero-glass-card hero-donut-card"><div className="hero-donut" /><span /><span /></div>
-                <div className="hero-glass-card hero-mini-card"><i /><i /><i /><i /></div>
-                <span className="hero-spark spark-a" /><span className="hero-spark spark-b" /><span className="hero-spark spark-c" /><span className="hero-spark spark-d" />
-                <div className="hero-art-floor" />
               </div>
             </div>
           </div>
