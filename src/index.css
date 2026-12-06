@@ -5390,3 +5390,46 @@ html,body,#root,.site-shell,.page-main,.inner-page,.home-intro,
   border-color:#124A56!important;
   box-shadow:0 7px 18px rgba(18,74,86,.18)!important;
 }
+
+
+/* Unified turquoise header accents and identical hover glow across navigation controls */
+.site-shell .brand-mark {
+  color:#4FC0CF!important;
+}
+.site-shell .nav-actions .nav-cv-link,
+.site-shell .nav-actions .theme-toggle,
+.site-shell .nav-actions .language-toggle,
+.site-shell .nav-actions .mobile-menu {
+  color:#4FC0CF!important;
+  transition:color .22s ease,background-color .22s ease,border-color .22s ease,box-shadow .22s ease,transform .22s ease;
+}
+.site-shell .nav-actions .nav-cv-link:hover,
+.site-shell .nav-actions .theme-toggle:hover,
+.site-shell .nav-actions .language-toggle:hover,
+.site-shell .nav-actions .mobile-menu:hover,
+.site-shell .nav-actions .nav-cv-link:focus-visible,
+.site-shell .nav-actions .theme-toggle:focus-visible,
+.site-shell .nav-actions .language-toggle:focus-visible,
+.site-shell .nav-actions .mobile-menu:focus-visible {
+  color:#4FC0CF!important;
+  background:rgba(79,192,207,.12)!important;
+  border-color:#4FC0CF!important;
+  outline:none!important;
+  box-shadow:0 0 0 2px rgba(79,192,207,.12),0 0 16px rgba(79,192,207,.20)!important;
+}
+.site-shell .desktop-nav .nav-link:hover,
+.site-shell .desktop-nav .nav-link:focus-visible,
+.site-shell .desktop-nav .nav-link.active,
+.site-shell .desktop-nav .nav-link.active:hover {
+  color:#4FC0CF!important;
+  background:rgba(79,192,207,.12)!important;
+  border:1px solid #4FC0CF!important;
+  outline:none!important;
+  box-shadow:0 0 0 2px rgba(79,192,207,.12),0 0 16px rgba(79,192,207,.20)!important;
+}
+@media (prefers-reduced-motion:reduce) {
+  .site-shell .nav-actions .nav-cv-link,
+  .site-shell .nav-actions .theme-toggle,
+  .site-shell .nav-actions .language-toggle,
+  .site-shell .nav-actions .mobile-menu { transition:none; }
+}
