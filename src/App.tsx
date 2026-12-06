@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowUpRight, Award, BarChart3, Database, FileSpreadsheet, FileText, Github, Linkedin, Mail, Menu, Moon, PieChart, Search, Sparkle, Sun, WandSparkles, X } from 'lucide-react';
+import { ArrowUpRight, Award, BarChart3, Database, FileSpreadsheet, FileText, Linkedin, Mail, Menu, Moon, PieChart, Search, Sparkle, Sun, WandSparkles, X } from 'lucide-react';
 import { profile, skills, projects, type Project } from './data/content';
 import { translations, type Language } from './data/translations';
 
@@ -534,12 +534,20 @@ export default function App() {
           <div className="page-container">
             <SectionTitle arabic={arabic} eyebrow={t.contact.eyebrow} title={t.contact.title} description={t.contact.description}/>
             <div className="contact-page-grid">
-              {[[Mail,t.contact.email,profile.email,'mailto:'+profile.email],[Linkedin,t.contact.linkedin,'amal-ghazwani',profile.linkedin],[Github,t.contact.github,'amalghazwani',profile.github]].map(([Icon,label,value,href]:any)=>
+              {[[Mail,t.contact.email,profile.email,'mailto:'+profile.email],[Linkedin,t.contact.linkedin,'amal-ghazwani',profile.linkedin]].map(([Icon,label,value,href]:any)=>
                 <a className="contact-card-dark" key={String(label)} href={String(href)} target={String(href).startsWith('mailto:')?undefined:'_blank'} rel={String(href).startsWith('mailto:')?undefined:'noreferrer'}>
                   <span className="contact-icon"><Icon size={19}/></span><div><small>{String(label)}</small><strong>{String(value)}</strong></div><ArrowUpRight size={16}/>
                 </a>
               )}
-            </div>
+      
+            <div className="contact-page-grid mt-3">
+              <a className="contact-card-dark" href={`${import.meta.env.BASE_URL}cv/Amal_Ghazwani_CV_EN.pdf`} download="Amal-Ghazwani-CV-English.pdf">
+                <span className="contact-icon"><FileText size={19}/></span><div><small>{arabic ? 'السيرة الذاتية' : 'Curriculum Vitae'}</small><strong>{arabic ? 'تحميل السيرة الذاتية – الإنجليزية' : 'Download CV – English'}</strong></div><ArrowUpRight size={16}/>
+              </a>
+              <a className="contact-card-dark" href={`${import.meta.env.BASE_URL}cv/Amal_Ghazwani_CV_AR.pdf`} download="Amal-Ghazwani-CV-Arabic.pdf">
+                <span className="contact-icon"><FileText size={19}/></span><div><small>{arabic ? 'السيرة الذاتية' : 'Curriculum Vitae'}</small><strong>{arabic ? 'تحميل السيرة الذاتية – العربية' : 'Download CV – Arabic'}</strong></div><ArrowUpRight size={16}/>
+              </a>
+            </div>      </div>
           </div>
         </section>
       </main>
@@ -616,7 +624,6 @@ export default function App() {
           <div className="footer-socials" aria-label={arabic ? 'روابط التواصل' : 'Social links'}>
             <a href={'mailto:' + profile.email} aria-label="Email"><Mail size={19}/></a>
             <a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={19}/></a>
-            <a href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={19}/></a>
           </div>
           <button className="footer-menu-toggle" type="button" aria-label={arabic ? 'فتح روابط التنقل' : 'Open navigation links'} aria-expanded={footerMenuOpen} onClick={() => setFooterMenuOpen(open => !open)}>
             {footerMenuOpen ? <X size={20}/> : <Menu size={20}/>}
