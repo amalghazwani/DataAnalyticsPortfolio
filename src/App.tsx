@@ -529,15 +529,13 @@ export default function App() {
               <a className="contact-card-dark" href={profile.linkedin} target="_blank" rel="noreferrer">
                 <span className="contact-icon"><Linkedin size={19}/></span><div><small>{t.contact.linkedin}</small><strong>amal-ghazwani</strong></div><ArrowUpRight size={16}/>
               </a>
-              <div className="contact-card-dark contact-cv-card">
+              <a className="contact-card-dark contact-cv-card" href={`${import.meta.env.BASE_URL}cv/${arabic ? 'Amal_Ghazwani_CV_AR.pdf' : 'Amal_Ghazwani_CV_EN.pdf'}`} target="_blank" rel="noreferrer">
                 <span className="contact-icon"><FileText size={19}/></span>
-                <div className="contact-cv-options">
+                <div>
                   <small>{arabic ? 'السيرة الذاتية' : 'Curriculum Vitae'}</small>
-                  <div className="contact-cv-actions">
-                    <a href={`${import.meta.env.BASE_URL}cv/${arabic ? 'Amal_Ghazwani_CV_AR.pdf' : 'Amal_Ghazwani_CV_EN.pdf'}`} target="_blank" rel="noreferrer">{arabic ? 'عرض السيرة الذاتية' : 'View CV'}</a>
-                  </div>
+                  <strong>{arabic ? 'عرض السيرة الذاتية' : 'View CV'}</strong>
                 </div><ArrowUpRight size={16}/>
-              </div>
+              </a>
             </div>
           </div>
         </section>
