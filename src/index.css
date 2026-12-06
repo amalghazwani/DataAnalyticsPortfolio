@@ -5444,3 +5444,54 @@ html,body,#root,.site-shell,.page-main,.inner-page,.home-intro,
   left:auto!important;
   right:0!important;
 }
+
+
+/* Light theme header controls: deep teal on clean white, without turquoise glow */
+[data-theme="light"] .site-shell .nav-actions .nav-cv-link,
+[data-theme="light"] .site-shell .nav-actions .theme-toggle,
+[data-theme="light"] .site-shell .nav-actions .language-toggle,
+[data-theme="light"] .site-shell .nav-actions .mobile-menu {
+  color:#185B68!important;
+  background:#FFFFFF!important;
+  border-color:#D5E0E6!important;
+  box-shadow:none!important;
+}
+[data-theme="light"] .site-shell .nav-actions .nav-cv-link:hover,
+[data-theme="light"] .site-shell .nav-actions .theme-toggle:hover,
+[data-theme="light"] .site-shell .nav-actions .language-toggle:hover,
+[data-theme="light"] .site-shell .nav-actions .mobile-menu:hover,
+[data-theme="light"] .site-shell .nav-actions .nav-cv-link:focus-visible,
+[data-theme="light"] .site-shell .nav-actions .theme-toggle:focus-visible,
+[data-theme="light"] .site-shell .nav-actions .language-toggle:focus-visible,
+[data-theme="light"] .site-shell .nav-actions .mobile-menu:focus-visible {
+  color:#124A56!important;
+  background:#F2F6F8!important;
+  border-color:#185B68!important;
+  box-shadow:0 0 0 2px rgba(24,91,104,.08)!important;
+}
+
+/* Contact Me stays transparent; its label and outline match View My Project */
+#home .hero-buttons .btn-outline,
+#home .hero-buttons .btn-outline:hover,
+#home .hero-buttons .btn-outline:focus-visible {
+  background:transparent!important;
+  box-shadow:none!important;
+}
+[data-theme="dark"] #home .hero-buttons .btn-outline,
+[data-theme="dark"] #home .hero-buttons .btn-outline:hover,
+[data-theme="dark"] #home .hero-buttons .btn-outline:focus-visible {
+  color:var(--accent)!important;
+  border-color:var(--accent)!important;
+}
+[data-theme="dark"] #home .hero-buttons .btn-outline:hover {
+  background:rgba(79,192,207,.08)!important;
+}
+[data-theme="light"] #home .hero-buttons .btn-outline,
+[data-theme="light"] #home .hero-buttons .btn-outline:hover,
+[data-theme="light"] #home .hero-buttons .btn-outline:focus-visible {
+  color:#185B68!important;
+  border-color:#185B68!important;
+}
+[data-theme="light"] #home .hero-buttons .btn-outline:hover {
+  background:rgba(24,91,104,.06)!important;
+}
