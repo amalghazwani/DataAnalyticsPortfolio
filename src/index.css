@@ -4441,3 +4441,70 @@ body {
 @media (prefers-reduced-motion:reduce) {
   .nav-cv-link,.language-toggle,.theme-toggle { transition:none; }
 }
+
+
+/* Unified vivid turquoise accent for the hero and project actions */
+:root {
+  --accent:#32D6D0;
+  --accent-soft:rgba(50,214,208,.13);
+}
+[data-theme="dark"] {
+  --accent:#32D6D0;
+  --accent-soft:rgba(50,214,208,.13);
+}
+[data-theme="light"] {
+  --accent:#168C91;
+  --accent-soft:rgba(22,140,145,.10);
+}
+[data-theme="dark"] .hero-professional-title,
+[data-theme="light"] .hero-professional-title {
+  color:var(--accent)!important;
+}
+#home .hero-kicker-icon {
+  color:#32D6D0!important;
+  filter:drop-shadow(0 0 5px rgba(50,214,208,.42))!important;
+}
+@keyframes hero-kicker-twinkle {
+  0%,100% { opacity:.62;transform:scale(.88) rotate(-10deg);filter:drop-shadow(0 0 2px rgba(50,214,208,.28)); }
+  45% { opacity:1;transform:scale(1.28) rotate(10deg);filter:drop-shadow(0 0 8px rgba(50,214,208,.95)) drop-shadow(0 0 17px rgba(50,214,208,.55)); }
+  68% { opacity:.82;transform:scale(1.04) rotate(0);filter:drop-shadow(0 0 4px rgba(50,214,208,.48)); }
+}
+[data-theme="dark"] .hero-buttons .btn-primary,
+[data-theme="dark"] .project-view-btn,
+[data-theme="dark"] .project-view-btn:hover,
+[data-theme="dark"] .project-view-btn:focus-visible,
+[data-theme="dark"] .project-view-btn:active {
+  color:#082126!important;
+  background:#32D6D0!important;
+  border-color:#32D6D0!important;
+  box-shadow:0 8px 24px rgba(50,214,208,.20)!important;
+}
+[data-theme="dark"] .hero-buttons .btn-primary:hover,
+[data-theme="dark"] .project-view-btn:hover {
+  background:#54E5DE!important;
+  border-color:#54E5DE!important;
+  box-shadow:0 12px 30px rgba(50,214,208,.30)!important;
+}
+[data-theme="light"] .hero-buttons .btn-primary,
+[data-theme="light"] .project-view-btn,
+[data-theme="light"] .project-view-btn:hover,
+[data-theme="light"] .project-view-btn:focus-visible,
+[data-theme="light"] .project-view-btn:active {
+  color:#FFFFFF!important;
+  background:#168C91!important;
+  border-color:#168C91!important;
+  box-shadow:0 8px 22px rgba(22,140,145,.18)!important;
+}
+[data-theme="light"] .hero-buttons .btn-primary:hover,
+[data-theme="light"] .project-view-btn:hover {
+  background:#11777D!important;
+  border-color:#11777D!important;
+}
+[data-theme="dark"] .hero-buttons .btn-outline {
+  color:#32D6D0!important;
+  border-color:#32D6D0!important;
+}
+[data-theme="light"] .hero-buttons .btn-outline {
+  color:#168C91!important;
+  border-color:#168C91!important;
+}
