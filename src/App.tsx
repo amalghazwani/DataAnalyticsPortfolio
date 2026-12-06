@@ -407,9 +407,7 @@ export default function App() {
                   <button className="btn btn-outline" onClick={() => scrollTo('contact')}>{t.hero.contact}</button>
                 </div>
                 <div className="hero-cv-link">
-                  <a href={`${import.meta.env.BASE_URL}cv/Amal_Ghazwani_CV_EN.pdf`} download="Amal-Ghazwani-CV-English.pdf"><FileText size={15}/>{arabic ? 'تحميل السيرة الذاتية' : 'Download CV'}</a>
-                  <span>·</span>
-                  <a href={`${import.meta.env.BASE_URL}cv/Amal_Ghazwani_CV_AR.pdf`} download="Amal-Ghazwani-CV-Arabic.pdf">{arabic ? 'English' : 'عربي'}</a>
+                  <a href={`${import.meta.env.BASE_URL}cv/${arabic ? 'Amal_Ghazwani_CV_AR.pdf' : 'Amal_Ghazwani_CV_EN.pdf'}`} download={arabic ? 'Amal-Ghazwani-CV-Arabic.pdf' : 'Amal-Ghazwani-CV-English.pdf'}><FileText size={15}/>{arabic ? 'تحميل السيرة الذاتية' : 'Download CV'}</a>
                 </div>
                 <div className="hero-specialties" aria-label={arabic ? 'المهارات والأدوات' : 'Tools and skills'}>
                   <span><FileSpreadsheet size={17}/>Excel</span>
@@ -545,13 +543,12 @@ export default function App() {
               <a className="contact-card-dark" href={profile.linkedin} target="_blank" rel="noreferrer">
                 <span className="contact-icon"><Linkedin size={19}/></span><div><small>{t.contact.linkedin}</small><strong>amal-ghazwani</strong></div><ArrowUpRight size={16}/>
               </a>
-              <div className="contact-card-dark contact-cv-card">
+              <a className="contact-card-dark contact-cv-card" href={`${import.meta.env.BASE_URL}cv/${arabic ? 'Amal_Ghazwani_CV_AR.pdf' : 'Amal_Ghazwani_CV_EN.pdf'}`} download={arabic ? 'Amal-Ghazwani-CV-Arabic.pdf' : 'Amal-Ghazwani-CV-English.pdf'}>
                 <span className="contact-icon"><FileText size={19}/></span>
                 <div><small>{arabic ? 'السيرة الذاتية' : 'Curriculum Vitae'}</small>
-                  <strong><a href={`${import.meta.env.BASE_URL}cv/Amal_Ghazwani_CV_EN.pdf`} download="Amal-Ghazwani-CV-English.pdf">{arabic ? 'تحميل النسخة الإنجليزية' : 'Download CV – English'}</a></strong>
-                  <a className="contact-cv-ar" href={`${import.meta.env.BASE_URL}cv/Amal_Ghazwani_CV_AR.pdf`} download="Amal-Ghazwani-CV-Arabic.pdf">{arabic ? 'تحميل النسخة العربية' : 'تحميل السيرة الذاتية بالعربية'}</a>
+                  <strong>{arabic ? 'تحميل السيرة الذاتية' : 'Download CV'}</strong>
                 </div><ArrowUpRight size={16}/>
-              </div>
+              </a>
             </div>      </div>
                   </section>
                 </div>
