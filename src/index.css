@@ -5433,3 +5433,14 @@ html,body,#root,.site-shell,.page-main,.inner-page,.home-intro,
   .site-shell .nav-actions .language-toggle,
   .site-shell .nav-actions .mobile-menu { transition:none; }
 }
+
+
+/* Keep the mobile navigation dropdown aligned with the menu button in both languages */
+[dir="rtl"] .site-shell .mobile-panel {
+  left:0!important;
+  right:auto!important;
+}
+[dir="ltr"] .site-shell .mobile-panel {
+  left:auto!important;
+  right:0!important;
+}
