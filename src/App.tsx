@@ -531,11 +531,11 @@ export default function App() {
               <div className="contact-card-dark contact-cv-card">
                 <span className="contact-icon"><FileText size={19}/></span>
                 <div className="contact-cv-options">
-                  <small>{arabic ? 'CV (السيرة الذاتية)' : 'CV (Curriculum Vitae)'}</small>
-                  <strong>{arabic ? 'السيرة الذاتية باللغة العربية' : 'English CV'}</strong>
+                  <small>CV</small>
+                  <strong>{arabic ? 'السيرة الذاتية باللغة الإنجليزية' : 'English CV'}</strong>
                   <div className="contact-cv-actions">
-                    <a href={`${import.meta.env.BASE_URL}cv/${arabic ? 'Amal_Ghazwani_CV_AR.pdf' : 'Amal_Ghazwani_CV_EN.pdf'}`} target="_blank" rel="noreferrer">{arabic ? 'عرض' : 'View'}</a>
-                    <a href={`${import.meta.env.BASE_URL}cv/${arabic ? 'Amal_Ghazwani_CV_AR.pdf' : 'Amal_Ghazwani_CV_EN.pdf'}`} download={arabic ? 'Amal-Ghazwani-CV-Arabic.pdf' : 'Amal-Ghazwani-CV-English.pdf'}>{arabic ? 'تحميل' : 'Download'}</a>
+                    <a href={`${import.meta.env.BASE_URL}cv/Amal_Ghazwani_CV_EN.pdf`} target="_blank" rel="noreferrer">{arabic ? 'عرض' : 'View'}</a>
+                    <a href={`${import.meta.env.BASE_URL}cv/Amal_Ghazwani_CV_EN.pdf`} download="Amal-Ghazwani-CV-English.pdf">{arabic ? 'تحميل' : 'Download'}</a>
                   </div>
                 </div><ArrowUpRight size={16}/>
               </div>
