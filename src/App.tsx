@@ -432,8 +432,6 @@ export default function App() {
           </div>
         </section>
 
-        <div className="about-certifications-divider" aria-hidden="true" />
-
         <section id="certifications" className="landing-section inner-page certifications-section section-alt">
           <div className="page-container">
             <SectionTitle
