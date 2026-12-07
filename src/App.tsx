@@ -462,7 +462,7 @@ export default function App() {
                   <span className="certification-card-top">
                     <span className="certification-index">{String(index + 1).padStart(2, '0')}</span>
                     <span className="certification-type">{arabic ? certificate.typeAr : certificate.type}</span>
-                    <span className="certification-open"><ArrowUpRight size={17}/></span>
+                    <span className="certification-open"><ArrowDown size={17}/></span>
                   </span>
                   <span className="certification-icon"><FileText size={23}/></span>
                   <span className="certification-copy">
@@ -513,7 +513,7 @@ export default function App() {
                 <p className="project-card-summary">{cardSummary}</p>
                 <p className="project-hint">{arabic ? "للاطلاع على صورة لوحة المعلومات والتفاصيل كاملة، اختاري عرض المشروع." : "Open View Project to see the full dashboard image and details."}</p>
                 <div className="stats-grid">{project.stats?.slice(0,3).map(stat=><div className="stat" key={stat.label}><small>{stat.label}</small><strong>{stat.value}</strong></div>)}</div>
-                <button className="project-view-btn" onClick={() => setSelectedProject(project)}>{arabic ? "عرض المشروع" : "View Project"}<ArrowUpRight size={16}/></button>
+                <button className="project-view-btn" onClick={() => setSelectedProject(project)}>{arabic ? "عرض المشروع" : "View Project"}<ArrowDown size={16}/></button>
               </div>
             </article>; })}</div>
           </div>
@@ -628,7 +628,7 @@ export default function App() {
           </nav>
         )}
         <button className="footer-top" onClick={() => scrollTo('home')} aria-label={arabic ? 'العودة إلى الأعلى' : 'Back to top'}>
-          <span className="footer-top-link">{arabic ? 'العودة للأعلى' : 'Back to top'}<ArrowUpRight size={15}/></span>
+          <span className="footer-top-link">{arabic ? 'العودة للأعلى' : 'Back to top'}<ArrowDown size={15}/></span>
         </button>
         <p className="footer-rights">© {new Date().getFullYear()} {t.footer.copyright}</p>
       </footer>
