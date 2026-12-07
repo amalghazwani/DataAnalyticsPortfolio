@@ -6363,3 +6363,22 @@ html body .site-shell[data-theme="dark"].rtl #home .hero-copy > h1.hero-name-gra
   transform:none!important;
 }
 
+/* Dark RTL hero: the section itself must not crop Arabic descenders */
+html body .site-shell[data-theme="dark"].rtl #home.hero-page {
+  overflow:visible!important;
+}
+html body .site-shell[data-theme="dark"].rtl #home.hero-page .hero-layout,
+html body .site-shell[data-theme="dark"].rtl #home.hero-page .hero-content,
+html body .site-shell[data-theme="dark"].rtl #home.hero-page .hero-copy,
+html body .site-shell[data-theme="dark"].rtl #home.hero-page .hero-name-gradient {
+  overflow:visible!important;
+  clip-path:none!important;
+  -webkit-clip-path:none!important;
+}
+html body .site-shell[data-theme="dark"].rtl #home.hero-page .hero-name-gradient {
+  line-height:1.9!important;
+  padding-bottom:.75em!important;
+  margin-bottom:0!important;
+  min-height:1.9em!important;
+}
+
