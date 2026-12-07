@@ -6013,3 +6013,29 @@ html,body,#root { background:var(--bg)!important; color:var(--text); }
     padding-bottom:.2em!important;
   }
 }
+
+
+/* Match the desktop Arabic greeting order on mobile: text first, sparkle after it */
+@media (max-width:900px) {
+  .site-shell.rtl #home .hero-kicker {
+    display:flex!important;
+    flex-direction:row-reverse!important;
+    align-items:center!important;
+    justify-content:center!important;
+    gap:9px!important;
+    direction:rtl!important;
+    text-align:center!important;
+  }
+  .site-shell.rtl #home .hero-kicker > span {
+    display:inline!important;
+    width:auto!important;
+    flex:0 0 auto!important;
+    text-align:inherit!important;
+  }
+  .site-shell.rtl #home .hero-kicker-icon {
+    position:static!important;
+    inset:auto!important;
+    flex:0 0 auto!important;
+    margin:0!important;
+  }
+}
