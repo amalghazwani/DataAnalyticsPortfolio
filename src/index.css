@@ -5880,3 +5880,18 @@ html,body,#root { background:var(--bg)!important; color:var(--text); }
 .site-shell .certification-card:focus-visible {
   box-shadow:0 16px 36px rgba(23,43,56,.10)!important;
 }
+
+
+/* Back to Top stays transparent in light mode too */
+[data-theme="light"] .site-shell .footer-top-link,
+[data-theme="light"] .site-shell .footer-top-link:hover,
+[data-theme="light"] .site-shell .footer-top:hover .footer-top-link {
+  color:#286d7c!important;
+  background:transparent!important;
+  border-color:transparent!important;
+  box-shadow:none!important;
+}
+[data-theme="light"] .site-shell .footer-top-link svg {
+  color:#286d7c!important;
+  stroke:#286d7c!important;
+}
