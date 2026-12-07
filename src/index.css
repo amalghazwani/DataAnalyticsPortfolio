@@ -6178,3 +6178,136 @@ html,body,#root { background:var(--bg)!important; color:var(--text); }
 }
 .site-shell #home .hero-page { background:#16212C!important; }
 [data-theme="light"] .site-shell #home .hero-page { background:#16212C!important; }
+
+/* Mobile-first responsive Bio header and hero sizing */
+@media (max-width:767px) {
+  .site-shell .nav-inner {
+    width:calc(100% - 32px)!important;
+    min-height:64px!important;
+  }
+  .site-shell .nav-actions { gap:8px!important; }
+  .site-shell .nav-actions > .mobile-menu,
+  .site-shell .nav-actions > .language-toggle,
+  .site-shell .nav-actions > .theme-toggle,
+  .site-shell .nav-actions > .nav-cv-link {
+    width:38px!important;
+    min-width:38px!important;
+    max-width:38px!important;
+    height:38px!important;
+    min-height:38px!important;
+    flex-basis:38px!important;
+  }
+  .site-shell .nav-actions > .mobile-menu svg,
+  .site-shell .nav-actions > .theme-toggle svg {
+    width:18px!important;
+    height:18px!important;
+  }
+  .site-shell .nav-actions > .nav-cv-link { display:none!important; }
+  .site-shell .brand-mark {
+    width:38px!important;
+    height:38px!important;
+    flex-basis:38px!important;
+  }
+  .site-shell .page-main { padding-top:64px!important; }
+  .site-shell #home .hero-content {
+    width:100%!important;
+    max-width:100%!important;
+    padding-inline:16px!important;
+  }
+  .site-shell #home .hero-buttons {
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:stretch!important;
+    width:100%!important;
+    gap:10px!important;
+  }
+  .site-shell #home .hero-buttons .btn {
+    width:100%!important;
+    min-width:0!important;
+    max-width:none!important;
+  }
+}
+
+@media (min-width:768px) and (max-width:1023px) {
+  .site-shell .nav-inner {
+    width:calc(100% - 48px)!important;
+    min-height:72px!important;
+  }
+  .site-shell .nav-actions { gap:10px!important; }
+  .site-shell .nav-actions > .mobile-menu,
+  .site-shell .nav-actions > .language-toggle,
+  .site-shell .nav-actions > .theme-toggle,
+  .site-shell .nav-actions > .nav-cv-link {
+    width:42px!important;
+    min-width:42px!important;
+    max-width:42px!important;
+    height:42px!important;
+    min-height:42px!important;
+    flex-basis:42px!important;
+  }
+  .site-shell .nav-actions > .mobile-menu svg,
+  .site-shell .nav-actions > .theme-toggle svg {
+    width:20px!important;
+    height:20px!important;
+  }
+  .site-shell .brand-mark {
+    width:42px!important;
+    height:42px!important;
+    flex-basis:42px!important;
+  }
+  .site-shell .page-main { padding-top:72px!important; }
+  .site-shell #home .hero-content {
+    max-width:640px!important;
+    padding-inline:24px!important;
+  }
+  .site-shell #home .hero-buttons {
+    flex-direction:row!important;
+    justify-content:center!important;
+    gap:10px!important;
+  }
+  .site-shell #home .hero-buttons .btn {
+    width:auto!important;
+    min-width:170px!important;
+  }
+}
+
+@media (min-width:1024px) {
+  .site-shell .nav-inner {
+    width:calc(100% - 96px)!important;
+    min-height:80px!important;
+  }
+  .site-shell .nav-actions { gap:12px!important; }
+  .site-shell .nav-actions > .mobile-menu,
+  .site-shell .nav-actions > .language-toggle,
+  .site-shell .nav-actions > .theme-toggle,
+  .site-shell .nav-actions > .nav-cv-link {
+    width:44px!important;
+    min-width:44px!important;
+    max-width:44px!important;
+    height:44px!important;
+    min-height:44px!important;
+    flex-basis:44px!important;
+  }
+  .site-shell .nav-actions > .mobile-menu svg,
+  .site-shell .nav-actions > .theme-toggle svg {
+    width:20px!important;
+    height:20px!important;
+  }
+  .site-shell .brand-mark {
+    width:44px!important;
+    height:44px!important;
+    flex-basis:44px!important;
+  }
+  .site-shell .page-main { padding-top:80px!important; }
+  .site-shell #home .hero-content { max-width:760px!important; }
+  .site-shell #home .hero-buttons {
+    flex-direction:row!important;
+    justify-content:center!important;
+    gap:12px!important;
+  }
+  .site-shell #home .hero-buttons .btn {
+    width:auto!important;
+    min-width:190px!important;
+  }
+}
+
