@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap");
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -631,28 +631,28 @@ html { scroll-behavior:smooth; scroll-padding-top:74px; }
 [data-theme="light"] .skill-icon-tile {
   color:#ffffff !important;background:linear-gradient(145deg,#347f91,#225c70);
 }
-.rtl,.rtl * { font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif; }
+.rtl,.rtl * { font-family:"IBM Plex Sans Arabic","Inter",sans-serif; }
 .rtl .hero-copy h1 {
-  font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;
+  font-family:"IBM Plex Sans Arabic","Inter",sans-serif;
   font-size:clamp(52px,6vw,84px);font-weight:750;line-height:1.25;
   letter-spacing:0;white-space:normal;
 }
 .rtl .page-title h1 {
-  font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;
+  font-family:"IBM Plex Sans Arabic","Inter",sans-serif;
   font-size:clamp(34px,4.2vw,54px);font-weight:750;
   line-height:1.45;letter-spacing:0;
 }
 .rtl .page-description,.rtl .hero-tagline {
-  font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;
+  font-family:"IBM Plex Sans Arabic","Inter",sans-serif;
   font-size:clamp(15px,1.35vw,18px);line-height:2;
 }
 .rtl .skill-card-dark h3 {
-  font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;
+  font-family:"IBM Plex Sans Arabic","Inter",sans-serif;
   font-size:19px;font-weight:700;line-height:1.7;letter-spacing:0;
 }
 .rtl .skill-card-dark p { font-size:12px;letter-spacing:0; }
 .rtl .detail-row h3,.rtl .project-info h2 {
-  font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;font-weight:700;line-height:1.55;
+  font-family:"IBM Plex Sans Arabic","Inter",sans-serif;font-weight:700;line-height:1.55;
 }
 .rtl .detail-row p,.rtl .project-info > p:not(.project-number) {
   font-size:14px;line-height:2;
@@ -2784,7 +2784,7 @@ body {
 
 /* Arabic hero name: use a clear Arabic-capable font and reserve room for yaa dots */
 #home .hero-copy.rtl h1 {
-  font-family:Tahoma,"Arial",sans-serif!important;
+  font-family:"IBM Plex Sans Arabic","Inter",sans-serif!important;
   font-weight:700!important;
   line-height:1.5!important;
   padding-bottom:.12em!important;
@@ -2905,7 +2905,7 @@ body {
 
 /* Formal Arabic name typography preview */
 .rtl .hero-copy h1 {
-  font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif!important;
+  font-family:"IBM Plex Sans Arabic","Inter",sans-serif!important;
   font-size:clamp(48px,5.1vw,70px)!important;
   font-weight:600!important;
   line-height:1.5!important;
@@ -2961,7 +2961,7 @@ body {
     font-weight:650!important;
   }
   [data-theme="light"] #home .hero-copy.rtl h1 {
-    font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif!important;
+    font-family:"IBM Plex Sans Arabic","Inter",sans-serif!important;
     font-weight:600!important;
   }
 }
@@ -2977,7 +2977,7 @@ body {
     color:transparent!important;
   }
   [data-theme="light"] #home .hero-copy.rtl h1 {
-    font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif!important;
+    font-family:"IBM Plex Sans Arabic","Inter",sans-serif!important;
     font-size:clamp(39px,9vw,49px)!important;
     font-weight:700!important;
     line-height:1.5!important;
@@ -3003,7 +3003,7 @@ body {
     background-clip:text!important;
     -webkit-text-fill-color:transparent!important;
     color:transparent!important;
-    font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif!important;
+    font-family:"IBM Plex Sans Arabic","Inter",sans-serif!important;
     font-weight:600!important;
   }
 }
@@ -3377,13 +3377,13 @@ body {
     overflow-wrap:normal!important;
   }
   .rtl .skill-card-dark h3 {
-    font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif!important;
+    font-family:"IBM Plex Sans Arabic","Inter",sans-serif!important;
     font-size:clamp(16px,4.3vw,19px)!important;
     line-height:1.7!important;
     font-weight:650!important;
   }
   .rtl .skill-card-dark p {
-    font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif!important;
+    font-family:"IBM Plex Sans Arabic","Inter",sans-serif!important;
     font-size:11px!important;
     line-height:1.7!important;
     white-space:normal!important;
@@ -3419,14 +3419,14 @@ body {
   text-transform:uppercase!important;
 }
 [data-theme="light"] .rtl .skill-card-dark h3 {
-  font-family:"Segoe UI",Tahoma,Arial,sans-serif!important;
+  font-family:"IBM Plex Sans Arabic","Inter",sans-serif!important;
   font-size:19px!important;
   font-weight:700!important;
   line-height:1.7!important;
   letter-spacing:0!important;
 }
 [data-theme="light"] .rtl .skill-card-dark p {
-  font-family:"Segoe UI",Tahoma,Arial,sans-serif!important;
+  font-family:"IBM Plex Sans Arabic","Inter",sans-serif!important;
   font-size:12px!important;
   font-weight:500!important;
   line-height:1.7!important;
@@ -3967,14 +3967,14 @@ body {
 /* Use the exact dark-mode Arabic typeface throughout light mode as well */
 .site-shell[data-theme="light"] .rtl,
 .site-shell[data-theme="light"] .rtl * {
-  font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif!important;
+  font-family:"IBM Plex Sans Arabic","Inter",sans-serif!important;
 }
 .site-shell[data-theme="light"] #home .hero-copy.rtl h1 {
-  font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif!important;
+  font-family:"IBM Plex Sans Arabic","Inter",sans-serif!important;
 }
 .site-shell[data-theme="light"] .rtl .skill-card-dark h3,
 .site-shell[data-theme="light"] .rtl .skill-card-dark p {
-  font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif!important;
+  font-family:"IBM Plex Sans Arabic","Inter",sans-serif!important;
 }
 
 /* Responsive PDF.js certificate viewer: true page-fit and real zoom on mobile */
@@ -4703,7 +4703,7 @@ html,body,#root,.site-shell,.page-main,.inner-page,.home-intro,
    pill-shaped actions, and calm header controls without glow */
 .site-shell .rtl,
 .site-shell .rtl * {
-  font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif!important;
+  font-family:"IBM Plex Sans Arabic","Inter",sans-serif!important;
 }
 #home .hero-description {
   display:block!important;
@@ -5538,7 +5538,7 @@ html,body,#root,.site-shell,.page-main,.inner-page,.home-intro,
 
 /* Keep the Arabic hero name typography identical in light and dark themes */
 .site-shell.rtl #home .hero-name-gradient {
-  font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif!important;
+  font-family:"IBM Plex Sans Arabic","Inter",sans-serif!important;
   font-weight:700!important;
   font-synthesis:none;
   letter-spacing:0!important;
