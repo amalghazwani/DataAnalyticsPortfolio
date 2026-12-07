@@ -5922,3 +5922,9 @@ html,body,#root { background:var(--bg)!important; color:var(--text); }
   border-color:var(--line)!important;
   box-shadow:0 10px 28px rgba(35,65,86,.055)!important;
 }
+
+
+/* Restore the full-width section divider between About and Certifications in both themes */
+.site-shell #certifications {
+  border-top:1px solid var(--line-strong)!important;
+}
