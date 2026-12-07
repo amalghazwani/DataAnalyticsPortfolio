@@ -5832,3 +5832,11 @@ html,body,#root { background:var(--bg)!important; color:var(--text); }
     line-height:1.5!important;
   }
 }
+
+
+/* Back to top remains a text link, not a filled button */
+.site-shell .footer-top-link {
+  background:transparent!important;
+  border-color:transparent!important;
+  box-shadow:none!important;
+}
