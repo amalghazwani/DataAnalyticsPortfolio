@@ -405,7 +405,7 @@ export default function App() {
                 <p className="hero-kicker"><Sparkle className="hero-kicker-icon" size={17} strokeWidth={1.7} /><span>{arabic ? 'مرحباً، أنا' : "Hello, I'm"}</span></p>
                 <h1 className="hero-name-gradient">{arabic ? "أمل غزواني" : "Amal Ghazwani"}</h1>
                 <p className="hero-headline" data-language={language}>{t.hero.headline}</p>
-                <p className="hero-description">{t.hero.description}</p>
+                <p className="hero-description">{arabic ? <>أحوّل البيانات إلى رؤى واضحة تدعم القرار. أبني لوحات معلومات باستخدام <bdi dir="ltr">Excel</bdi> و <bdi dir="ltr">Power BI</bdi> وبيانات واقعية.</> : t.hero.description}</p>
                 <div className="hero-buttons">
                   <button className="btn btn-primary" onClick={() => scrollTo('projects')}>{t.hero.projects}<ArrowDown size={16}/></button>
                   <button className="btn btn-outline" onClick={() => scrollTo('contact')}>{t.hero.contact}</button>
