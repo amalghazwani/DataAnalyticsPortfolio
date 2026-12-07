@@ -6038,7 +6038,7 @@ html,body,#root { background:var(--bg)!important; color:var(--text); }
 }
 
 
-/* Final mobile RTL greeting alignment: place sparkle after the phrase, on its left */
+/* Final mobile RTL greeting alignment: sparkle before the phrase, on its right */
 @media (max-width:900px) {
   html body .site-shell.rtl #home .hero-copy.rtl .hero-kicker {
     position:relative!important;
@@ -6054,8 +6054,8 @@ html,body,#root { background:var(--bg)!important; color:var(--text); }
   }
   html body .site-shell.rtl #home .hero-copy.rtl .hero-kicker-icon {
     position:absolute!important;
-    left:calc(50% - 70px)!important;
-    right:auto!important;
+    right:calc(50% - 70px)!important;
+    left:auto!important;
     top:50%!important;
     bottom:auto!important;
     transform:translateY(-50%)!important;
