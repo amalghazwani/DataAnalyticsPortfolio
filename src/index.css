@@ -6382,3 +6382,18 @@ html body .site-shell[data-theme="dark"].rtl #home.hero-page .hero-name-gradient
   min-height:1.9em!important;
 }
 
+/* Match the proven dark-mode text-fill fix to the actual hero name selector */
+html body .site-shell[data-theme="dark"] #home .hero-copy > h1.hero-name-gradient,
+html body .site-shell[data-theme="dark"].rtl #home .hero-copy > h1.hero-name-gradient {
+  background:none!important;
+  background-image:none!important;
+  background-color:transparent!important;
+  -webkit-background-clip:border-box!important;
+  background-clip:border-box!important;
+  -webkit-text-fill-color:currentColor!important;
+  color:#F1F6F9!important;
+  background-size:100% 100%!important;
+  filter:none!important;
+  opacity:1!important;
+}
+
