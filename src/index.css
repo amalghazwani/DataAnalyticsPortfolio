@@ -6311,3 +6311,23 @@ html,body,#root { background:var(--bg)!important; color:var(--text); }
   }
 }
 
+/* Dark-mode Arabic hero name: avoid background-clipped descender dots on final yaa */
+.site-shell[data-theme="dark"].rtl #home .hero-copy > h1.hero-name-gradient {
+  background:none!important;
+  background-image:none!important;
+  -webkit-background-clip:border-box!important;
+  background-clip:border-box!important;
+  -webkit-text-fill-color:var(--text)!important;
+  color:var(--text)!important;
+  filter:none!important;
+  display:inline-block!important;
+  height:auto!important;
+  min-height:0!important;
+  line-height:1.7!important;
+  padding:0 0 .5em!important;
+  margin-bottom:0!important;
+  overflow:visible!important;
+  clip-path:none!important;
+  transform:none!important;
+}
+
