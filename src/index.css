@@ -5808,3 +5808,16 @@ html,body,#root { background:var(--bg)!important; color:var(--text); }
 [data-theme="light"] .site-shell .inner-page::after {
   background:radial-gradient(ellipse at center,rgba(52,125,139,.10),transparent 72%)!important;
 }
+
+
+/* Keep the English hero role on one line on mobile */
+@media (max-width:640px) {
+  #home .hero-headline[data-language="en"] {
+    width:100%;
+    max-width:100%;
+    white-space:nowrap!important;
+    font-size:clamp(9px,2.8vw,11px)!important;
+    letter-spacing:-.045em;
+    line-height:1.45;
+  }
+}
