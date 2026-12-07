@@ -6062,3 +6062,27 @@ html,body,#root { background:var(--bg)!important; color:var(--text); }
     margin:0!important;
   }
 }
+
+/* Mobile-only Arabic name safety: preserve the two dots under final yaa on iOS.
+   Kept separate from tablet and desktop metrics; identical in light and dark themes. */
+@media screen and (max-width:640px) {
+  html body .site-shell.rtl #home .hero-copy > h1.hero-name-gradient,
+  html body .site-shell[data-theme="light"].rtl #home .hero-copy > h1.hero-name-gradient,
+  html body .site-shell[data-theme="dark"].rtl #home .hero-copy > h1.hero-name-gradient {
+    display:block!important;
+    width:100%!important;
+    height:auto!important;
+    min-height:0!important;
+    line-height:1.72!important;
+    padding-top:0!important;
+    padding-bottom:.46em!important;
+    margin-top:0!important;
+    margin-bottom:14px!important;
+    overflow:visible!important;
+    clip-path:none!important;
+    -webkit-box-decoration-break:clone!important;
+    box-decoration-break:clone!important;
+    vertical-align:baseline!important;
+    transform:none!important;
+  }
+}
