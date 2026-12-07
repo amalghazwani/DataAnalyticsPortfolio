@@ -6036,3 +6036,29 @@ html,body,#root { background:var(--bg)!important; color:var(--text); }
     margin:0!important;
   }
 }
+
+
+/* Final mobile RTL greeting alignment: place sparkle after the phrase, on its left */
+@media (max-width:900px) {
+  html body .site-shell.rtl #home .hero-copy.rtl .hero-kicker {
+    position:relative!important;
+    display:block!important;
+    width:100%!important;
+    text-align:center!important;
+    direction:rtl!important;
+  }
+  html body .site-shell.rtl #home .hero-copy.rtl .hero-kicker > span {
+    display:block!important;
+    width:100%!important;
+    text-align:center!important;
+  }
+  html body .site-shell.rtl #home .hero-copy.rtl .hero-kicker-icon {
+    position:absolute!important;
+    left:calc(50% - 70px)!important;
+    right:auto!important;
+    top:50%!important;
+    bottom:auto!important;
+    transform:translateY(-50%)!important;
+    margin:0!important;
+  }
+}
