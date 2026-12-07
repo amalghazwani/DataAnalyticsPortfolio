@@ -5948,3 +5948,15 @@ html,body,#root { background:var(--bg)!important; color:var(--text); }
   line-height:1.5!important;
   letter-spacing:0!important;
 }
+
+
+/* Keep the English learning sentence on one line on wider screens */
+@media (min-width:981px) {
+  [dir="ltr"] .site-shell .certifications-intro > p {
+    max-width:none!important;
+    white-space:nowrap!important;
+    flex:1 1 auto!important;
+    text-align:end!important;
+    font-size:clamp(11px,.95vw,13px)!important;
+  }
+}
