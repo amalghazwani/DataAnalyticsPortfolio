@@ -5928,3 +5928,23 @@ html,body,#root { background:var(--bg)!important; color:var(--text); }
 .site-shell #certifications {
   border-top:1px solid var(--line-strong)!important;
 }
+
+
+/* Section labels: remove the short decorative stroke beside every section name */
+.site-shell .page-container .page-title .eyebrow > span {
+  display:none!important;
+  width:0!important;
+  flex:0 0 0!important;
+  margin:0!important;
+  animation:none!important;
+}
+.site-shell .page-container .page-title .eyebrow {
+  gap:0!important;
+}
+
+/* Arabic section labels are slightly larger and clearer */
+.site-shell .page-container .page-title.rtl .eyebrow {
+  font-size:13px!important;
+  line-height:1.5!important;
+  letter-spacing:0!important;
+}
