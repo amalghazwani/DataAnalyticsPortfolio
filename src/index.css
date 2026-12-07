@@ -6608,3 +6608,17 @@ html body #root .site-shell main.landing-main > section.landing-section {
     padding:96px 24px!important;
   }
 }
+
+
+/* Override the earlier odd/even section rules with one continuous light canvas */
+html body #root .site-shell[data-theme="light"] main.landing-main > section.landing-section:nth-of-type(odd),
+html body #root .site-shell[data-theme="light"] main.landing-main > section.landing-section:nth-of-type(even),
+html body #root .site-shell[data-theme="light"] main.landing-main > section.landing-section.section-alt {
+  background:#F6F9FB!important;
+  background-color:#F6F9FB!important;
+  background-image:none!important;
+}
+html body #root .site-shell[data-theme="light"] main.landing-main {
+  background:#F6F9FB!important;
+  background-color:#F6F9FB!important;
+}
