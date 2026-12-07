@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowUpRight, Award, BarChart3, Database, FileSpreadsheet, FileText, Linkedin, Mail, Menu, Moon, PieChart, Search, Sparkle, Sun, WandSparkles, X } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Award, BarChart3, Database, FileSpreadsheet, FileText, Linkedin, Mail, Menu, Moon, PieChart, Search, Sparkle, Sun, WandSparkles, X } from 'lucide-react';
 import { profile, skills, projects, type Project } from './data/content';
 import { translations, type Language } from './data/translations';
 
@@ -407,12 +407,10 @@ export default function App() {
                 <p className="hero-headline">{t.hero.headline}</p>
                 <p className="hero-description">{arabic ? <span className="bidi-rtl" dir="rtl">أستخدم <span className="bidi-ltr" dir="ltr">Excel</span> و<span className="bidi-ltr" dir="ltr">Power BI</span> لتنظيف البيانات وتحليلها، ثم تحويل النتائج إلى تصورات ولوحات معلومات واضحة وتوصيات قابلة للتطبيق.</span> : t.hero.description}</p>
                 <div className="hero-buttons">
-                  <button className="btn btn-primary" onClick={() => scrollTo('projects')}>{t.hero.projects}<ArrowUpRight size={16}/></button>
+                  <button className="btn btn-primary" onClick={() => scrollTo('projects')}>{t.hero.projects}<ArrowDown size={16}/></button>
                   <button className="btn btn-outline" onClick={() => scrollTo('contact')}>{t.hero.contact}</button>
                 </div>
                 <div className="hero-specialties" aria-label={arabic ? 'التخصص والأدوات' : 'Role and tools'}>
-                  <span><BarChart3 size={16} strokeWidth={1.8}/>{arabic ? 'محللة بيانات' : 'Data Analyst'}</span>
-                  <i aria-hidden="true"/>
                   <span><FileSpreadsheet size={16} strokeWidth={1.8}/>Excel</span>
                   <i aria-hidden="true"/>
                   <span><PieChart size={16} strokeWidth={1.8}/>Power BI</span>
