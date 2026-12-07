@@ -6331,3 +6331,35 @@ html,body,#root { background:var(--bg)!important; color:var(--text); }
   transform:none!important;
 }
 
+/* Definitive dark Arabic name descender fix: reserve real space for the final yaa dots */
+html body .site-shell[data-theme="dark"].rtl #home.hero-page .hero-content,
+html body .site-shell[data-theme="dark"].rtl #home .hero-content {
+  overflow:visible!important;
+  padding-bottom:clamp(64px,8vh,104px)!important;
+}
+html body .site-shell[data-theme="dark"].rtl #home .hero-copy {
+  overflow:visible!important;
+  padding-bottom:12px!important;
+}
+html body .site-shell[data-theme="dark"].rtl #home .hero-copy > h1.hero-name-gradient {
+  display:block!important;
+  width:max-content!important;
+  max-width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  line-height:1.7!important;
+  padding:0 0 .42em!important;
+  margin:0 auto 10px!important;
+  overflow:visible!important;
+  clip-path:none!important;
+  -webkit-clip-path:none!important;
+  background:none!important;
+  background-image:none!important;
+  -webkit-background-clip:border-box!important;
+  background-clip:border-box!important;
+  -webkit-text-fill-color:var(--text)!important;
+  color:var(--text)!important;
+  filter:none!important;
+  transform:none!important;
+}
+
