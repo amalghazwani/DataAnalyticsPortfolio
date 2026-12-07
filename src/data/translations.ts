@@ -19,9 +19,9 @@ export const translations: Record<Language, TranslationSet> = {
     },
     hero: {
       name: 'Amal Ghazwani',
-      professionalTitle: 'Data Analyst | Management Information Systems Graduate',
-      headline: 'Data Analyst | Management Information Systems Graduate',
-      description: 'I turn data into clear insights that support decisions. I clean and analyze data, then present it through dashboards and actionable recommendations.',
+      professionalTitle: 'Aspiring Data Analyst',
+      headline: 'Aspiring Data Analyst',
+      description: 'I turn data into clear insights that support decisions. I build dashboards in Excel and Power BI using real-world data.',
       processWords: 'Cleaning · Analysis · Visualization and recommendations',
       education: 'B.Sc. in Management Information Systems, Jazan University',
       projects: 'View my projects',
@@ -68,13 +68,13 @@ export const translations: Record<Language, TranslationSet> = {
 
   ar: {
     nav: {
-      home: 'الرئيسية', about: 'نبذة عني', experience: 'الخبرات والتعليم', skills: 'المهارات', process: 'طريقة عملي', projects: 'المشاريع', contact: 'لنتواصل',
+      home: 'الرئيسية', about: 'نبذة عني', experience: 'الخبرات والتعليم', skills: 'المهارات', process: 'طريقة عملي', projects: 'المشاريع', contact: 'تواصل معي',
     },
     hero: {
       name: 'أمل غزواني',
-      professionalTitle: 'محللة بيانات | خريجة نظم المعلومات الإدارية',
-      headline: 'محللة بيانات | خريجة نظم المعلومات الإدارية',
-      description: 'أحوّل البيانات إلى رؤى واضحة تدعم اتخاذ القرار. أنظّف البيانات وأحللها، ثم أعرض النتائج من خلال لوحات معلومات وتوصيات قابلة للتطبيق.',
+      professionalTitle: 'محللة بيانات طموحة',
+      headline: 'محللة بيانات طموحة',
+      description: 'أحوّل البيانات إلى رؤى واضحة تدعم القرار. أبني لوحات معلومات بـ Excel وPower BI باستخدام بيانات واقعية.',
       processWords: 'تنظيف البيانات | التحليل | التصوير والتوصيات',
       education: 'بكالوريوس نظم المعلومات الإدارية، جامعة جازان',
       projects: 'شاهد مشاريعي',
