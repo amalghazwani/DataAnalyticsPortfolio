@@ -5821,3 +5821,14 @@ html,body,#root { background:var(--bg)!important; color:var(--text); }
     line-height:1.45;
   }
 }
+
+
+/* Mobile hero role: clearer, stronger emphasis while staying on one line */
+@media (max-width:640px) {
+  #home .hero-headline[data-language="en"] {
+    font-size:clamp(11.5px,3.35vw,14px)!important;
+    font-weight:750!important;
+    letter-spacing:-.035em!important;
+    line-height:1.5!important;
+  }
+}
