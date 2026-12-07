@@ -5840,3 +5840,30 @@ html,body,#root { background:var(--bg)!important; color:var(--text); }
   border-color:transparent!important;
   box-shadow:none!important;
 }
+
+
+/* Match light-mode certification accents to the Skills cards */
+[data-theme="light"] .site-shell .certification-index {
+  color:#286d7c!important;
+  opacity:1!important;
+}
+[data-theme="light"] .site-shell .certification-open {
+  color:#39899b!important;
+  border-color:rgba(57,137,155,.24)!important;
+  background:linear-gradient(145deg,#e5f4f5,#d8edef)!important;
+}
+[data-theme="light"] .site-shell .certification-icon,
+[data-theme="light"] .site-shell .certification-view-icon {
+  color:#39899b!important;
+  background:linear-gradient(145deg,#e5f4f5,#d8edef)!important;
+  border:1px solid rgba(57,137,155,.24)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.82),0 3px 10px rgba(57,137,155,.08)!important;
+}
+[data-theme="light"] .site-shell .certification-icon svg,
+[data-theme="light"] .site-shell .certification-view-icon svg {
+  color:#39899b!important;
+  stroke:#39899b!important;
+}
+[data-theme="light"] .site-shell .certification-card:hover .certification-open {
+  color:#286d7c!important;
+}
