@@ -5995,3 +5995,21 @@ html,body,#root { background:var(--bg)!important; color:var(--text); }
     transform:translateX(-50%) scaleX(1);
   }
 }
+
+
+/* Preserve the Arabic yaa dots below the hero name on every theme */
+.site-shell.rtl #home .hero-copy > .hero-name-gradient,
+.site-shell[data-theme="light"].rtl #home .hero-copy > .hero-name-gradient,
+.site-shell[data-theme="dark"].rtl #home .hero-copy > .hero-name-gradient {
+  line-height:1.42!important;
+  padding-bottom:.16em!important;
+  overflow:visible!important;
+}
+@media (max-width:640px) {
+  .site-shell.rtl #home .hero-copy > .hero-name-gradient,
+  .site-shell[data-theme="light"].rtl #home .hero-copy > .hero-name-gradient,
+  .site-shell[data-theme="dark"].rtl #home .hero-copy > .hero-name-gradient {
+    line-height:1.5!important;
+    padding-bottom:.2em!important;
+  }
+}
