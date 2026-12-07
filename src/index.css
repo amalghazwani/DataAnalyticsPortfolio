@@ -6420,3 +6420,86 @@ html body .site-shell[data-theme="dark"] #home .hero-copy > h1.hero-name-gradien
 html body .site-shell[data-theme="light"] #home .hero-headline {
   color:#286d7c!important;
 }
+
+
+/* Light theme refinement: two alternating solid section surfaces */
+[data-theme="light"] {
+  --bg:#FFFFFF;
+  --bg-deep:#F6F9FB;
+  --panel:#F6F9FB;
+  --panel-2:#FFFFFF;
+  --line:#D9E3EA;
+  --line-strong:#D9E3EA;
+  --text:#172D3D;
+  --muted:#526A7B;
+  --soft:#627B8D;
+  --accent:#2D5A6B;
+  --accent-soft:rgba(45,90,107,.09);
+}
+html body .site-shell[data-theme="light"],
+html body .site-shell[data-theme="light"] .page-main {
+  background:#FFFFFF!important;
+  color:#172D3D!important;
+}
+html body .site-shell[data-theme="light"] #home.hero-page,
+html body .site-shell[data-theme="light"] #certifications,
+html body .site-shell[data-theme="light"] #projects {
+  background:#F6F9FB!important;
+}
+html body .site-shell[data-theme="light"] #about,
+html body .site-shell[data-theme="light"] #skills,
+html body .site-shell[data-theme="light"] #contact {
+  background:#FFFFFF!important;
+}
+/* Remove ambient gradients that make sections look like separate pages */
+html body .site-shell[data-theme="light"] .landing-section::after,
+html body .site-shell[data-theme="light"] #about::after,
+html body .site-shell[data-theme="light"] #about::before {
+  background:none!important;
+  box-shadow:none!important;
+}
+/* The hero is a flat surface too; no grid or glow overlay in light mode */
+html body .site-shell[data-theme="light"] #home .hero-grid,
+html body .site-shell[data-theme="light"] #home .hero-glow {
+  display:none!important;
+}
+/* Cards sit slightly raised against the opposite section surface */
+html body .site-shell[data-theme="light"] #about .feature-panel,
+html body .site-shell[data-theme="light"] #skills .skill-card-dark,
+html body .site-shell[data-theme="light"] #contact .contact-card-dark {
+  background:#F6F9FB!important;
+  border:1px solid #D9E3EA!important;
+  box-shadow:none!important;
+}
+html body .site-shell[data-theme="light"] #certifications .certification-card,
+html body .site-shell[data-theme="light"] #projects .project-card-dark {
+  background:#FFFFFF!important;
+  border:1px solid #D9E3EA!important;
+  box-shadow:none!important;
+}
+html body .site-shell[data-theme="light"] #projects .project-info,
+html body .site-shell[data-theme="light"] #projects .project-info .stat {
+  background:#FFFFFF!important;
+}
+html body .site-shell[data-theme="light"] #home .hero-copy,
+html body .site-shell[data-theme="light"] #home .hero-copy h1,
+html body .site-shell[data-theme="light"] #home .hero-description,
+html body .site-shell[data-theme="light"] #home .hero-kicker {
+  color:#172D3D!important;
+}
+html body .site-shell[data-theme="light"] #home .hero-headline,
+html body .site-shell[data-theme="light"] .page-title .eyebrow,
+html body .site-shell[data-theme="light"] .feature-panel .quote,
+html body .site-shell[data-theme="light"] .detail-row h3,
+html body .site-shell[data-theme="light"] .skill-card-dark h3,
+html body .site-shell[data-theme="light"] .project-info h2 {
+  color:#2D5A6B!important;
+}
+/* Slightly reduce the About heading and feature-card statement */
+html body .site-shell[data-theme="light"] #about .page-title h1 {
+  font-size:clamp(44px,6.3vw,86px)!important;
+}
+html body .site-shell[data-theme="light"] #about .feature-panel .quote {
+  font-size:clamp(25px,2.1vw,32px)!important;
+  line-height:1.18!important;
+}
