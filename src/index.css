@@ -5867,3 +5867,16 @@ html,body,#root { background:var(--bg)!important; color:var(--text); }
 [data-theme="light"] .site-shell .certification-card:hover .certification-open {
   color:#286d7c!important;
 }
+
+
+/* Remove the turquoise corner glow from certification cards on hover */
+.site-shell .certification-card:before,
+.site-shell .certification-card:hover:before,
+.site-shell .certification-card:focus-visible:before {
+  opacity:0!important;
+  background:none!important;
+}
+.site-shell .certification-card:hover,
+.site-shell .certification-card:focus-visible {
+  box-shadow:0 16px 36px rgba(23,43,56,.10)!important;
+}
