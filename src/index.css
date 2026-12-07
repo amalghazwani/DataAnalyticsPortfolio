@@ -6503,3 +6503,23 @@ html body .site-shell[data-theme="light"] #about .feature-panel .quote {
   font-size:clamp(25px,2.1vw,32px)!important;
   line-height:1.18!important;
 }
+
+
+/* Final light-theme section alternation: target every direct landing section in DOM order */
+html body #root .site-shell[data-theme="light"] main.landing-main > section.landing-section:nth-of-type(odd) {
+  background-color:#F6F9FB!important;
+  background-image:none!important;
+}
+html body #root .site-shell[data-theme="light"] main.landing-main > section.landing-section:nth-of-type(even) {
+  background-color:#FFFFFF!important;
+  background-image:none!important;
+}
+/* Remove decorative divider line and glow between light-theme sections */
+html body #root .site-shell[data-theme="light"] main.landing-main > section.landing-section::before,
+html body #root .site-shell[data-theme="light"] main.landing-main > section.landing-section::after {
+  display:none!important;
+  content:none!important;
+  background:none!important;
+  box-shadow:none!important;
+  filter:none!important;
+}
