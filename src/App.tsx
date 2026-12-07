@@ -324,7 +324,7 @@ export default function App() {
           entry.target.classList.remove('is-visible', 'line-active');
         }
       });
-    }, { threshold: 0.01, rootMargin: '0px 0px -12% 0px' });
+    }, { threshold: 0, rootMargin: '0px 0px 24% 0px' });
     revealTargets.forEach(el => revealObserver.observe(el));
     return () => { observer.disconnect(); revealObserver.disconnect(); };
   }, []);
