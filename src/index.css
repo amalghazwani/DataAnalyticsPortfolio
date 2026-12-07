@@ -6152,3 +6152,29 @@ html,body,#root { background:var(--bg)!important; color:var(--text); }
 @media (max-width:640px) {
   .site-shell .nav-actions { gap:8px!important; }
 }
+
+/* Bio hero refinements from the supplied review */
+.site-shell .brand-mark {
+  width:40px!important;
+  height:40px!important;
+  flex:0 0 40px!important;
+  border-radius:12px!important;
+  background:#5CA3B2!important;
+  color:#16212C!important;
+  border:0!important;
+}
+.site-shell .brand-mark svg { color:#16212C!important;stroke:#16212C!important; }
+.site-shell #home .hero-headline {
+  color:#5CA3B2!important;
+  font-size:clamp(19px,2.1vw,25px)!important;
+  font-weight:700!important;
+  line-height:1.55!important;
+  margin:0 auto 18px!important;
+}
+.site-shell #home .hero-description {
+  max-width:760px!important;
+  margin-inline:auto!important;
+  line-height:1.9!important;
+}
+.site-shell #home .hero-page { background:#16212C!important; }
+[data-theme="light"] .site-shell #home .hero-page { background:#16212C!important; }
