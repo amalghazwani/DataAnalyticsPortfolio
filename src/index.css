@@ -6397,3 +6397,26 @@ html body .site-shell[data-theme="dark"].rtl #home .hero-copy > h1.hero-name-gra
   opacity:1!important;
 }
 
+
+
+/* Solid, theme-aware hero name in both Arabic and English; stronger light-theme headline contrast */
+html body .site-shell #home .hero-copy > h1.hero-name-gradient {
+  background:none!important;
+  background-image:none!important;
+  background-color:transparent!important;
+  -webkit-background-clip:border-box!important;
+  background-clip:border-box!important;
+  -webkit-text-fill-color:currentColor!important;
+  text-shadow:none!important;
+}
+html body .site-shell[data-theme="light"] #home .hero-copy > h1.hero-name-gradient {
+  color:#286d7c!important;
+  -webkit-text-fill-color:#286d7c!important;
+}
+html body .site-shell[data-theme="dark"] #home .hero-copy > h1.hero-name-gradient {
+  color:#F1F6F9!important;
+  -webkit-text-fill-color:#F1F6F9!important;
+}
+html body .site-shell[data-theme="light"] #home .hero-headline {
+  color:#286d7c!important;
+}
