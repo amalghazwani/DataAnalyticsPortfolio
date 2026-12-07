@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowDown, ArrowUpRight, Award, BarChart3, Database, FileSpreadsheet, FileText, Linkedin, Mail, Menu, Moon, PieChart, Search, Sparkle, Sun, WandSparkles, X } from 'lucide-react';
+import { ArrowDown, ArrowUp, ArrowUpRight, Award, BarChart3, Database, FileSpreadsheet, FileText, Linkedin, Mail, Menu, Moon, PieChart, Search, Sparkle, Sun, WandSparkles, X } from 'lucide-react';
 import { profile, skills, projects, type Project } from './data/content';
 import { translations, type Language } from './data/translations';
 
@@ -628,7 +628,7 @@ export default function App() {
           </nav>
         )}
         <button className="footer-top" onClick={() => scrollTo('home')} aria-label={arabic ? 'العودة إلى الأعلى' : 'Back to top'}>
-          <span className="footer-top-link">{arabic ? 'العودة للأعلى' : 'Back to top'}<ArrowDown size={15}/></span>
+          <span className="footer-top-link">{arabic ? 'العودة للأعلى' : 'Back to top'}<ArrowUp size={15}/></span>
         </button>
         <p className="footer-rights">© {new Date().getFullYear()} {t.footer.copyright}</p>
       </footer>
