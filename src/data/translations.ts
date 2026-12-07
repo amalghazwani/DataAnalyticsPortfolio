@@ -78,7 +78,7 @@ export const translations: Record<Language, TranslationSet> = {
       processWords: 'تنظيف البيانات | التحليل | التصوير والتوصيات',
       education: 'بكالوريوس نظم المعلومات الإدارية، جامعة جازان',
       projects: 'شاهد مشاريعي',
-      contact: 'لنتواصل',
+      contact: 'تواصل معي',
     },
     about: {
       eyebrow: 'نبذة عني',
