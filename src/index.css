@@ -5944,7 +5944,7 @@ html,body,#root { background:var(--bg)!important; color:var(--text); }
 }
 
 
-/* Final section divider: full section width, centered draw, and early reveal */
+/* Full-viewport divider: expand symmetrically from the exact screen center */
 .site-shell .landing-section.inner-page {
   position:relative;
 }
@@ -5952,13 +5952,13 @@ html,body,#root { background:var(--bg)!important; color:var(--text); }
   content:"";
   position:absolute;
   top:0;
-  left:0;
-  right:0;
-  width:auto;
+  left:50vw;
+  right:auto;
+  width:100vw;
   height:1px;
   border-radius:0;
   opacity:0;
-  transform:scaleX(0);
+  transform:translateX(-50%) scaleX(0);
   transform-origin:center;
   background:linear-gradient(90deg,
     rgba(92,163,178,.10) 0%,
@@ -5974,10 +5974,10 @@ html,body,#root { background:var(--bg)!important; color:var(--text); }
   animation:section-divider-draw .9s cubic-bezier(.2,.72,.25,1) both;
 }
 @keyframes section-divider-draw {
-  0% { opacity:0;transform:scaleX(0); }
+  0% { opacity:0;transform:translateX(-50%) scaleX(0); }
   18% { opacity:.72; }
-  78% { opacity:.62;transform:scaleX(1); }
-  100% { opacity:.48;transform:scaleX(1); }
+  78% { opacity:.62;transform:translateX(-50%) scaleX(1); }
+  100% { opacity:.48;transform:translateX(-50%) scaleX(1); }
 }
 [data-theme="light"] .site-shell .landing-section.inner-page::before {
   background:linear-gradient(90deg,
@@ -5992,6 +5992,6 @@ html,body,#root { background:var(--bg)!important; color:var(--text); }
   .site-shell .landing-section.inner-page.line-active::before {
     animation:none;
     opacity:.48;
-    transform:scaleX(1);
+    transform:translateX(-50%) scaleX(1);
   }
 }
