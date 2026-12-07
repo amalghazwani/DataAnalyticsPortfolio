@@ -19,8 +19,8 @@ export const translations: Record<Language, TranslationSet> = {
     },
     hero: {
       name: 'Amal Ghazwani',
-      professionalTitle: 'Data Analyst',
-      headline: 'Data Analyst',
+      professionalTitle: 'Data Analyst | Management Information Systems Graduate',
+      headline: 'Data Analyst | Management Information Systems Graduate',
       description: 'I turn data into clear insights that support decisions. I clean and analyze data, then present it through dashboards and actionable recommendations.',
       processWords: 'Cleaning · Analysis · Visualization and recommendations',
       education: 'B.Sc. in Management Information Systems, Jazan University',
@@ -72,8 +72,8 @@ export const translations: Record<Language, TranslationSet> = {
     },
     hero: {
       name: 'أمل غزواني',
-      professionalTitle: 'محللة بيانات',
-      headline: 'محللة بيانات',
+      professionalTitle: 'محللة بيانات | خريجة نظم المعلومات الإدارية',
+      headline: 'محللة بيانات | خريجة نظم المعلومات الإدارية',
       description: 'أحوّل البيانات إلى رؤى واضحة تدعم اتخاذ القرار. أنظّف البيانات وأحللها، ثم أعرض النتائج من خلال لوحات معلومات وتوصيات قابلة للتطبيق.',
       processWords: 'تنظيف البيانات | التحليل | التصوير والتوصيات',
       education: 'بكالوريوس نظم المعلومات الإدارية، جامعة جازان',
