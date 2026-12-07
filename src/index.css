@@ -5924,9 +5924,25 @@ html,body,#root { background:var(--bg)!important; color:var(--text); }
 }
 
 
-/* Restore the full-width section divider between About and Certifications in both themes */
+/* Restore the original center-outward animated divider above Certifications */
 .site-shell #certifications {
-  border-top:1px solid var(--line-strong)!important;
+  border-top:0!important;
+}
+.site-shell #certifications::before {
+  background:linear-gradient(90deg,
+    rgba(92,163,178,.10) 0%,
+    rgba(92,163,178,.22) 28%,
+    rgba(121,200,210,.72) 50%,
+    rgba(92,163,178,.22) 72%,
+    rgba(92,163,178,.10) 100%)!important;
+}
+[data-theme="light"] .site-shell #certifications::before {
+  background:linear-gradient(90deg,
+    rgba(57,137,155,.10) 0%,
+    rgba(57,137,155,.22) 28%,
+    rgba(57,137,155,.72) 50%,
+    rgba(57,137,155,.22) 72%,
+    rgba(57,137,155,.10) 100%)!important;
 }
 
 
