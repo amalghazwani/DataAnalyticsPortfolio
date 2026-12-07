@@ -6523,3 +6523,88 @@ html body #root .site-shell[data-theme="light"] main.landing-main > section.land
   box-shadow:none!important;
   filter:none!important;
 }
+
+
+/* Unified one-page surfaces: sections are separated by whitespace, not alternating colors */
+html body #root .site-shell[data-theme="light"] {
+  --bg:#F6F9FB;
+  --bg-deep:#F6F9FB;
+  --panel:#FFFFFF;
+  --panel-2:#FFFFFF;
+  --line:#D9E3EA;
+  --line-strong:#D9E3EA;
+  --text:#172D3D;
+  --muted:#526A7B;
+  --soft:#627B8D;
+  --accent:#2D5A6B;
+  background:#F6F9FB!important;
+}
+html body #root .site-shell[data-theme="dark"] {
+  --bg:#16212C;
+  --bg-deep:#16212C;
+  --panel:#1E2D3B;
+  --panel-2:#1E2D3B;
+  --line:#2E4254;
+  --line-strong:#2E4254;
+  background:#16212C!important;
+}
+html body #root .site-shell[data-theme="light"] main.landing-main,
+html body #root .site-shell[data-theme="light"] main.landing-main > section.landing-section,
+html body #root .site-shell[data-theme="light"] main.landing-main > section.landing-section.section-alt,
+html body #root .site-shell[data-theme="dark"] main.landing-main,
+html body #root .site-shell[data-theme="dark"] main.landing-main > section.landing-section,
+html body #root .site-shell[data-theme="dark"] main.landing-main > section.landing-section.section-alt {
+  background:#F6F9FB!important;
+  background-image:none!important;
+}
+html body #root .site-shell[data-theme="dark"] main.landing-main,
+html body #root .site-shell[data-theme="dark"] main.landing-main > section.landing-section,
+html body #root .site-shell[data-theme="dark"] main.landing-main > section.landing-section.section-alt {
+  background:#16212C!important;
+  background-image:none!important;
+}
+html body #root .site-shell[data-theme="light"] main.landing-main > section.landing-section::before,
+html body #root .site-shell[data-theme="light"] main.landing-main > section.landing-section::after,
+html body #root .site-shell[data-theme="dark"] main.landing-main > section.landing-section::before,
+html body #root .site-shell[data-theme="dark"] main.landing-main > section.landing-section::after {
+  display:none!important;
+  content:none!important;
+  background:none!important;
+  box-shadow:none!important;
+  filter:none!important;
+}
+/* Cards carry the contrast; page sections stay one continuous canvas */
+html body #root .site-shell[data-theme="light"] .feature-panel,
+html body #root .site-shell[data-theme="light"] .detail-row,
+html body #root .site-shell[data-theme="light"] .certification-card,
+html body #root .site-shell[data-theme="light"] .skill-card-dark,
+html body #root .site-shell[data-theme="light"] .project-card-dark,
+html body #root .site-shell[data-theme="light"] .contact-card-dark,
+html body #root .site-shell[data-theme="light"] .project-detail-section,
+html body #root .site-shell[data-theme="light"] .project-insight {
+  background:#FFFFFF!important;
+  border:1px solid #D9E3EA!important;
+  box-shadow:none!important;
+}
+html body #root .site-shell[data-theme="dark"] .feature-panel,
+html body #root .site-shell[data-theme="dark"] .detail-row,
+html body #root .site-shell[data-theme="dark"] .certification-card,
+html body #root .site-shell[data-theme="dark"] .skill-card-dark,
+html body #root .site-shell[data-theme="dark"] .project-card-dark,
+html body #root .site-shell[data-theme="dark"] .contact-card-dark,
+html body #root .site-shell[data-theme="dark"] .project-detail-section,
+html body #root .site-shell[data-theme="dark"] .project-insight {
+  background:#1E2D3B!important;
+  border:1px solid #2E4254!important;
+  box-shadow:none!important;
+}
+/* Keep the layout airy like a continuous document, not stacked slides */
+html body #root .site-shell main.landing-main > section.landing-section {
+  border:0!important;
+  padding:72px 16px!important;
+}
+@media (min-width:1024px) {
+  html body #root .site-shell main.landing-main > section.landing-section {
+    padding:96px 24px!important;
+  }
+}
