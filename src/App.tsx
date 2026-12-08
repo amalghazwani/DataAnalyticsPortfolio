@@ -405,9 +405,9 @@ export default function App() {
                 <div className="hero-specialties" aria-label={arabic ? 'التخصص والأدوات' : 'Role and tools'}>
                   <span><FileSpreadsheet size={16} strokeWidth={1.8}/>Excel</span>
                   <i aria-hidden="true"/>
-                  <span><PieChart size={16} strokeWidth={1.8}/>Power BI</span>
+                  <span><BarChart3 size={16} strokeWidth={1.8}/>Power BI</span>
                   <i aria-hidden="true"/>
-                  <span><BarChart3 size={16} strokeWidth={1.8}/>Dashboards</span>
+                  <span><PieChart size={16} strokeWidth={1.8}/>Dashboards</span>
                 </div>
               </div>
             </div>
