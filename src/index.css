@@ -7303,3 +7303,38 @@ html body #root .site-shell #skills .skill-card-dark {
     padding: 14px !important;
   }
 }
+
+
+/* Equal certificate card sizing and aligned grids across all breakpoints */
+#certifications .cert-grid {
+  grid-auto-rows: 1fr !important;
+  align-items: stretch !important;
+  gap: 14px !important;
+}
+#certifications .cert-grid-additional {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+#certifications .cert,
+#certifications .cert-grid:not(.cert-grid-additional) .cert:nth-child(2n),
+#certifications .cert-grid-additional .cert:nth-child(2n) {
+  transform: none !important;
+  height: 100%;
+  min-height: 168px;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+}
+#certifications .cert-copy { flex: 1 1 auto; }
+@media (max-width: 767px) {
+  #certifications .cert-grid,
+  #certifications .cert-grid-additional {
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-auto-rows: 1fr !important;
+    gap: 12px !important;
+  }
+  #certifications .cert {
+    min-height: 174px;
+    height: 100%;
+    padding: 16px !important;
+  }
+}
