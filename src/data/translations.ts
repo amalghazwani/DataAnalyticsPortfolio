@@ -3,7 +3,7 @@ export type Language = 'en' | 'ar';
 export type TranslationSet = {
   nav: { home: string; about: string; experience: string; skills: string; process: string; projects: string; contact: string };
   hero: { name: string; professionalTitle: string; headline: string; description: string; processWords: string; education: string; projects: string; contact: string };
-  about: { eyebrow: string; title: string; cardTitle: string; paragraphs: string[]; highlights: { title: string; text: string }[] };
+  about: { eyebrow: string; title: string; description: string; groupTitle: string; groupText: string; steps: { title: string; text: string }[] };
   experience: { eyebrow: string; title: string; },
   skills: { eyebrow: string; title: string };
   process: { eyebrow: string; title: string; steps: { number: string; title: string; description: string }[] };
@@ -29,16 +29,14 @@ export const translations: Record<Language, TranslationSet> = {
     },
     about: {
       eyebrow: 'About',
-      title: 'I turn numbers into clear stories',
-      cardTitle: 'Clean data, clear dashboards, useful recommendations.',
-      paragraphs: [
-        "I'm a data analyst with a Management Information Systems degree from Jazan University. I use Excel and Power BI to turn raw data into reports and dashboards that help people make decisions.",
-        'Every project starts with a question. I explore the data to uncover what’s happening, understand why it matters, and identify opportunities for improvement.',
-      ],
-      highlights: [
-        { title: 'Cleaning and preparing data', text: 'Turning messy, unstructured data into clean tables that are ready to analyze.' },
-        { title: 'Building dashboards', text: 'Designing dashboards that make trends and patterns easy to read at a glance.' },
-        { title: 'Recommending next steps', text: 'Ending every project with clear recommendations that support decisions.' },
+      title: 'Making data easy to understand',
+      description: 'I build dashboards and reports in Excel and Power BI that turn raw data into clear, useful insights.',
+      groupTitle: 'How I work',
+      groupText: 'Every project starts with a question. I explore the data to find what is happening, why it matters, and what can be improved.',
+      steps: [
+        { title: 'Clean and prepare the data', text: 'Turning messy data into clean tables that are ready to analyze.' },
+        { title: 'Analyze and find patterns', text: 'Exploring the data to discover trends and what is worth acting on.' },
+        { title: 'Present results in dashboards', text: 'Designing dashboards that are easy to read at a glance, with clear recommendations.' },
       ],
     },
     experience: { eyebrow: 'Professional Experience', title: 'Where I’ve applied my skills' },
@@ -82,16 +80,14 @@ export const translations: Record<Language, TranslationSet> = {
     },
     about: {
       eyebrow: 'نبذة عني',
-      title: 'أحوّل الأرقام إلى قصص واضحة',
-      cardTitle: 'بيانات نظيفة، لوحات واضحة، وتوصيات مفيدة.',
-      paragraphs: [
-        'محللة بيانات، حاصلة على بكالوريوس نظم المعلومات الإدارية من جامعة جازان. أستخدم Excel وPower BI لتحويل البيانات الخام إلى تقارير ولوحات معلومات تساعد على اتخاذ القرار.',
-        'يبدأ كل مشروع بسؤال. أستكشف البيانات لفهم ما يحدث، واكتشاف ما تعنيه النتائج، وتحديد فرص التحسين.',
-      ],
-      highlights: [
+      title: 'أجعل البيانات سهلة الفهم',
+      description: 'أبني تقارير ولوحات معلومات باستخدام Excel وPower BI تحوّل البيانات الخام إلى رؤى واضحة ومفيدة.',
+      groupTitle: 'كيف أعمل',
+      groupText: 'يبدأ كل مشروع بسؤال. أستكشف البيانات لأفهم ما الذي يحدث، ولماذا يهم، وما الذي يمكن تحسينه.',
+      steps: [
         { title: 'تنظيف البيانات وتجهيزها', text: 'أحوّل البيانات غير المرتبة إلى جداول نظيفة جاهزة للتحليل.' },
-        { title: 'بناء لوحات المعلومات', text: 'أصمم لوحات تجعل الاتجاهات والأنماط واضحة من النظرة الأولى.' },
-        { title: 'التوصية بالخطوات القادمة', text: 'أنهي كل مشروع بتوصيات واضحة تدعم القرار.' },
+        { title: 'تحليل البيانات واكتشاف الأنماط', text: 'أستكشف البيانات لاكتشاف الاتجاهات وما يستحق اتخاذ إجراء.' },
+        { title: 'عرض النتائج في لوحات المعلومات', text: 'أصمم لوحات سهلة القراءة بنظرة سريعة، مع توصيات واضحة.' },
       ],
     },
     experience: { eyebrow: 'الخبرات العملية', title: 'خبراتي في تطبيق مهاراتي' },
