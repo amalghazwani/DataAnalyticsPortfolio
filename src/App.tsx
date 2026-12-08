@@ -10,7 +10,7 @@ type Section = typeof sections[number];
 const certifications = [
   {
     file: 'data-analytics-guided-learning-skillup-i.pdf',
-    title: 'Data Analytics Guided Learning Experience',
+    title: 'Data Analytics Guided Learning',
     titleAr: 'تجربة التعلّم الموجّه في تحليل البيانات',
     issuer: 'SkillUp Online · IBM SkillsBuild',
     issuerAr: 'SkillUp Online · IBM SkillsBuild',
@@ -439,7 +439,6 @@ export default function App() {
               {certifications.map(certificate => (
                 <article className="cert" key={certificate.file}>
                   <div className="cert-copy">
-                    <span className="cert-type">{arabic ? certificate.typeAr : certificate.type}</span>
                     <h4>{arabic ? certificate.titleAr : certificate.title}</h4>
                     <p>{arabic ? certificate.issuerAr : certificate.issuer} · {certificate.year}</p>
                   </div>
@@ -451,12 +450,11 @@ export default function App() {
               ))}
             </div>
 
-            <h3 className="group-title additional-training-title">{arabic ? 'تدريب إضافي' : 'Additional Training'}</h3>
+            <h3 className="group-title additional-training-title">{arabic ? 'تدريب إضافي' : 'Additional training'}</h3>
             <div className="cert-grid cert-grid-additional">
               {additionalTraining.map(item => (
                 <article className="cert" key={item.file}>
                   <div className="cert-copy">
-                    <span className="cert-type">{arabic ? 'تدريب' : 'Training'}</span>
                     <h4>{arabic ? item.titleAr : item.title}</h4>
                     <p>{arabic ? item.issuerAr : item.issuer}{item.year ? ` · ${item.year}` : ''}</p>
                   </div>
