@@ -7479,3 +7479,78 @@ html[lang="ar"] #about .about-step p { line-height: 1.9; }
   #about .about-step h4 { font-size: 1rem; }
   #about .about-step p { font-size: .85rem; }
 }
+
+
+/* Shared section-label color and consistent interaction across sections */
+.site-shell .page-container .page-title .eyebrow,
+#certifications .certifications-heading .eyebrow {
+  color: #5CA3B2 !important;
+  font-size: .88rem !important;
+  font-weight: 500 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+#about .group-title {
+  color: var(--muted, #9FB0BF) !important;
+  font-size: .86rem !important;
+  font-weight: 500 !important;
+  margin: 25px 0 7px !important;
+}
+#about .group-text {
+  color: var(--muted, #9FB0BF) !important;
+  font-size: 1rem !important;
+  line-height: 1.8 !important;
+  margin: 0 0 18px !important;
+}
+#about .step-number {
+  width: 29px !important;
+  height: 29px !important;
+  flex-basis: 29px !important;
+  border-radius: 8px !important;
+  font-size: .72rem !important;
+  font-weight: 600 !important;
+}
+#about .about-step h4 {
+  font-size: 1rem !important;
+  line-height: 1.4 !important;
+}
+#about .about-step {
+  transition: transform .24s ease, border-color .24s ease, box-shadow .24s ease, background .24s ease;
+  will-change: transform;
+}
+@media (hover: hover) and (pointer: fine) {
+  #about .about-step:hover,
+  #about .about-step:focus-within {
+    transform: translateY(-4px);
+    border-color: var(--accent, #5CA3B2);
+    box-shadow: 0 12px 26px rgba(0,0,0,.12);
+    background: color-mix(in srgb, var(--card, #1E2D3B) 94%, var(--accent, #5CA3B2));
+  }
+}
+#about .about-step:active {
+  transform: scale(.99);
+}
+#certifications .cert {
+  cursor: default;
+  transition: transform .24s ease, border-color .24s ease, box-shadow .24s ease, background .24s ease;
+}
+#certifications .cert-link {
+  cursor: pointer;
+  transition: color .2s ease, transform .2s ease;
+}
+#certifications .cert:active {
+  transform: scale(.99);
+}
+@media (max-width: 767px) {
+  #about .group-text { font-size: .94rem !important; line-height: 1.75 !important; }
+  #about .about-step h4 { font-size: .94rem !important; }
+  #about .about-step p { font-size: .82rem !important; line-height: 1.65 !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #about .about-step,
+  #certifications .cert,
+  #certifications .cert-link {
+    transition: none !important;
+    transform: none !important;
+  }
+}
