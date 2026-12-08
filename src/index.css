@@ -7184,3 +7184,58 @@ html body #root .site-shell #skills .skill-card-dark {
   #certifications .cert-type { font-size: .67rem; margin-bottom: 4px; }
   #certifications .cert-link { font-size: .84rem; }
 }
+
+
+/* Certificate cards: clear individual surfaces with a subtle stagger */
+#certifications .cert-grid {
+  align-items: stretch;
+  column-gap: 16px;
+  row-gap: 15px;
+}
+#certifications .cert {
+  position: relative;
+  min-height: 112px;
+  padding: 17px 18px;
+  border-width: 1px;
+  border-color: color-mix(in srgb, var(--border) 78%, var(--accent));
+  background: color-mix(in srgb, var(--card) 94%, var(--accent));
+  box-shadow: 0 7px 18px rgba(0, 0, 0, .045);
+  transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+}
+#certifications .cert-grid:not(.cert-grid-additional) .cert:nth-child(2n) {
+  transform: translateY(9px);
+}
+#certifications .cert-grid-additional .cert:nth-child(2n) {
+  transform: translateX(10px);
+}
+#certifications .cert-type {
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 13%, transparent);
+}
+@media (hover: hover) and (pointer: fine) {
+  #certifications .cert:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, .09);
+  }
+  #certifications .cert-grid:not(.cert-grid-additional) .cert:nth-child(2n):hover {
+    transform: translateY(5px);
+  }
+}
+@media (max-width: 767px) {
+  #certifications .cert-grid { row-gap: 10px; }
+  #certifications .cert {
+    min-height: 0;
+    padding: 14px 15px;
+  }
+  #certifications .cert-grid:not(.cert-grid-additional) .cert:nth-child(2n) {
+    transform: translateX(7px);
+  }
+  #certifications .cert-grid-additional .cert:nth-child(2n) {
+    transform: translateX(7px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #certifications .cert { transition: none; }
+}
