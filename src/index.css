@@ -7036,3 +7036,52 @@ html body #root .site-shell #skills .skill-card-dark {
     font-size: 16px;
   }
 }
+
+
+/* Give the skills panel more breathing room and balance its vertical layout */
+#skills .skills-showcase {
+  margin-top: 38px;
+  padding: 32px 28px 38px;
+  gap: 30px 38px;
+  align-content: center;
+}
+#skills .skills-tool-cards { gap: 14px; }
+#skills .skills-tool-card {
+  min-height: 70px;
+  padding: 14px 17px;
+  gap: 12px;
+}
+#skills .skills-tool-icon {
+  width: 40px;
+  height: 40px;
+  flex-basis: 40px;
+}
+#skills .skills-group-title { margin-bottom: 12px; }
+#skills .skills-chips { gap: 10px; }
+#skills .skills-chip { padding: 7px 14px; }
+@media (max-width: 760px) {
+  #skills .skills-showcase {
+    margin-top: 30px;
+    margin-inline: 4px;
+    padding: 26px 18px 32px;
+    gap: 26px;
+  }
+  #skills .skills-tool-cards { gap: 12px; }
+  #skills .skills-tool-card {
+    min-height: 64px;
+    padding: 12px 12px;
+    gap: 9px;
+  }
+  #skills .skills-tool-icon {
+    width: 35px;
+    height: 35px;
+    flex-basis: 35px;
+  }
+  #skills .skills-chips { gap: 9px; }
+}
+@media (max-width: 380px) {
+  #skills .skills-showcase {
+    margin-inline: 0;
+    padding: 23px 14px 29px;
+  }
+}
