@@ -7005,3 +7005,34 @@ html body #root .site-shell #skills .skill-card-dark {
   #skills .skills-tool-icon { width: 29px; height: 29px; flex-basis: 29px; }
   #skills .skills-chip { font-size: .78rem; padding: 5px 9px; }
 }
+
+
+/* AG monogram — consistent in Arabic and English */
+.site-nav .brand .brand-mark {
+  display: grid;
+  place-items: center;
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: #5CA3B2;
+  color: #16212C;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .5px;
+  line-height: 1;
+  direction: ltr;
+  box-shadow: none;
+}
+.site-nav .brand .brand-mark::before,
+.site-nav .brand .brand-mark::after {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .site-nav .brand .brand-mark {
+    flex-basis: 44px;
+    width: 44px;
+    height: 44px;
+    font-size: 16px;
+  }
+}
