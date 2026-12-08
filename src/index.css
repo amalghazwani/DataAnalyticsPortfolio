@@ -7598,3 +7598,23 @@ html[lang="ar"] #about .about-step p { line-height: 1.9; }
 @media (prefers-reduced-motion: reduce) {
   #certifications .cert { will-change: auto; }
 }
+
+/* Final CTA and brand color alignment: match the Hero primary button */
+.site-shell .project-view-btn,
+.site-shell .project-view-btn:hover,
+.site-shell .project-view-btn:focus-visible,
+.site-shell .project-view-btn:active {
+  color: #16212C !important;
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+}
+.site-shell .brand-mark {
+  background: var(--accent) !important;
+  color: #16212C !important;
+  border-color: var(--accent) !important;
+}
+.site-shell .hero-buttons .btn-primary {
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+  color: #16212C !important;
+}
