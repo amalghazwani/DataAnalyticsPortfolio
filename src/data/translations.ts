@@ -24,7 +24,7 @@ export const translations: Record<Language, TranslationSet> = {
       description: 'I turn data into clear insights that support decisions. I build dashboards in Excel and Power BI using real-world data.',
       processWords: 'Cleaning · Analysis · Visualization and recommendations',
       education: 'B.Sc. in Management Information Systems, Jazan University',
-      projects: 'View my projects',
+      projects: 'View Projects',
       contact: 'Contact me',
     },
     about: {
