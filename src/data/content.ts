@@ -8,7 +8,7 @@ export const profile = {
 };
 
 export const skills = [
-  'Microsoft Excel',
+  'Excel',
   'Power BI',
   'Data Cleaning',
   'Data Analysis',
@@ -81,7 +81,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     name: 'Retail Sales Performance Analysis',
-    tools: ['Microsoft Excel'],
+    tools: ['Excel'],
     description:
       'An exploratory Excel analysis of retail revenue, product categories, sales channels, and returns.',
     image: '/projects/retail-sales.png',
@@ -123,7 +123,7 @@ export const projects: Project[] = [
 
   {
     name: 'Adidas Sales Performance Analysis',
-    tools: ['Microsoft Excel'],
+    tools: ['Excel'],
     description:
       'An Excel analysis of Adidas sales, operating margin, product performance, regions, and sales channels.',
     image: '/projects/adidas-sales.png',
@@ -207,7 +207,7 @@ export const projects: Project[] = [
 
   {
     name: 'Superstore Sales & Profit Analysis',
-    tools: ['Microsoft Excel'],
+    tools: ['Excel'],
     description:
       'An Excel dashboard exploring Superstore sales, profitability, and regional performance from 2014 to 2017.',
     image: '/projects/Superstore_Dashboard.jpg',
