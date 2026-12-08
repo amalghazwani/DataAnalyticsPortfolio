@@ -357,7 +357,7 @@ export default function App() {
       <header className="site-nav">
         <div className="nav-inner">
           <button className="brand" onClick={() => scrollTo('home')} aria-label="Home">
-            <span className="brand-mark"><BarChart3 size={20} strokeWidth={2.2}/></span>
+            <span className="brand-mark">AG</span>
             <span className="brand-name">{arabic ? "أمل غزواني" : "Amal Ghazwani"}</span>
           </button>
 
