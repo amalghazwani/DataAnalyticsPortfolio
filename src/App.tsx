@@ -416,10 +416,21 @@ export default function App() {
 
         <section id="about" className="landing-section inner-page">
           <div className="page-container">
-            <SectionTitle arabic={arabic} eyebrow={t.about.eyebrow} title={t.about.title} description={t.about.paragraphs[0]}/>
-            <div className="about-layout">
-              <div className="feature-panel"><p className="quote">{t.about.cardTitle}</p><div className="line"/><p>{t.about.paragraphs[1]}</p></div>
-              <div className="about-details">{t.about.highlights.map((item:any,i:number)=><div className="detail-row" key={item.title}><span>0{i+1}</span><div><h3>{item.title}</h3><p>{item.text}</p></div></div>)}</div>
+            <SectionTitle arabic={arabic} eyebrow={t.about.eyebrow} title={t.about.title} description={t.about.description}/>
+            <div className={arabic ? 'about-content rtl' : 'about-content'}>
+              <h3 className="group-title">{t.about.groupTitle}</h3>
+              <p className="group-text">{t.about.groupText}</p>
+              <div className="about-steps">
+                {t.about.steps.map((step:any,i:number)=>(
+                  <article className="about-step" key={step.title}>
+                    <span className="step-number">0{i+1}</span>
+                    <div>
+                      <h4>{step.title}</h4>
+                      <p>{step.text}</p>
+                    </div>
+                  </article>
+                ))}
+              </div>
             </div>
           </div>
         </section>
