@@ -355,12 +355,9 @@ export default function App() {
       {showIntro && <div className="intro-screen" aria-hidden="true"><span className="intro-light-line" /></div>}
       <header className="site-nav">
         <div className="nav-inner">
-          <button className="brand" onClick={() => scrollTo('home')} aria-label={arabic ? "الرئيسية" : "Home"}>
+          <button className="brand" onClick={() => scrollTo('home')} aria-label="Home">
             <span className="brand-mark"><BarChart3 size={20} strokeWidth={2.2}/></span>
-            <span className="brand-copy">
-              <span className="brand-name">{arabic ? "أمل غزواني" : "Amal Ghazwani"}</span>
-              <small>{arabic ? "ملف أعمال تحليل البيانات" : "Data Analytics Portfolio"}</small>
-            </span>
+            <span className="brand-name">{arabic ? "أمل غزواني" : "Amal Ghazwani"}</span>
           </button>
 
           <nav className={menuOpen ? "desktop-nav menu-open" : "desktop-nav"} aria-label={arabic ? "القائمة الرئيسية" : "Main navigation"}>
@@ -372,13 +369,9 @@ export default function App() {
           </nav>
 
           <div className="nav-actions">
-            <a className="nav-cv-link" href={`${import.meta.env.BASE_URL}cv/${arabic ? 'Amal_Ghazwani_CV_AR.pdf' : 'Amal_Ghazwani_CV_EN.pdf'}`} target="_blank" rel="noreferrer" aria-label={arabic ? 'السيرة الذاتية' : 'Curriculum Vitae'}>CV</a>
-            <div className="language-switch" role="group" aria-label={arabic ? "اختيار اللغة" : "Choose language"}>
-              <button className={language === 'en' ? 'language-option active' : 'language-option'} onClick={() => setLanguage('en')} aria-pressed={language === 'en'}>EN</button>
-              <span aria-hidden="true">|</span>
-              <button className={language === 'ar' ? 'language-option active' : 'language-option'} onClick={() => setLanguage('ar')} aria-pressed={language === 'ar'}>AR</button>
-            </div>
-            <button className="theme-toggle" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} aria-label={theme === 'dark' ? (arabic ? 'تفعيل الوضع الفاتح' : 'Switch to light mode') : (arabic ? 'تفعيل الوضع الداكن' : 'Switch to dark mode')} title={theme === 'dark' ? (arabic ? 'الوضع الفاتح' : 'Light mode') : (arabic ? 'الوضع الداكن' : 'Dark mode')}>{theme === 'dark' ? <Moon size={17}/> : <Sun size={17}/>}</button>
+            <a className="nav-cv-link" href={`${import.meta.env.BASE_URL}cv/${arabic ? 'Amal_Ghazwani_CV_AR.pdf' : 'Amal_Ghazwani_CV_EN.pdf'}`} target="_blank" rel="noreferrer" aria-label={arabic ? 'CV (السيرة الذاتية)' : 'CV (Curriculum Vitae)'}>CV</a>
+            <button className="theme-toggle" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} aria-label={theme === 'dark' ? (arabic ? 'تفعيل الوضع الفاتح' : 'Switch to light mode') : (arabic ? 'تفعيل الوضع الداكن' : 'Switch to dark mode')} title={theme === 'dark' ? (arabic ? 'الوضع الفاتح' : 'Light mode') : (arabic ? 'الوضع الداكن' : 'Dark mode')}>{theme === 'dark' ? <Sun size={17}/> : <Moon size={17}/>}</button>
+            <button className="language-toggle" onClick={() => setLanguage(arabic ? 'en' : 'ar')}>{arabic ? 'EN' : 'AR'}</button>
             <button className="mobile-menu" onClick={() => setMenuOpen(v => !v)} aria-label={menuOpen ? (arabic ? "إغلاق القائمة" : "Close menu") : (arabic ? "فتح القائمة" : "Open menu")} aria-expanded={menuOpen} aria-controls="site-menu">{menuOpen ? <X size={20}/> : <Menu size={20}/>}</button>
           </div>
 
@@ -396,7 +389,7 @@ export default function App() {
       </header>
 
       <main className="page-main landing-main">
-        <section id="home" className="hero-page landing-section hero-redesign" onPointerMove={event => {
+        <section id="home" className="hero-page landing-section" onPointerMove={event => {
           const bounds = event.currentTarget.getBoundingClientRect();
           event.currentTarget.style.setProperty('--pointer-x', `${((event.clientX - bounds.left) / bounds.width) * 100}%`);
           event.currentTarget.style.setProperty('--pointer-y', `${((event.clientY - bounds.top) / bounds.height) * 100}%`);
@@ -406,67 +399,27 @@ export default function App() {
         }}>
           <div className="hero-grid" />
           <div className="hero-glow glow-one" />
-          <div className="hero-ribbon hero-ribbon-top" aria-hidden="true" />
-          <div className="hero-ribbon hero-ribbon-bottom" aria-hidden="true" />
-          <div className="hero-content page-container hero-content-redesign">
-            <div className="hero-layout hero-layout-redesign">
+          <div className="hero-content page-container">
+            <div className="hero-layout">
               <div className={arabic ? 'hero-copy rtl' : 'hero-copy'}>
-                <p className="hero-kicker"><Sparkle className="hero-kicker-icon" size={17} strokeWidth={1.7} /><span>{arabic ? 'ملف أعمال تحليل البيانات' : 'DATA ANALYTICS PORTFOLIO'}</span></p>
+                <p className="hero-kicker"><Sparkle className="hero-kicker-icon" size={17} strokeWidth={1.7} /><span>{arabic ? 'مرحباً، أنا' : "Hello, I'm"}</span></p>
                 <h1 className="hero-name-gradient">{arabic ? "أمل غزواني" : "Amal Ghazwani"}</h1>
                 <p className="hero-headline" data-language={language}>{t.hero.headline}</p>
-                <p className="hero-description" dir={arabic ? "rtl" : "ltr"}>{t.hero.description}</p>
+                <p className="hero-description" dir={arabic ? "rtl" : "ltr"}>{arabic ? <>أحوّل البيانات إلى رؤى واضحة تدعم القرار. أبني لوحات معلومات باستخدام <span className="bidi-ltr" dir="ltr">Excel</span> و <span className="bidi-ltr" dir="ltr">Power BI</span> وبيانات واقعية.</> : t.hero.description}</p>
                 <div className="hero-buttons">
                   <button className="btn btn-primary" onClick={() => scrollTo('projects')}>{t.hero.projects}<ArrowDown size={16}/></button>
-                  <button className="btn btn-outline" onClick={() => scrollTo('contact')}>{t.hero.contact}<ArrowUpRight size={15}/></button>
+                  <button className="btn btn-outline" onClick={() => scrollTo('contact')}>{t.hero.contact}</button>
                 </div>
                 <div className="hero-specialties" aria-label={arabic ? 'التخصص والأدوات' : 'Role and tools'}>
                   <span><FileSpreadsheet size={16} strokeWidth={1.8}/>Excel</span>
                   <i aria-hidden="true"/>
                   <span><PieChart size={16} strokeWidth={1.8}/>Power BI</span>
                   <i aria-hidden="true"/>
-                  <span><BarChart3 size={16} strokeWidth={1.8}/>{arabic ? 'لوحات المعلومات' : 'Dashboards'}</span>
+                  <span><BarChart3 size={16} strokeWidth={1.8}/>Dashboards</span>
                 </div>
-              </div>
-              <div className="hero-stack-wrap" aria-label={arabic ? "طبقات تحليل البيانات" : "Data analytics layers"}>
-                <div className="stack-aura" />
-                <div className="stack-orbit stack-orbit-one" />
-                <div className="stack-orbit stack-orbit-two" />
-                <div className="stack-particle particle-one" />
-                <div className="stack-particle particle-two" />
-                <div className="stack-particle particle-three" />
-                <div className="stack-layer stack-layer-visual">
-                  <div className="stack-layer-content">
-                    <span className="stack-layer-icon"><BarChart3 size={24}/></span>
-                    <span className="stack-layer-title">{arabic ? 'تصور البيانات' : 'Data Visualization'}</span>
-                    <span className="stack-bars" aria-hidden="true"><i/><i/><i/><i/><i/><i/></span>
-                  </div>
-                </div>
-                <div className="stack-layer stack-layer-analysis">
-                  <div className="stack-layer-content">
-                    <span className="stack-layer-icon"><Search size={24}/></span>
-                    <span className="stack-layer-title">{arabic ? 'تحليل البيانات' : 'Data Analysis'}</span>
-                    <svg className="stack-line-chart" viewBox="0 0 190 55" aria-hidden="true"><path d="M4 43 L35 32 L62 36 L91 16 L121 27 L151 9 L185 17" /><g><circle cx="35" cy="32" r="3"/><circle cx="91" cy="16" r="3"/><circle cx="151" cy="9" r="3"/></g></svg>
-                  </div>
-                </div>
-                <div className="stack-layer stack-layer-clean">
-                  <div className="stack-layer-content">
-                    <span className="stack-layer-icon"><WandSparkles size={24}/></span>
-                    <span className="stack-layer-title">{arabic ? 'تنظيف البيانات' : 'Data Cleaning'}</span>
-                    <span className="stack-clean-rows" aria-hidden="true"><i/><i/><i/><i/></span>
-                  </div>
-                </div>
-                <div className="stack-layer stack-layer-tools">
-                  <div className="stack-layer-content">
-                    <span className="stack-layer-icon"><FileSpreadsheet size={24}/></span>
-                    <span className="stack-layer-title">Excel <b>+</b> Power BI</span>
-                    <span className="stack-data-dots" aria-hidden="true">{Array.from({length:18},(_,i)=><i key={i}/>)}</span>
-                  </div>
-                </div>
-                <span className="stack-caption">{arabic ? 'من البيانات إلى الرؤى' : 'FROM DATA TO INSIGHT'}</span>
               </div>
             </div>
           </div>
-          <a className="hero-scroll-cue" href="#about"><span>{arabic ? 'اكتشفي المزيد' : 'SCROLL TO EXPLORE'}</span><ArrowDown size={15}/></a>
         </section>
 
         <section id="about" className="landing-section inner-page">
