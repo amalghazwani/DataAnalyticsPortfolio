@@ -486,7 +486,7 @@ export default function App() {
                 <h3 className="skills-group-title">{arabic ? 'الأدوات الأساسية' : 'Core Tools'}</h3>
                 <div className="skills-tool-cards">
                   <div className="skills-tool-card"><span className="skills-tool-icon"><FileSpreadsheet size={25}/></span><span>Microsoft Excel</span></div>
-                  <div className="skills-tool-card"><span className="skills-tool-icon"><PieChart size={25}/></span><span>Power BI</span></div>
+                  <div className="skills-tool-card"><span className="skills-tool-icon"><BarChart3 size={25}/></span><span>Power BI</span></div>
                 </div>
               </section>
 
