@@ -6943,3 +6943,65 @@ html body #root .site-shell #skills .skill-card-dark {
 @media (prefers-reduced-motion: reduce) {
   #skills .skills-tool-card, #skills .skills-chip { transition: none; }
 }
+
+
+/* Skills showcase refinements */
+#skills .skills-showcase {
+  margin-inline: 16px;
+  padding: 24px 20px;
+  gap: 22px 32px;
+}
+#skills .skills-group-title {
+  margin: 0 0 10px;
+  font-size: .8rem;
+  font-weight: 500;
+  color: var(--muted, #9fb0bf);
+}
+#skills .skills-tool-cards { gap: 10px; }
+#skills .skills-tool-card {
+  min-height: 62px;
+  gap: 10px;
+  padding: 12px 14px;
+  font-size: .95rem;
+  white-space: nowrap;
+}
+#skills .skills-tool-icon {
+  width: 36px;
+  height: 36px;
+  flex-basis: 36px;
+}
+#skills .skills-chips { gap: 8px; }
+#skills .skills-chip {
+  min-height: 0;
+  padding: 6px 12px;
+  font-size: .85rem;
+  line-height: 1.3;
+}
+@media (max-width: 760px) {
+  #skills .skills-showcase {
+    margin-inline: 8px;
+    padding: 18px 14px;
+    gap: 20px;
+  }
+  #skills .skills-group-title { margin-bottom: 9px; font-size: .8rem; }
+  #skills .skills-tool-card {
+    min-height: 56px;
+    padding: 10px 11px;
+    gap: 8px;
+    font-size: .9rem;
+  }
+  #skills .skills-tool-icon { width: 32px; height: 32px; flex-basis: 32px; }
+  #skills .skills-tool-icon svg { width: 20px; height: 20px; }
+  #skills .skills-chip { padding: 6px 11px; font-size: .82rem; }
+}
+@media (max-width: 380px) {
+  #skills .skills-tool-card {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 7px;
+    padding: 9px 8px;
+    font-size: .82rem;
+  }
+  #skills .skills-tool-icon { width: 29px; height: 29px; flex-basis: 29px; }
+  #skills .skills-chip { font-size: .78rem; padding: 5px 9px; }
+}
