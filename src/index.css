@@ -7338,3 +7338,23 @@ html body #root .site-shell #skills .skill-card-dark {
     padding: 16px !important;
   }
 }
+
+
+/* Compact equal-height certificate cards */
+#certifications .cert,
+#certifications .cert-grid:not(.cert-grid-additional) .cert:nth-child(2n),
+#certifications .cert-grid-additional .cert:nth-child(2n) {
+  min-height: 124px !important;
+  height: 100%;
+  padding: 13px 15px !important;
+}
+@media (max-width: 767px) {
+  #certifications .cert,
+  #certifications .cert-grid:not(.cert-grid-additional) .cert:nth-child(2n),
+  #certifications .cert-grid-additional .cert:nth-child(2n) {
+    min-height: 118px !important;
+    padding: 12px 14px !important;
+  }
+  #certifications .cert h4 { line-height: 1.35; }
+  #certifications .cert p { line-height: 1.4; }
+}
