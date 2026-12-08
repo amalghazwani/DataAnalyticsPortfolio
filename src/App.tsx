@@ -481,23 +481,41 @@ export default function App() {
         <section id="skills" className="landing-section inner-page">
           <div className="page-container">
             <SectionTitle arabic={arabic} eyebrow={t.skills.eyebrow} title={t.skills.title} description={arabic ? 'الأدوات والمهارات التي أستخدمها لتحويل البيانات إلى رؤى واضحة.' : 'The tools and skills I use to turn data into clear insights.'}/>
-            <div className="skills-page-grid">
-              <div className="skills-marquee-track">
-                {[0, 1].map((copy) => (
-                  <div className="skills-marquee-group" key={copy} aria-hidden={copy === 1 ? true : undefined}>
-                    {skills.map((skill:string,i:number)=>{
-                      const Icon=[FileSpreadsheet,BarChart3,WandSparkles,Search,PieChart,FileText][i] ?? BarChart3;
-                      const skillAr:Record<string,string>={'Data Cleaning':'تنظيف البيانات','Data Analysis':'تحليل البيانات','Data Visualization':'تصور البيانات'};
-                      const displaySkill=arabic ? (skillAr[skill] ?? skill) : skill;
-                      return <div className="skill-card-dark" key={skill}>
-                        <span className="skill-no">0{i+1}</span>
-                        <span className="skill-icon-tile"><Icon size={22}/></span>
-                        <h3>{displaySkill}</h3><p>{arabic ? 'بيانات وتحليلات' : 'Data & Insights'}</p>
-                      </div>;
-                    })}
-                  </div>
-                ))}
-              </div>
+            <div className={arabic ? 'skills-showcase skills-showcase-ar' : 'skills-showcase'} dir={arabic ? 'rtl' : 'ltr'}>
+              <section className="skills-group skills-tools-group">
+                <h3 className="skills-group-title">{arabic ? 'الأدوات الأساسية' : 'Core Tools'}</h3>
+                <div className="skills-tool-cards">
+                  <div className="skills-tool-card"><span className="skills-tool-icon"><FileSpreadsheet size={25}/></span><span>Microsoft Excel</span></div>
+                  <div className="skills-tool-card"><span className="skills-tool-icon"><BarChart3 size={25}/></span><span>Power BI</span></div>
+                </div>
+              </section>
+
+              <section className="skills-group">
+                <h3 className="skills-group-title">{arabic ? 'مهارات Excel' : 'Excel Skills'}</h3>
+                <div className="skills-chips">
+                  <span className="skills-chip">Pivot Tables</span>
+                  <span className="skills-chip">Power Query</span>
+                </div>
+              </section>
+
+              <section className="skills-group">
+                <h3 className="skills-group-title">{arabic ? 'مهارات التحليل' : 'Analytical Skills'}</h3>
+                <div className="skills-chips">
+                  <span className="skills-chip">{arabic ? 'تنظيف البيانات' : 'Data Cleaning'}</span>
+                  <span className="skills-chip">{arabic ? 'تحليل البيانات' : 'Data Analysis'}</span>
+                  <span className="skills-chip">{arabic ? 'تصور البيانات' : 'Data Visualization'}</span>
+                  <span className="skills-chip">{arabic ? 'لوحات المعلومات' : 'Dashboard Development'}</span>
+                </div>
+              </section>
+
+              <section className="skills-group">
+                <h3 className="skills-group-title">{arabic ? 'المهارات الشخصية' : 'Professional Strengths'}</h3>
+                <div className="skills-chips skills-soft-chips">
+                  <span className="skills-chip">{arabic ? 'التفكير التحليلي' : 'Analytical Thinking'}</span>
+                  <span className="skills-chip">{arabic ? 'الدقة والانتباه للتفاصيل' : 'Attention to Detail'}</span>
+                  <span className="skills-chip">{arabic ? 'توصيل النتائج والرؤى' : 'Communicating Insights'}</span>
+                </div>
+              </section>
             </div>
           </div>
         </section>
