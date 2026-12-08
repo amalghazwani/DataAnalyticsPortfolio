@@ -7367,3 +7367,115 @@ h1, h2, h3, h4, h5, h6, p, li, span, label,
 *::before, *::after {
   font-family: var(--font) !important;
 }
+
+
+/* About section — concise introduction and three clear process cards */
+#about .page-title h1 {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.4;
+  margin: 0 0 8px;
+  font-family: var(--font);
+}
+#about .page-title .eyebrow {
+  font-size: .85rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #5CA3B2;
+  margin: 0 0 4px;
+}
+#about .page-title .page-description {
+  max-width: 560px;
+  margin: 0 0 8px;
+  color: var(--muted, #9FB0BF);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.8;
+}
+#about .about-content { max-width: 100%; margin-top: 8px; }
+#about .group-title {
+  color: var(--muted, #9FB0BF);
+  font-size: .85rem;
+  font-weight: 500;
+  margin: 28px 0 6px;
+}
+#about .group-text {
+  max-width: 560px;
+  margin: 0 0 16px;
+  color: var(--text, #F1F6F9);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.8;
+}
+#about .about-steps {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+#about .about-step {
+  min-width: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px;
+  background: var(--card, #1E2D3B);
+  border: 1px solid var(--border, #2E4254);
+  border-radius: 14px;
+}
+#about .step-number {
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border, #2E4254);
+  border-radius: 10px;
+  color: var(--accent, #5CA3B2);
+  font-size: .85rem;
+  font-weight: 600;
+  line-height: 1;
+}
+#about .about-step h4 {
+  margin: 0 0 4px;
+  color: var(--text, #F1F6F9);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+#about .about-step p {
+  margin: 0;
+  color: var(--muted, #9FB0BF);
+  font-size: .85rem;
+  font-weight: 400;
+  line-height: 1.7;
+}
+#about .about-step > div { min-width: 0; }
+#about .about-content.rtl,
+#about .about-content.rtl .group-text { text-align: right; }
+html[lang="ar"] #about .page-description,
+html[lang="ar"] #about .group-text,
+html[lang="ar"] #about .about-step p { line-height: 1.9; }
+@media (min-width: 768px) {
+  #about .about-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #about .about-step { flex-direction: column; min-height: 100%; }
+  #about .about-step h4 { font-size: 1.125rem; }
+  #about .about-step p { font-size: .875rem; }
+}
+@media (min-width: 1024px) {
+  #about .page-title h1 { font-size: 2.5rem; }
+  #about .page-title .page-description { font-size: 1.125rem; }
+  #about .group-text { font-size: 1.0625rem; }
+  #about .about-step h4 { font-size: 1.25rem; }
+  #about .about-step p { font-size: .9rem; }
+}
+@media (max-width: 767px) {
+  #about .page-title h1 { font-size: 1.75rem; line-height: 1.45; }
+  #about .page-title .page-description { font-size: 1rem; line-height: 1.8; }
+  #about .group-title { margin-top: 24px; }
+  #about .group-text { font-size: 1rem; margin-bottom: 14px; }
+  #about .about-steps { gap: 10px; }
+  #about .about-step { padding: 14px; gap: 12px; }
+  #about .about-step h4 { font-size: 1rem; }
+  #about .about-step p { font-size: .85rem; }
+}
