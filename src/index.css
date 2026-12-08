@@ -7239,3 +7239,67 @@ html body #root .site-shell #skills .skill-card-dark {
 @media (prefers-reduced-motion: reduce) {
   #certifications .cert { transition: none; }
 }
+
+
+/* Final certificate section polish */
+#certifications {
+  padding-bottom: 56px !important;
+}
+#certifications .cert-grid {
+  gap: 12px !important;
+}
+#certifications .cert {
+  box-sizing: border-box;
+  margin: 0 !important;
+  padding: 16px !important;
+  min-height: 0;
+  background: var(--card, #1E2D3B) !important;
+  border: 1px solid var(--border, #2E4254) !important;
+  border-radius: 14px !important;
+}
+#certifications .cert-grid:not(.cert-grid-additional) .cert:nth-child(2n) {
+  transform: translateY(7px);
+}
+#certifications .cert-grid-additional .cert:nth-child(2n) {
+  transform: translateX(7px);
+}
+#certifications .cert-type { display: none !important; }
+#certifications .group-title {
+  font-size: .85rem !important;
+  font-weight: 500 !important;
+  color: var(--muted, #9FB0BF) !important;
+  margin: 28px 0 12px !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+#certifications .cert-link,
+#certifications .cert-link:hover,
+#certifications .cert-link:focus {
+  text-decoration: none !important;
+}
+#certifications .certifications-heading .eyebrow {
+  display: block !important;
+  width: fit-content;
+  padding: 0 !important;
+  margin: 0 0 4px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #5CA3B2 !important;
+  font-size: .85rem !important;
+  font-weight: 500 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+.site-shell .brand .brand-mark {
+  font-family: inherit !important;
+  font-weight: 700 !important;
+}
+@media (max-width: 767px) {
+  #certifications { padding-bottom: 52px !important; }
+  #certifications .cert-grid { gap: 10px !important; }
+  #certifications .cert {
+    padding: 14px !important;
+  }
+}
