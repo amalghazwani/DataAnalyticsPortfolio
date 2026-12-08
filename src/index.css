@@ -7554,3 +7554,47 @@ html[lang="ar"] #about .about-step p { line-height: 1.9; }
     transform: none !important;
   }
 }
+
+
+/* Certificate cards use the same interaction language as the About cards */
+#certifications .cert {
+  transition: transform .24s ease, border-color .24s ease,
+              box-shadow .24s ease, background .24s ease !important;
+  will-change: transform;
+}
+@media (hover: hover) and (pointer: fine) {
+  #certifications .cert:hover,
+  #certifications .cert:focus-within {
+    border-color: var(--accent, #5CA3B2) !important;
+    box-shadow: 0 12px 26px rgba(0,0,0,.12) !important;
+    background: color-mix(in srgb, var(--card, #1E2D3B) 94%, var(--accent, #5CA3B2)) !important;
+  }
+  #certifications .cert-grid:not(.cert-grid-additional) .cert:hover,
+  #certifications .cert-grid:not(.cert-grid-additional) .cert:focus-within {
+    transform: translateY(-4px) !important;
+  }
+  #certifications .cert-grid:not(.cert-grid-additional) .cert:nth-child(2n):hover,
+  #certifications .cert-grid:not(.cert-grid-additional) .cert:nth-child(2n):focus-within {
+    transform: translateY(5px) !important;
+  }
+  #certifications .cert-grid-additional .cert:hover,
+  #certifications .cert-grid-additional .cert:focus-within {
+    transform: translateY(-4px) !important;
+  }
+  #certifications .cert-grid-additional .cert:nth-child(2n):hover,
+  #certifications .cert-grid-additional .cert:nth-child(2n):focus-within {
+    transform: translate(10px, -4px) !important;
+  }
+}
+#certifications .cert:active {
+  box-shadow: 0 7px 16px rgba(0,0,0,.1) !important;
+}
+@media (max-width: 767px) {
+  #certifications .cert-grid:not(.cert-grid-additional) .cert:nth-child(2n):active,
+  #certifications .cert-grid-additional .cert:nth-child(2n):active {
+    transform: translateX(7px) scale(.99) !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #certifications .cert { will-change: auto; }
+}
