@@ -239,6 +239,7 @@ export default function App() {
   const [footerMenuOpen, setFooterMenuOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [selectedCertificate, setSelectedCertificate] = useState<{ title: string; src: string } | null>(null);
+  const [selectedCertificateDetails, setSelectedCertificateDetails] = useState<(typeof certifications)[number] | null>(null);
 
   const [showIntro, setShowIntro] = useState(true);
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {
@@ -452,10 +453,7 @@ export default function App() {
                   type="button"
                   className="certification-card"
                   key={certificate.file}
-                  onClick={() => setSelectedCertificate({
-                    title: arabic ? certificate.title : (certificate.subtitle ? certificate.title : certificate.title),
-                    src: projectImageSrc(`certificates/${certificate.file}`)
-                  })}
+                  onClick={() => setSelectedCertificateDetails(certificate)}
                   aria-label={arabic ? `عرض شهادة ${certificate.title}` : `View certificate: ${certificate.title}`}
                 >
                   <span className="certification-card-top">
@@ -602,6 +600,29 @@ export default function App() {
                 </section>
               )}
               <div className="modal-stats">{selectedProject.stats?.map(stat=><div className="stat" key={stat.label}><small>{stat.label}</small><strong>{stat.value}</strong></div>)}</div>
+            </div>
+          </section>
+        </div>
+      )}
+      {selectedCertificateDetails && (
+        <div className="certificate-details-backdrop" role="presentation" onClick={() => setSelectedCertificateDetails(null)}>
+          <section className="certificate-details-modal" role="dialog" aria-modal="true" aria-label={selectedCertificateDetails.title} onClick={event => event.stopPropagation()}>
+            <button className="certificate-details-close" type="button" onClick={() => setSelectedCertificateDetails(null)} aria-label={arabic ? 'إغلاق' : 'Close'}><X size={19}/></button>
+            <span className="certificate-details-number">{String(certifications.indexOf(selectedCertificateDetails) + 1).padStart(2, '0')}</span>
+            <span className="certificate-details-type">{arabic ? selectedCertificateDetails.typeAr : selectedCertificateDetails.type}</span>
+            <h2>{selectedCertificateDetails.title}</h2>
+            <p className="certificate-details-subtitle">{selectedCertificateDetails.subtitle}</p>
+            <dl>
+              <div><dt>{arabic ? 'الجهة المانحة' : 'Issuing Organization'}</dt><dd>{arabic ? selectedCertificateDetails.issuerAr : selectedCertificateDetails.issuer}</dd></div>
+              <div><dt>{arabic ? 'التفاصيل' : 'Details'}</dt><dd>{arabic ? selectedCertificateDetails.detailAr : selectedCertificateDetails.detail}</dd></div>
+            </dl>
+            <div className="certificate-details-actions">
+              <button type="button" onClick={() => { setSelectedCertificate({ title: selectedCertificateDetails.title, src: projectImageSrc(`certificates/${selectedCertificateDetails.file}`) }); setSelectedCertificateDetails(null); }}>
+                <Search size={16}/>{arabic ? 'فتح الشهادة' : 'View Certificate'}
+              </button>
+              <a href={projectImageSrc(`certificates/${selectedCertificateDetails.file}`)} download>
+                <ArrowDown size={16}/>{arabic ? 'تحميل PDF' : 'Download PDF'}
+              </a>
             </div>
           </section>
         </div>
