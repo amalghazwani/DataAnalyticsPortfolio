@@ -9,81 +9,73 @@ type Section = typeof sections[number];
 
 const certifications = [
   {
-    file: 'tamheer-on-the-job-training.pdf',
-    title: 'شهادة إتمام التدريب على رأس العمل',
-    subtitle: 'On-the-Job Training Certificate of Completion',
-    issuer: 'Human Resources Development Fund (HRDF)',
-    issuerAr: 'صندوق تنمية الموارد البشرية (هدف)',
-    detail: 'Institutional Performance Specialist · General Directorate of Education in Jazan',
-    detailAr: 'أخصائية أداء مؤسسي · الإدارة العامة للتعليم بمنطقة جازان',
-    type: 'Professional Training',
-    typeAr: 'تدريب مهني',
-  },
-  {
     file: 'data-analytics-guided-learning-skillup-i.pdf',
     title: 'Data Analytics Guided Learning Experience',
-    subtitle: 'SkillUp Online · IBM SkillsBuild',
-    issuer: 'SkillUp Online & IBM SkillsBuild',
-    issuerAr: 'SkillUp Online وIBM SkillsBuild',
-    detail: '7 October – 31 December 2024',
-    detailAr: '7 أكتوبر – 31 ديسمبر 2024',
-    type: 'Guided Learning',
-    typeAr: 'تعلّم موجّه',
+    titleAr: 'تجربة التعلّم الموجّه في تحليل البيانات',
+    issuer: 'SkillUp Online · IBM SkillsBuild',
+    issuerAr: 'SkillUp Online · IBM SkillsBuild',
+    year: '2024',
+    type: 'Certificate',
+    typeAr: 'شهادة',
+  },
+  {
+    file: 'power-bi-data-analysis-visualization-workshop.pdf',
+    title: 'Data Analysis and Visualization Using Power BI',
+    titleAr: 'تحليل البيانات وتصورها باستخدام Power BI',
+    issuer: 'Professional Association of Statisticians and Data Scientists',
+    issuerAr: 'الجمعية المهنية للإحصائيين وعلماء البيانات',
+    year: '2025',
+    type: 'Workshop',
+    typeAr: 'ورشة عمل',
+  },
+  {
+    file: 'fundamentals-of-artificial-intelligence.pdf',
+    title: 'Fundamentals of Artificial Intelligence',
+    titleAr: 'أساسيات الذكاء الاصطناعي',
+    issuer: 'Saudi Data & AI Authority (SDAIA)',
+    issuerAr: 'الهيئة السعودية للبيانات والذكاء الاصطناعي (سدايا)',
+    year: '2025',
+    type: 'Certificate',
+    typeAr: 'شهادة',
   },
   {
     file: 'ibm-data-fundamentals.pdf',
     title: 'Data Fundamentals',
-    subtitle: 'IBM SkillsBuild',
+    titleAr: 'أساسيات البيانات',
     issuer: 'IBM SkillsBuild',
     issuerAr: 'IBM SkillsBuild',
-    detail: 'Issued 23 October 2024',
-    detailAr: 'تاريخ الإصدار: 23 أكتوبر 2024',
+    year: '2024',
     type: 'Certificate',
     typeAr: 'شهادة',
   },
   {
     file: 'tharaa-first-data-journey.pdf',
     title: 'The First Data Journey',
-    subtitle: 'Introduction to Data Analysis',
-    issuer: 'Tharaa',
-    issuerAr: 'ثراء',
-    detail: '15 training hours · Excel, Power BI, KPIs & career readiness',
-    detailAr: '15 ساعة تدريبية · Excel وPower BI ومؤشرات الأداء والاستعداد المهني',
-    type: 'Data Analytics',
-    typeAr: 'تحليل البيانات',
+    titleAr: 'رحلة البيانات الأولى',
+    issuer: 'Tharaa Training Company',
+    issuerAr: 'شركة ثراء للتدريب',
+    year: '2025',
+    type: 'Training',
+    typeAr: 'تدريب',
   },
-  {
-    file: 'power-bi-data-analysis-visualization-workshop.pdf',
-    title: 'Data Analysis and Visualization Using Power BI',
-    subtitle: 'Workshop Attendance',
-    issuer: 'Professional Association of Statisticians and Data Scientists',
-    issuerAr: 'الجمعية المهنية للإحصائيين وعلماء البيانات',
-    detail: '4 hours · 13 & 15 October 2025',
-    detailAr: '4 ساعات · 13 و15 أكتوبر 2025',
-    type: 'Workshop',
-    typeAr: 'ورشة عمل',
-  },
+] as const;
+
+const additionalTraining = [
   {
     file: 'capm-project-management-training.pdf',
     title: 'CAPM Project Management Training',
-    subtitle: 'Preparation Camp Attendance',
+    titleAr: 'التدريب على إدارة المشاريع CAPM',
     issuer: 'Club of the College of Economics and Administration · King Abdulaziz University',
     issuerAr: 'نادي كلية الاقتصاد والإدارة · جامعة الملك عبدالعزيز',
-    detail: '23 training hours · 19–23 November 2023',
-    detailAr: '23 ساعة تدريبية · 19–23 نوفمبر 2023',
-    type: 'Project Management',
-    typeAr: 'إدارة المشاريع',
+    year: '2023',
   },
   {
-    file: 'fundamentals-of-artificial-intelligence.pdf',
-    title: 'Fundamentals of Artificial Intelligence',
-    subtitle: 'SDAIA',
-    issuer: 'Saudi Data & AI Authority (SDAIA)',
-    issuerAr: 'الهيئة السعودية للبيانات والذكاء الاصطناعي (سدايا)',
-    detail: 'Artificial intelligence fundamentals',
-    detailAr: 'أساسيات الذكاء الاصطناعي',
-    type: 'Artificial Intelligence',
-    typeAr: 'الذكاء الاصطناعي',
+    file: 'tamheer-on-the-job-training.pdf',
+    title: 'On-the-Job Training Certificate',
+    titleAr: 'شهادة إتمام التدريب على رأس العمل',
+    issuer: 'Human Resources Development Fund (HRDF)',
+    issuerAr: 'صندوق تنمية الموارد البشرية (هدف)',
+    year: '',
   },
 ] as const;
 
@@ -239,7 +231,6 @@ export default function App() {
   const [footerMenuOpen, setFooterMenuOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [selectedCertificate, setSelectedCertificate] = useState<{ title: string; src: string } | null>(null);
-  const [selectedCertificateDetails, setSelectedCertificateDetails] = useState<(typeof certifications)[number] | null>(null);
 
   const [showIntro, setShowIntro] = useState(true);
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {
@@ -435,49 +426,49 @@ export default function App() {
 
         <section id="certifications" className="landing-section inner-page certifications-section section-alt">
           <div className="page-container">
-            <SectionTitle
-              arabic={arabic}
-              eyebrow={arabic ? 'الشهادات والإنجازات' : 'Certifications & Learning'}
-              title={arabic ? 'رحلتي في التعلّم والتطوير' : 'Learning, Growth & Credentials'}
-              description={arabic
-                ? 'تعكس هذه الشهادات والبرامج جزءًا من رحلتي في تطوير مهاراتي في تحليل البيانات والتقنية والإدارة. وأحرص على مواصلة التعلم واستكشاف المعارف والأدوات الجديدة وتطبيقها عمليًا.'
-                : 'These certificates and learning experiences reflect part of my growth in data analytics, technology, and professional practice. I remain committed to continuous learning, exploring new knowledge and tools, and applying them in practice.'}
-            />
-            <div className="certifications-intro">
-              <span className="certifications-count"><span className="certifications-count-icon" aria-hidden="true"><Award size={21}/></span><strong>07</strong><small>{arabic ? 'شهادات وبرامج' : 'Certificates & Programs'}</small></span>
-              <p>{arabic ? 'كل تجربة تعلّم تمثل خطوة جديدة في بناء المعرفة وتطبيقها.' : 'Every learning experience is another step toward building knowledge and putting it into practice.'}</p>
+            <div className="certifications-heading">
+              <p className="eyebrow">{arabic ? 'الشهادات والتدريب' : 'Certificates & Training'}</p>
+              <h2>{arabic ? 'التعلّم والتطوير' : 'Learning and Growth'}</h2>
+              <p className="section-lead">{arabic
+                ? 'شهادات وبرامج تدعم رحلتي في تحليل البيانات والتطوير المهني.'
+                : 'Certificates and programs supporting my growth in data analysis and professional development.'}</p>
             </div>
-            <div className="certifications-grid">
-              {certifications.map((certificate, index) => (
-                <button
-                  type="button"
-                  className="certification-card"
-                  key={certificate.file}
-                  onClick={() => setSelectedCertificateDetails(certificate)}
-                  aria-label={arabic ? `عرض شهادة ${certificate.title}` : `View certificate: ${certificate.title}`}
-                >
-                  <span className="certification-card-top">
-                    <span className="certification-index">{String(index + 1).padStart(2, '0')}</span>
-                    <span className="certification-type">{arabic ? certificate.typeAr : certificate.type}</span>
-                    <span className="certification-open"><ArrowDown size={17}/></span>
-                  </span>
-                  <span className="certification-icon"><FileText size={23}/></span>
-                  <span className="certification-copy">
-                    <strong>{certificate.title}</strong>
-                    <span className="certification-subtitle">{certificate.subtitle}</span>
-                    <span className="certification-issuer">{arabic ? certificate.issuerAr : certificate.issuer}</span>
-                    <span className="certification-detail">{arabic ? certificate.detailAr : certificate.detail}</span>
-                  </span>
-                  <span className="certification-card-footer">
-                    <span>{arabic ? 'اضغطي لعرض الشهادة' : 'Click to view certificate'}</span>
-                    <span className="certification-view-icon"><Search size={15}/></span>
-                  </span>
-                </button>
+
+            <h3 className="group-title">{arabic ? 'الشهادات' : 'Certificates'}</h3>
+            <div className="cert-grid">
+              {certifications.map(certificate => (
+                <article className="cert" key={certificate.file}>
+                  <div className="cert-copy">
+                    <span className="cert-type">{arabic ? certificate.typeAr : certificate.type}</span>
+                    <h4>{arabic ? certificate.titleAr : certificate.title}</h4>
+                    <p>{arabic ? certificate.issuerAr : certificate.issuer} · {certificate.year}</p>
+                  </div>
+                  <button className="cert-link" type="button" onClick={() => setSelectedCertificate({
+                    title: arabic ? certificate.titleAr : certificate.title,
+                    src: projectImageSrc(`certificates/${certificate.file}`)
+                  })}>{arabic ? 'عرض' : 'View'}</button>
+                </article>
+              ))}
+            </div>
+
+            <h3 className="group-title additional-training-title">{arabic ? 'تدريب إضافي' : 'Additional Training'}</h3>
+            <div className="cert-grid cert-grid-additional">
+              {additionalTraining.map(item => (
+                <article className="cert" key={item.file}>
+                  <div className="cert-copy">
+                    <span className="cert-type">{arabic ? 'تدريب' : 'Training'}</span>
+                    <h4>{arabic ? item.titleAr : item.title}</h4>
+                    <p>{arabic ? item.issuerAr : item.issuer}{item.year ? ` · ${item.year}` : ''}</p>
+                  </div>
+                  <button className="cert-link" type="button" onClick={() => setSelectedCertificate({
+                    title: arabic ? item.titleAr : item.title,
+                    src: projectImageSrc(`certificates/${item.file}`)
+                  })}>{arabic ? 'عرض' : 'View'}</button>
+                </article>
               ))}
             </div>
           </div>
         </section>
-
         <section id="skills" className="landing-section inner-page">
           <div className="page-container">
             <SectionTitle arabic={arabic} eyebrow={t.skills.eyebrow} title={t.skills.title} description={arabic ? 'الأدوات والمهارات التي أستخدمها لتحويل البيانات إلى رؤى واضحة.' : 'The tools and skills I use to turn data into clear insights.'}/>
@@ -626,29 +617,6 @@ export default function App() {
                 </section>
               )}
               <div className="modal-stats">{selectedProject.stats?.map(stat=><div className="stat" key={stat.label}><small>{stat.label}</small><strong>{stat.value}</strong></div>)}</div>
-            </div>
-          </section>
-        </div>
-      )}
-      {selectedCertificateDetails && (
-        <div className="certificate-details-backdrop" role="presentation" onClick={() => setSelectedCertificateDetails(null)}>
-          <section className="certificate-details-modal" role="dialog" aria-modal="true" aria-label={selectedCertificateDetails.title} onClick={event => event.stopPropagation()}>
-            <button className="certificate-details-close" type="button" onClick={() => setSelectedCertificateDetails(null)} aria-label={arabic ? 'إغلاق' : 'Close'}><X size={19}/></button>
-            <span className="certificate-details-number">{String(certifications.indexOf(selectedCertificateDetails) + 1).padStart(2, '0')}</span>
-            <span className="certificate-details-type">{arabic ? selectedCertificateDetails.typeAr : selectedCertificateDetails.type}</span>
-            <h2>{selectedCertificateDetails.title}</h2>
-            <p className="certificate-details-subtitle">{selectedCertificateDetails.subtitle}</p>
-            <dl>
-              <div><dt>{arabic ? 'الجهة المانحة' : 'Issuing Organization'}</dt><dd>{arabic ? selectedCertificateDetails.issuerAr : selectedCertificateDetails.issuer}</dd></div>
-              <div><dt>{arabic ? 'التفاصيل' : 'Details'}</dt><dd>{arabic ? selectedCertificateDetails.detailAr : selectedCertificateDetails.detail}</dd></div>
-            </dl>
-            <div className="certificate-details-actions">
-              <button type="button" onClick={() => { setSelectedCertificate({ title: selectedCertificateDetails.title, src: projectImageSrc(`certificates/${selectedCertificateDetails.file}`) }); setSelectedCertificateDetails(null); }}>
-                <Search size={16}/>{arabic ? 'فتح الشهادة' : 'View Certificate'}
-              </button>
-              <a href={projectImageSrc(`certificates/${selectedCertificateDetails.file}`)} download>
-                <ArrowDown size={16}/>{arabic ? 'تحميل PDF' : 'Download PDF'}
-              </a>
             </div>
           </section>
         </div>
