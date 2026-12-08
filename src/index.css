@@ -6737,3 +6737,91 @@ html body #root .site-shell #skills .skill-card-dark p {
 @media (max-width:420px) {
   html body #root .site-shell #skills .skills-page-grid { grid-template-columns:repeat(5,minmax(132px,1fr))!important; }
 }
+
+
+/* Skills marquee: static grid on desktop, gentle automatic motion on mobile */
+html body #root .site-shell #skills .skills-page-grid {
+  display:block!important;
+  overflow:visible!important;
+  border:0!important;
+  background:transparent!important;
+}
+html body #root .site-shell #skills .skills-marquee-track {
+  display:block;
+  width:100%;
+}
+html body #root .site-shell #skills .skills-marquee-group {
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:12px;
+}
+html body #root .site-shell #skills .skills-marquee-group[aria-hidden="true"] {
+  display:none;
+}
+html body #root .site-shell #skills .skill-card-dark {
+  transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease,background-color .35s ease!important;
+}
+@media (hover:hover) and (min-width:761px) {
+  html body #root .site-shell #skills .skill-card-dark:hover {
+    transform:translateY(-5px) scale(1.025)!important;
+    border-color:var(--accent)!important;
+    box-shadow:0 12px 28px rgba(92,163,178,.14)!important;
+  }
+}
+@media (max-width:760px) {
+  html body #root .site-shell #skills .skills-page-grid {
+    overflow:hidden!important;
+    width:100%;
+    padding:2px 0 10px!important;
+    direction:ltr;
+    -webkit-mask-image:linear-gradient(to right,transparent 0,#000 5%,#000 95%,transparent 100%);
+    mask-image:linear-gradient(to right,transparent 0,#000 5%,#000 95%,transparent 100%);
+  }
+  html body #root .site-shell #skills .skills-marquee-track {
+    display:flex;
+    width:max-content;
+    animation:skillsToolsMarquee 34s linear infinite;
+    will-change:transform;
+  }
+  html body #root .site-shell #skills .skills-marquee-group,
+  html body #root .site-shell #skills .skills-marquee-group[aria-hidden="true"] {
+    display:flex;
+    flex:0 0 auto;
+    width:max-content;
+    gap:8px;
+    padding-inline-end:8px;
+  }
+  html body #root .site-shell #skills .skill-card-dark {
+    flex:0 0 142px;
+    width:142px;
+    min-height:82px!important;
+    scroll-snap-align:none;
+  }
+  html body #root .site-shell #skills .skills-page-grid:hover .skills-marquee-track,
+  html body #root .site-shell #skills .skills-page-grid:active .skills-marquee-track,
+  html body #root .site-shell #skills .skills-page-grid:focus-within .skills-marquee-track {
+    animation-play-state:paused;
+  }
+}
+@keyframes skillsToolsMarquee {
+  from { transform:translateX(0); }
+  to { transform:translateX(-50%); }
+}
+@media (prefers-reduced-motion:reduce) {
+  html body #root .site-shell #skills .skills-marquee-track {
+    animation:none!important;
+    transform:none!important;
+  }
+  html body #root .site-shell #skills .skills-page-grid {
+    overflow-x:auto!important;
+    -webkit-mask-image:none;
+    mask-image:none;
+  }
+  html body #root .site-shell #skills .skills-marquee-group[aria-hidden="true"] {
+    display:none!important;
+  }
+  html body #root .site-shell #skills .skills-marquee-group {
+    display:flex;
+    width:max-content;
+  }
+}
