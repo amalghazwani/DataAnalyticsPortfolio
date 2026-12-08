@@ -6681,3 +6681,59 @@ html body #root .site-shell[data-theme="light"] main.landing-main {
   .certification-view-icon { width:23px; height:23px; }
   .certificate-details-modal { padding:24px 18px 18px; }
 }
+
+
+/* Skills & tools: five compact horizontal cards in one row */
+html body #root .site-shell #skills .skills-page-grid {
+  display:grid!important;
+  grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  gap:12px!important;
+  background:transparent!important;
+  border:0!important;
+}
+html body #root .site-shell #skills .skill-card-dark {
+  min-width:0!important;
+  min-height:86px!important;
+  padding:14px 12px!important;
+  display:grid!important;
+  grid-template-columns:38px minmax(0,1fr)!important;
+  grid-template-rows:auto auto!important;
+  align-content:center!important;
+  align-items:center!important;
+  column-gap:10px!important;
+  row-gap:3px!important;
+  border:1px solid var(--line)!important;
+  border-radius:14px!important;
+  background:var(--panel)!important;
+  box-shadow:none!important;
+}
+html body #root .site-shell #skills .skill-card-dark .skill-no { top:7px!important; inset-inline-end:9px!important; font-size:8px!important; }
+html body #root .site-shell #skills .skill-icon-tile {
+  grid-column:1!important;grid-row:1 / span 2!important;
+  width:36px!important;height:36px!important;border-radius:11px!important;
+}
+html body #root .site-shell #skills .skill-icon-tile svg { width:17px!important;height:17px!important; }
+html body #root .site-shell #skills .skill-card-dark h3 {
+  grid-column:2!important;grid-row:1!important;
+  min-width:0!important;margin:0!important;
+  font-size:clamp(10px,.95vw,13px)!important;line-height:1.35!important;
+  overflow-wrap:anywhere!important;
+}
+html body #root .site-shell #skills .skill-card-dark p {
+  grid-column:2!important;grid-row:2!important;
+  margin:0!important;font-size:8px!important;line-height:1.25!important;
+  letter-spacing:.04em!important;text-transform:none!important;
+}
+@media (max-width:760px) {
+  html body #root .site-shell #skills .skills-page-grid {
+    grid-template-columns:repeat(5,minmax(142px,1fr))!important;
+    overflow-x:auto!important;
+    padding:0 0 8px!important;
+    scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;
+  }
+  html body #root .site-shell #skills .skill-card-dark { scroll-snap-align:start; }
+}
+@media (max-width:420px) {
+  html body #root .site-shell #skills .skills-page-grid { grid-template-columns:repeat(5,minmax(132px,1fr))!important; }
+}
