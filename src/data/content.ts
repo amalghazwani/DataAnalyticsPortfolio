@@ -13,7 +13,6 @@ export const skills = [
   'Data Cleaning',
   'Data Analysis',
   'Data Visualization',
-  'Microsoft Word',
 ] as const;
 
 export const experience = [
