@@ -230,6 +230,7 @@ export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [footerMenuOpen, setFooterMenuOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [projectFilter, setProjectFilter] = useState<'All' | 'Excel' | 'Power BI'>('All');
   const [selectedCertificate, setSelectedCertificate] = useState<{ title: string; src: string } | null>(null);
 
   const [showIntro, setShowIntro] = useState(true);
@@ -383,6 +384,8 @@ export default function App() {
       stats: project.stats?.map(stat => ({ ...stat, label: ar.labels[stat.label] ?? stat.label })),
     };
   }), [arabic]);
+
+  const filteredProjects = localizedProjects.filter(project => projectFilter === 'All' || project.tools.includes(projectFilter));
 
   const selectedVideo = selectedProject?.video || null;
 
@@ -568,22 +571,21 @@ export default function App() {
         <section id="projects" className="landing-section inner-page section-alt">
           <div className="page-container">
             <SectionTitle arabic={arabic} eyebrow={t.projects.eyebrow} title={t.projects.title} description={arabic ? 'نماذج عملية من أعمال تحليل البيانات والتصور البصري.' : 'Selected work across sales, retail, and travel analytics.'}/>
-            <div className="projects-page-grid">{localizedProjects.map((project:Project,i:number)=>{ const cardSummary = project.name === 'تحليل مبيعات وأرباح Superstore' ? (arabic ? 'لوحة Excel لمتابعة المبيعات والأرباح والأداء حسب المنطقة.' : 'An Excel dashboard tracking sales, profit, and regional performance.') : project.description.split(/[.!؟]/)[0]; return <article className="project-card-dark" key={project.name}>
-              <div className="project-image">
-                <img src={projectImageSrc(project.image)} alt={project.name}/>
-              </div>
-              <div className="project-info">
-                <div className="project-meta-row">
-                  <div className="tool-row">{project.tools.map(tool=><span key={tool}>{tool}</span>)}</div>
-                  <p className="project-number">0{i+1}</p>
+            <div className="project-filters" role="group" aria-label={arabic ? 'تصفية المشاريع حسب الأداة' : 'Filter projects by tool'}>
+              {(['All', 'Excel', 'Power BI'] as const).map(filter => (
+                <button key={filter} type="button" className={projectFilter === filter ? 'project-filter active' : 'project-filter'} onClick={() => setProjectFilter(filter)}>
+                  {filter === 'All' ? (arabic ? 'الكل' : 'All') : filter}
+                </button>
+              ))}
+            </div>
+            <div className="projects-page-grid">{filteredProjects.map((project:Project)=>(
+              <article className="project-card-dark" key={project.name}>
+                <div className="project-image">
+                  <img src={projectImageSrc(project.image)} alt={project.name}/>
                 </div>
-                <h2>{project.name}</h2>
-                <p className="project-card-summary">{cardSummary}</p>
-                <p className="project-hint">{arabic ? "للاطلاع على صورة لوحة المعلومات والتفاصيل كاملة، اختاري عرض المشروع." : "Open View Project to see the full dashboard image and details."}</p>
-                <div className="stats-grid">{project.stats?.slice(0,3).map(stat=><div className="stat" key={stat.label}><small>{stat.label}</small><strong>{stat.value}</strong></div>)}</div>
-                <button className="project-view-btn" onClick={() => setSelectedProject(project)}>{arabic ? "عرض المشروع" : "View Project"}<ArrowDown size={16}/></button>
-              </div>
-            </article>; })}</div>
+                <button className="project-view-btn" type="button" onClick={() => setSelectedProject(project)}>{arabic ? 'عرض المشروع' : 'View Project'}<ArrowDown size={16}/></button>
+              </article>
+            ))}</div>
           </div>
         </section>
 
