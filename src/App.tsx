@@ -418,11 +418,11 @@ export default function App() {
           <div className="page-container">
             <SectionTitle arabic={arabic} eyebrow={t.about.eyebrow} title={t.about.title} description={t.about.description}/>
             <div className={arabic ? 'about-content rtl' : 'about-content'}>
-              <h3 className="group-title">{t.about.groupTitle}</h3>
-              <p className="group-text">{t.about.groupText}</p>
+              <h3 className="group-title about-stagger" style={{ '--about-delay': '360ms' } as React.CSSProperties}>{t.about.groupTitle}</h3>
+              <p className="group-text about-stagger" style={{ '--about-delay': '560ms' } as React.CSSProperties}>{t.about.groupText}</p>
               <div className="about-steps">
                 {t.about.steps.map((step:any,i:number)=>(
-                  <article className="about-step" key={step.title}>
+                  <article className="about-step about-stagger" style={{ '--about-delay': `${760 + i * 180}ms` } as React.CSSProperties} key={step.title}>
                     <span className="step-number">0{i+1}</span>
                     <div>
                       <h4>{step.title}</h4>
