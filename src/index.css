@@ -7674,3 +7674,25 @@ html[lang="ar"] #about .about-step p { line-height: 1.9; }
 @media (max-width: 767px) {
   #about .group-title { font-size: 1.15rem !important; }
 }
+
+
+/* Word-by-word entrance for every paragraph across the portfolio */
+.site-shell p.paragraph-reveal .paragraph-reveal-word {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(7px);
+  transition: opacity .38s ease, transform .38s ease;
+  transition-delay: 0ms;
+}
+.site-shell p.paragraph-reveal.words-visible .paragraph-reveal-word {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: var(--word-delay, 0ms);
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-shell p.paragraph-reveal .paragraph-reveal-word {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
