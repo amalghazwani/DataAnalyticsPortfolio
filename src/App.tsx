@@ -297,6 +297,51 @@ export default function App() {
   }, [language, arabic, theme]);
 
   useEffect(() => {
+    const paragraphs = Array.from(document.querySelectorAll<HTMLElement>(
+      '.site-shell p:not(.eyebrow)'
+    ));
+
+    paragraphs.forEach(paragraph => {
+      const walker = document.createTreeWalker(paragraph, NodeFilter.SHOW_TEXT);
+      const nodes: Text[] = [];
+      while (walker.nextNode()) {
+        const node = walker.currentNode as Text;
+        if (node.textContent?.trim()) nodes.push(node);
+      }
+
+      let wordIndex = 0;
+      nodes.forEach(node => {
+        const fragment = document.createDocumentFragment();
+        const parts = (node.textContent ?? '').split(/(\\s+)/);
+        parts.forEach(part => {
+          if (!part) return;
+          if (/^\\s+$/.test(part)) {
+            fragment.appendChild(document.createTextNode(part));
+          } else {
+            const word = document.createElement('span');
+            word.className = 'paragraph-reveal-word';
+            word.textContent = part;
+            word.style.setProperty('--word-delay', `${wordIndex * 55}ms`);
+            fragment.appendChild(word);
+            wordIndex += 1;
+          }
+        });
+        node.parentNode?.replaceChild(fragment, node);
+      });
+      paragraph.classList.add('paragraph-reveal');
+    });
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        entry.target.classList.toggle('words-visible', entry.isIntersecting);
+      });
+    }, { threshold: 0.15 });
+
+    paragraphs.forEach(paragraph => observer.observe(paragraph));
+    return () => observer.disconnect();
+  }, [language]);
+
+  useEffect(() => {
     const elements = sections.map(id => document.getElementById(id)).filter(Boolean) as HTMLElement[];
     const revealTargets = Array.from(document.querySelectorAll<HTMLElement>('.inner-page'));
     const observer = new IntersectionObserver(
