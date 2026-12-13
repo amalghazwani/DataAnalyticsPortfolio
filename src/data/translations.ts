@@ -29,10 +29,10 @@ export const translations: Record<Language, TranslationSet> = {
     },
     about: {
       eyebrow: 'About',
-      title: 'Making data easy to understand',
-      description: 'I create practical dashboards and reports in Excel and Power BI, with a focus on clear presentation and useful analysis.',
+      title: 'Learning by building',
+      description: "I'm building my path in data analysis through hands-on projects. I enjoy turning messy data into something people can understand and act on, and I'm looking for an opportunity to keep growing in the field.",
       groupTitle: 'My approach',
-      groupText: 'Each project follows three stages, from preparing the data to presenting the results.',
+      groupText: 'I follow a simple three-step process on every project.',
       steps: [
         { title: 'Clean and prepare data', text: 'I organize and prepare data so it is ready for analysis.' },
         { title: 'Analyze patterns', text: 'I explore trends and patterns to find meaningful insights.' },
@@ -80,13 +80,13 @@ export const translations: Record<Language, TranslationSet> = {
     },
     about: {
       eyebrow: 'نبذة عني',
-      title: 'أجعل البيانات سهلة الفهم',
-      description: 'أصمم تقارير ولوحات معلومات عملية باستخدام Excel وPower BI، مع التركيز على وضوح العرض ودقة التحليل.',
+      title: 'أتعلم بالتطبيق',
+      description: 'أبني مساري في تحليل البيانات من خلال مشاريع تطبيقية. أستمتع بتحويل البيانات غير المرتبة إلى شيء يسهل فهمه والتصرف بناءً عليه، وأبحث عن فرصة أواصل فيها التطور في هذا المجال.',
       groupTitle: 'أسلوبي',
-      groupText: 'أعمل على كل مشروع عبر ثلاث مراحل، تبدأ بتجهيز البيانات وتنتهي بعرض النتائج.',
+      groupText: 'أتبع عملية بسيطة من ثلاث خطوات في كل مشروع.',
       steps: [
-        { title: 'تنظيف البيانات وتجهيزها', text: 'أحوّل البيانات غير المرتبة إلى جداول نظيفة جاهزة للتحليل.' },
-        { title: 'تحليل الأنماط', text: 'أستكشف الاتجاهات والأنماط لاكتشاف رؤى ذات معنى.' },
+        { title: 'تنظيف البيانات وتجهيزها', text: 'أرتب البيانات وأجهزها لتكون جاهزة للتحليل.' },
+        { title: 'تحليل الأنماط', text: 'أستكشف الاتجاهات والأنماط للوصول إلى رؤى ذات معنى.' },
         { title: 'عرض النتائج بوضوح', text: 'أعرض النتائج في لوحات معلومات واضحة مع توصيات مفيدة.' },
       ],
     },
