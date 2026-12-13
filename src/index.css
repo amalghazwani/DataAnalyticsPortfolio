@@ -7902,3 +7902,36 @@ html[lang="ar"] #about .about-step p { line-height: 1.9; }
   .projects-page-grid { grid-template-columns:1fr; gap:18px; }
   .project-card-dark { padding:10px; }
 }
+
+
+/* Spacing and mobile project-image alignment refinements */
+.site-shell main .landing-section.inner-page {
+  padding:80px 0;
+}
+.site-shell main .landing-section.inner-page .page-title,
+.site-shell main .landing-section.inner-page.section-alt .page-title {
+  margin-bottom:36px;
+}
+.site-shell .project-card-dark .project-image {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  max-width:100%;
+  margin:0 auto;
+  box-sizing:border-box;
+}
+.site-shell .project-card-dark .project-image img {
+  display:block;
+  width:100%;
+  max-width:100%;
+  height:100%;
+  margin-inline:auto;
+  object-fit:contain!important;
+  object-position:center center!important;
+}
+@media (max-width:767px) {
+  .site-shell main .landing-section.inner-page {
+    padding:56px 0;
+  }
+}
