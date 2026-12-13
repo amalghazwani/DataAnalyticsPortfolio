@@ -7935,3 +7935,72 @@ html[lang="ar"] #about .about-step p { line-height: 1.9; }
     padding:56px 0;
   }
 }
+
+
+/* Final layout refinements: override legacy section spacing */
+html body #root .site-shell main.landing-main > section.landing-section.inner-page {
+  padding:56px 16px!important;
+}
+html body #root .site-shell main.landing-main > section.landing-section.inner-page .page-title {
+  margin-bottom:30px!important;
+}
+@media (min-width:768px) {
+  html body #root .site-shell main.landing-main > section.landing-section.inner-page {
+    padding:64px 24px!important;
+  }
+}
+@media (min-width:1024px) {
+  html body #root .site-shell main.landing-main > section.landing-section.inner-page {
+    padding:68px 24px!important;
+  }
+}
+
+/* Project filters align to the left at every viewport */
+.site-shell #projects .project-filters {
+  justify-content:flex-start!important;
+  margin-left:0!important;
+  margin-right:auto!important;
+}
+
+/* Compact project cards and give dashboard previews a landscape frame */
+.site-shell #projects .projects-page-grid {
+  gap:18px!important;
+}
+.site-shell #projects .project-card-dark {
+  padding:8px!important;
+  border-radius:16px!important;
+  min-height:0!important;
+  height:auto!important;
+}
+.site-shell #projects .project-card-dark .project-image {
+  width:100%!important;
+  aspect-ratio:16/9!important;
+  height:auto!important;
+  min-height:0!important;
+  margin:0 auto!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  border-radius:10px!important;
+  overflow:hidden!important;
+  background:transparent!important;
+}
+.site-shell #projects .project-card-dark .project-image img {
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:100%!important;
+  max-height:100%!important;
+  margin:0 auto!important;
+  object-fit:contain!important;
+  object-position:50% 50%!important;
+  transform:none!important;
+}
+.site-shell #projects .project-card-dark .project-view-btn {
+  min-height:42px!important;
+  margin-top:8px!important;
+}
+@media (max-width:640px) {
+  .site-shell #projects .project-card-dark { padding:8px!important; }
+  .site-shell #projects .project-filters { margin-bottom:18px!important; }
+}
