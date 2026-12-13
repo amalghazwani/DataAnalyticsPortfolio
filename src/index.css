@@ -7618,3 +7618,47 @@ html[lang="ar"] #about .about-step p { line-height: 1.9; }
   border-color: var(--accent) !important;
   color: #16212C !important;
 }
+
+
+/* About: clearer hierarchy, comfortable reading, and sequential entrance */
+#about .group-title {
+  color: var(--text, #F1F6F9) !important;
+  font-family: var(--font) !important;
+  font-size: clamp(1.75rem, 3.2vw, 2.5rem) !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  margin: 14px 0 10px !important;
+}
+#about .group-text {
+  max-width: 680px;
+  color: var(--muted, #9FB0BF) !important;
+  font-family: var(--font) !important;
+  font-size: clamp(1rem, 1.15vw, 1.1rem) !important;
+  font-weight: 400;
+  line-height: 1.85 !important;
+  margin: 0 0 22px !important;
+}
+#about .about-stagger {
+  opacity: 0;
+  transform: translateY(18px);
+}
+#about.is-visible .about-stagger {
+  animation: aboutSequentialReveal .72s cubic-bezier(.2,.7,.2,1) both;
+  animation-delay: var(--about-delay, 0ms);
+}
+#about .about-step {
+  font-family: var(--font);
+  transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease, background .35s ease;
+}
+@keyframes aboutSequentialReveal {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (max-width: 767px) {
+  #about .group-title { font-size: 1.65rem !important; margin-top: 12px !important; }
+  #about .group-text { font-size: 1rem !important; line-height: 1.85 !important; margin-bottom: 18px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #about .about-stagger { opacity: 1; transform: none; }
+  #about.is-visible .about-stagger { animation: none; }
+}
