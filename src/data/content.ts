@@ -80,48 +80,6 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    name: 'Retail Sales Performance Analysis',
-    tools: ['Excel'],
-    description:
-      'An exploratory Excel analysis of retail revenue, product categories, sales channels, and returns.',
-    image: '/projects/retail-sales.png',
-    video: '/projects/SalesRetail_demo.mp4',
-    details: {
-      overview: 'This project analyzes 7,000 synthetic retail order lines in Excel to understand revenue performance, product demand, sales channels, and returned orders.',
-      analysis: [
-        'Prepared and reviewed the retail dataset, then summarized 7,000 order lines and 11,853 units.',
-        'Compared revenue across product categories, sales channels, countries, and time periods.',
-        'Reviewed return patterns to identify categories that may need closer attention.'
-      ],
-      insights: [
-        {
-          title: 'Electronics leads revenue',
-          finding: 'Electronics generated the highest category revenue at $326,204.01.',
-          recommendation: 'Continue monitoring Electronics performance and review the products and sales factors contributing to its revenue leadership.'
-        },
-        {
-          title: 'Apparel has the highest return rate',
-          finding: 'Apparel recorded the highest return rate at 20.70%.',
-          recommendation: 'Investigate return reasons for Apparel products, including product descriptions, quality issues, and customer expectations.'
-        },
-        {
-          title: 'Web is the leading sales channel',
-          finding: 'The Web channel contributed the highest revenue among the sales channels in the analysis.',
-          recommendation: 'Maintain the Web channel’s performance and compare channel-level trends to identify opportunities for improvement.'
-        }
-      ]
-    },
-    stats: [
-      { label: 'Total Revenue', value: '$773,924.37' },
-      { label: 'Order Lines', value: '7,000' },
-      { label: 'Total Units', value: '11,853' },
-      { label: 'Top Category', value: 'Electronics · $326,204.01' },
-      { label: 'Top Channel', value: 'Web' },
-      { label: 'Highest Return Rate', value: 'Apparel · 20.70%' },
-    ],
-  },
-
-  {
     name: 'Adidas Sales Performance Analysis',
     tools: ['Excel'],
     description:
@@ -202,6 +160,48 @@ export const projects: Project[] = [
       { label: 'Total Travel Cost', value: '$258,325' },
       { label: 'Most Visited', value: 'Paris' },
       { label: 'Most Common Stay', value: 'Hotels · 44%' },
+    ],
+  },
+
+  {
+    name: 'Retail Sales Performance Analysis',
+    tools: ['Excel'],
+    description:
+      'An exploratory Excel analysis of retail revenue, product categories, sales channels, and returns.',
+    image: '/projects/retail-sales.png',
+    video: '/projects/SalesRetail_demo.mp4',
+    details: {
+      overview: 'This project analyzes 7,000 synthetic retail order lines in Excel to understand revenue performance, product demand, sales channels, and returned orders.',
+      analysis: [
+        'Prepared and reviewed the retail dataset, then summarized 7,000 order lines and 11,853 units.',
+        'Compared revenue across product categories, sales channels, countries, and time periods.',
+        'Reviewed return patterns to identify categories that may need closer attention.'
+      ],
+      insights: [
+        {
+          title: 'Electronics leads revenue',
+          finding: 'Electronics generated the highest category revenue at $326,204.01.',
+          recommendation: 'Continue monitoring Electronics performance and review the products and sales factors contributing to its revenue leadership.'
+        },
+        {
+          title: 'Apparel has the highest return rate',
+          finding: 'Apparel recorded the highest return rate at 20.70%.',
+          recommendation: 'Investigate return reasons for Apparel products, including product descriptions, quality issues, and customer expectations.'
+        },
+        {
+          title: 'Web is the leading sales channel',
+          finding: 'The Web channel contributed the highest revenue among the sales channels in the analysis.',
+          recommendation: 'Maintain the Web channel’s performance and compare channel-level trends to identify opportunities for improvement.'
+        }
+      ]
+    },
+    stats: [
+      { label: 'Total Revenue', value: '$773,924.37' },
+      { label: 'Order Lines', value: '7,000' },
+      { label: 'Total Units', value: '11,853' },
+      { label: 'Top Category', value: 'Electronics · $326,204.01' },
+      { label: 'Top Channel', value: 'Web' },
+      { label: 'Highest Return Rate', value: 'Apparel · 20.70%' },
     ],
   },
 
