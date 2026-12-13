@@ -7662,3 +7662,15 @@ html[lang="ar"] #about .about-step p { line-height: 1.9; }
   #about .about-stagger { opacity: 1; transform: none; }
   #about.is-visible .about-stagger { animation: none; }
 }
+
+
+/* My approach is a supporting subheading, not a second section headline */
+#about .group-title {
+  font-size: clamp(1.15rem, 2vw, 1.45rem) !important;
+  font-weight: 600 !important;
+  line-height: 1.35 !important;
+  margin: 14px 0 8px !important;
+}
+@media (max-width: 767px) {
+  #about .group-title { font-size: 1.15rem !important; }
+}
