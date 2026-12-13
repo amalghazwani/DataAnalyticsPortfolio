@@ -30,9 +30,9 @@ export const translations: Record<Language, TranslationSet> = {
     about: {
       eyebrow: 'About',
       title: 'Making data easy to understand',
-      description: 'I build dashboards and reports in Excel and Power BI that turn raw data into clear, useful insights.',
+      description: 'I create practical dashboards and reports in Excel and Power BI, with a focus on clear presentation and useful analysis.',
       groupTitle: 'My approach',
-      groupText: 'I follow a clear three-step process to turn raw data into useful insights.',
+      groupText: 'Each project follows three stages, from preparing the data to presenting the results.',
       steps: [
         { title: 'Clean and prepare data', text: 'I organize and prepare data so it is ready for analysis.' },
         { title: 'Analyze patterns', text: 'I explore trends and patterns to find meaningful insights.' },
@@ -81,9 +81,9 @@ export const translations: Record<Language, TranslationSet> = {
     about: {
       eyebrow: 'نبذة عني',
       title: 'أجعل البيانات سهلة الفهم',
-      description: 'أبني تقارير ولوحات معلومات باستخدام Excel وPower BI تحوّل البيانات الخام إلى رؤى واضحة ومفيدة.',
+      description: 'أصمم تقارير ولوحات معلومات عملية باستخدام Excel وPower BI، مع التركيز على وضوح العرض ودقة التحليل.',
       groupTitle: 'أسلوبي',
-      groupText: 'أتبع ثلاث خطوات واضحة لتحويل البيانات الخام إلى رؤى مفيدة.',
+      groupText: 'أعمل على كل مشروع عبر ثلاث مراحل، تبدأ بتجهيز البيانات وتنتهي بعرض النتائج.',
       steps: [
         { title: 'تنظيف البيانات وتجهيزها', text: 'أحوّل البيانات غير المرتبة إلى جداول نظيفة جاهزة للتحليل.' },
         { title: 'تحليل الأنماط', text: 'أستكشف الاتجاهات والأنماط لاكتشاف رؤى ذات معنى.' },
