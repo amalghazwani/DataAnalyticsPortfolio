@@ -293,7 +293,7 @@ export default function App() {
     document.documentElement.dir = arabic ? 'rtl' : 'ltr';
     document.documentElement.dataset.theme = theme;
     try { localStorage.setItem('theme', theme); } catch {}
-    document.title = arabic ? 'أمل غزواني — محللة بيانات' : 'Amal Ghazwani — Data Analyst';
+    document.title = 'Amal Ghazwani | Data Analytics Portfolio';
     try { localStorage.setItem('lang', language); } catch {}
   }, [language, arabic, theme]);
 
