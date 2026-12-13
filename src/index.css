@@ -7812,3 +7812,93 @@ html[lang="ar"] #about .about-step p { line-height: 1.9; }
   border-color: var(--accent, #5ca3b2) !important;
 }
 
+
+
+/* Project gallery: clean previews, compact cards, and tool filters */
+.project-filters {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:10px;
+  margin:0 0 34px;
+}
+.project-filter {
+  min-height:42px;
+  padding:0 22px;
+  border:1px solid var(--line-strong);
+  border-radius:999px;
+  color:var(--muted);
+  background:rgba(10,25,41,.72);
+  font-size:11px;
+  font-weight:600;
+  cursor:pointer;
+  transition:all .2s ease;
+}
+.project-filter:hover,
+.project-filter.active {
+  color:#071722;
+  background:var(--accent);
+  border-color:var(--accent);
+}
+.projects-page-grid {
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:24px;
+  align-items:start;
+}
+.project-card-dark {
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  min-height:0;
+  border:1px solid var(--line);
+  border-radius:18px;
+  background:#081421;
+  padding:12px;
+  transition:border-color .22s ease,transform .22s ease;
+}
+.project-card-dark:hover {
+  border-color:rgba(92,163,178,.55);
+  transform:translateY(-4px);
+}
+.project-card-dark .project-image {
+  width:100%;
+  aspect-ratio:16/11;
+  min-height:0;
+  border:0;
+  border-radius:12px;
+  overflow:hidden;
+  background:#0a1726;
+  pointer-events:auto;
+}
+.project-card-dark .project-image:after { display:none; }
+.project-card-dark .project-image img {
+  width:100%;
+  height:100%;
+  max-height:none;
+  display:block;
+  object-fit:contain!important;
+  object-position:center;
+  opacity:1!important;
+  filter:none!important;
+  transform:none;
+  transition:transform .35s ease;
+}
+.project-card-dark:hover .project-image img { transform:scale(1.025); }
+.project-card-dark .project-view-btn {
+  width:100%;
+  min-height:44px;
+  margin:12px 0 0;
+  justify-content:center;
+}
+[data-theme="light"] .project-card-dark { background:#f7fafc; }
+[data-theme="light"] .project-filter { background:#fff; }
+[data-theme="light"] .project-filter.active { background:var(--accent); }
+@media (max-width:980px) {
+  .projects-page-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:640px) {
+  .project-filters { justify-content:flex-start; gap:8px; margin-bottom:24px; }
+  .project-filter { min-height:39px; padding:0 17px; }
+  .projects-page-grid { grid-template-columns:1fr; gap:18px; }
+  .project-card-dark { padding:10px; }
+}
