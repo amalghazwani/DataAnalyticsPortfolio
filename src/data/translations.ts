@@ -15,7 +15,7 @@ export type TranslationSet = {
 export const translations: Record<Language, TranslationSet> = {
   en: {
     nav: {
-      home: 'Home', about: 'About', experience: 'Experience', skills: 'Skills', process: 'How I Work', projects: 'Projects', contact: 'Contact',
+      home: 'Home', about: 'About', experience: 'Experience', skills: 'Skills', process: 'My approach', projects: 'Projects', contact: 'Contact',
     },
     hero: {
       name: 'Amal Ghazwani',
@@ -42,7 +42,7 @@ export const translations: Record<Language, TranslationSet> = {
     experience: { eyebrow: 'Professional Experience', title: 'Where I’ve applied my skills' },
     skills: { eyebrow: 'Skills', title: 'Tools and strengths' },
     process: {
-      eyebrow: 'How I Work',
+      eyebrow: 'My approach',
       title: 'From raw data to clear insight',
       steps: [
         { number: '01', title: 'Understand', description: 'Understand the data, the business context, and the questions that need to be answered.' },
@@ -66,7 +66,7 @@ export const translations: Record<Language, TranslationSet> = {
 
   ar: {
     nav: {
-      home: 'الرئيسية', about: 'نبذة عني', experience: 'الخبرات والتعليم', skills: 'المهارات', process: 'طريقة عملي', projects: 'المشاريع', contact: 'تواصل معي',
+      home: 'الرئيسية', about: 'نبذة عني', experience: 'الخبرات والتعليم', skills: 'المهارات', process: 'أسلوبي', projects: 'المشاريع', contact: 'تواصل معي',
     },
     hero: {
       name: 'أمل غزواني',
@@ -82,7 +82,7 @@ export const translations: Record<Language, TranslationSet> = {
       eyebrow: 'نبذة عني',
       title: 'أجعل البيانات سهلة الفهم',
       description: 'أبني تقارير ولوحات معلومات باستخدام Excel وPower BI تحوّل البيانات الخام إلى رؤى واضحة ومفيدة.',
-      groupTitle: 'منهجيتي',
+      groupTitle: 'أسلوبي',
       groupText: 'أتبع ثلاث خطوات واضحة لتحويل البيانات الخام إلى رؤى مفيدة.',
       steps: [
         { title: 'تنظيف البيانات وتجهيزها', text: 'أحوّل البيانات غير المرتبة إلى جداول نظيفة جاهزة للتحليل.' },
@@ -93,7 +93,7 @@ export const translations: Record<Language, TranslationSet> = {
     experience: { eyebrow: 'الخبرات العملية', title: 'خبراتي في تطبيق مهاراتي' },
     skills: { eyebrow: 'المهارات', title: 'الأدوات ونقاط القوة' },
     process: {
-      eyebrow: 'طريقة عملي',
+      eyebrow: 'أسلوبي',
       title: 'من البيانات الخام إلى الرؤية الواضحة',
       steps: [
         { number: '01', title: 'الفهم', description: 'فهم البيانات وسياق العمل والأسئلة التي نحتاج إلى الإجابة عنها.' },
