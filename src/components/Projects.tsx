@@ -204,7 +204,7 @@ export default function Projects({ translations }: { translations: ProjectsTrans
                     key={value}
                     type="button"
                     onClick={() => setFilter(value)}
-                    className={`rounded-lg border px-4 py-2 text-xs font-semibold transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 ${isActive ? 'border-accent bg-accent text-ink-deep shadow-glow' : 'border-ink-line bg-ink/25 text-text-muted hover:border-accent/50 hover:bg-accent/[0.08] hover:text-accent-light'}`}
+                    className={`rounded-lg border px-4 py-2 text-xs font-semibold transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 ${isActive ? 'border-[#39899b] bg-[#39899b] text-white shadow-[0_6px_18px_rgba(57,137,155,0.22)]' : 'border-ink-line bg-ink/25 text-text-muted hover:border-[#39899b] hover:bg-[#39899b] hover:text-white'}`}
                   >
                     {label}
                   </button>
