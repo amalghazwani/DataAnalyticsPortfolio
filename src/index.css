@@ -8004,3 +8004,107 @@ html body #root .site-shell main.landing-main > section.landing-section.inner-pa
   .site-shell #projects .project-card-dark { padding:8px!important; }
   .site-shell #projects .project-filters { margin-bottom:18px!important; }
 }
+
+
+/* Correct light theme: the theme attribute is set on <html>, not .site-shell.
+   Keep light cards genuinely light and readable across all content sections. */
+html[data-theme="light"] .site-shell {
+  --card:#FFFFFF;
+  --border:#D8E2E9;
+  --text:#172D3D;
+  --muted:#526A7B;
+  --soft:#627B8D;
+  --accent:#397F91;
+  --accent-soft:rgba(57,127,145,.10);
+}
+html[data-theme="light"] .site-shell #about .about-step {
+  background:#FFFFFF!important;
+  border:1px solid #D8E2E9!important;
+  box-shadow:0 5px 18px rgba(23,45,61,.045);
+}
+html[data-theme="light"] .site-shell #about .step-number {
+  color:#397F91!important;
+  background:#EDF4F6!important;
+  border-color:#D5E4E9!important;
+}
+html[data-theme="light"] .site-shell #about .about-step h4,
+html[data-theme="light"] .site-shell #about .group-text {
+  color:#20394A!important;
+}
+html[data-theme="light"] .site-shell #about .about-step p,
+html[data-theme="light"] .site-shell #about .group-title,
+html[data-theme="light"] .site-shell #about .page-description {
+  color:#5B7181!important;
+}
+html[data-theme="light"] .site-shell .certification-card,
+html[data-theme="light"] .site-shell .skill-card-dark,
+html[data-theme="light"] .site-shell .feature-panel,
+html[data-theme="light"] .site-shell .detail-row,
+html[data-theme="light"] .site-shell .project-card-dark,
+html[data-theme="light"] .site-shell .contact-card-dark {
+  color:#20394A!important;
+  background:#FFFFFF!important;
+  border:1px solid #D8E2E9!important;
+  box-shadow:0 5px 18px rgba(23,45,61,.045)!important;
+}
+html[data-theme="light"] .site-shell .certification-copy > strong,
+html[data-theme="light"] .site-shell .skill-card-dark h3,
+html[data-theme="light"] .site-shell .detail-row h3,
+html[data-theme="light"] .site-shell .feature-panel .quote,
+html[data-theme="light"] .site-shell .contact-card-dark strong {
+  color:#20394A!important;
+}
+html[data-theme="light"] .site-shell .certification-subtitle,
+html[data-theme="light"] .site-shell .certification-detail,
+html[data-theme="light"] .site-shell .certification-card-footer,
+html[data-theme="light"] .site-shell .skill-card-dark p,
+html[data-theme="light"] .site-shell .detail-row p,
+html[data-theme="light"] .site-shell .contact-card-dark small {
+  color:#5B7181!important;
+}
+html[data-theme="light"] .site-shell .certification-type,
+html[data-theme="light"] .site-shell .certification-index {
+  color:#397F91!important;
+}
+html[data-theme="light"] .site-shell .certification-icon,
+html[data-theme="light"] .site-shell .skill-icon-tile {
+  background:#EAF2F5!important;
+  border:1px solid #D5E4E9!important;
+  color:#285F70!important;
+}
+html[data-theme="light"] .site-shell .certification-icon svg,
+html[data-theme="light"] .site-shell .skill-icon-tile svg {
+  color:#285F70!important;
+  stroke:#285F70!important;
+}
+html[data-theme="light"] .site-shell .certification-open,
+html[data-theme="light"] .site-shell .certification-view-icon {
+  color:#285F70!important;
+  background:#EAF2F5!important;
+  border-color:#D5E4E9!important;
+}
+html[data-theme="light"] .site-shell .project-card-dark .project-image {
+  background:#EEF3F6!important;
+}
+html[data-theme="light"] .site-shell .project-card-dark .project-image img {
+  filter:none!important;
+}
+html[data-theme="light"] .site-shell .project-card-dark .project-image:after {
+  background:transparent!important;
+}
+html[data-theme="light"] .site-shell .project-card-dark .project-image > span {
+  color:#20394A!important;
+  background:rgba(255,255,255,.94)!important;
+  border-color:#D8E2E9!important;
+}
+html[data-theme="light"] .site-shell .stat {
+  background:#F4F7F9!important;
+  border-color:#D8E2E9!important;
+}
+html[data-theme="light"] .site-shell .stat strong { color:#20394A!important; }
+html[data-theme="light"] .site-shell .stat small { color:#5B7181!important; }
+html[data-theme="light"] .site-shell .project-detail-section,
+html[data-theme="light"] .site-shell .project-insight {
+  background:#F7F9FA!important;
+  border-color:#D8E2E9!important;
+}
